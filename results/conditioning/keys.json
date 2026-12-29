@@ -1,0 +1,1715 @@
+{
+ "criteria": {
+  "K1": "20 h on flat silicone: a slow ramp to 8 Pa over 8 h (path A) leaves part of the monolayer along the flow, while path B (4 Pa for 5.5 h, to 8 Pa at 6 h) leaves it across; coded: 0.15 < A_A < 0.6, angle_B - angle_A > 10 deg, A_B < 0.05",
+  "K2": "1.4 Pa for 12 h, then 24 h at 8 or 11 Pa: neither orders across, junctions damaged, more at 11 Pa; coded: C < 0.3 at both, CI(8) < 0.8, CI(11) < CI(8)",
+  "K3": "1 Pa for 36 h: direct start and an 8-h ramp end the same; coded: |difference| < 0.02 in matched fraction, CI and retention",
+  "K4": "drop from 8 to 1.4 Pa at 8 h: abrupt drops disorder and damage, gradual drops and PP1 do not; coded: abrupt C(+6 h) < 0.5 C(drop) and peak damage > 0.2, gradual C(+6 h) > 0.8 C(drop) and peak damage < 0.1, PP1 C(+6 h) > 0.8 C(drop)"
+ },
+ "source_of_criteria": "coded criteria and paths of keys() in the audit's build-backward backward.py, reproduced in design.keys_paths and design.keys",
+ "flags": {
+  "K2": "11 Pa lies above the calibrated range of silicone (8 Pa): extrapolated",
+  "K3": "1 Pa lies below the calibrated range (1.4 Pa): extrapolated (the model has no activation term, so any shear below tau_x drives along-flow order)"
+ },
+ "point": {
+  "point fit (tau_x 5.5)": {
+   "K1": {
+    "values": {
+     "path_A": {
+      "N": 9.47752e-11,
+      "A": 0.979858,
+      "C": 7.86357e-15,
+      "X": 0.0201421,
+      "D": 0.859546,
+      "R": 0.652642,
+      "angle": 22.5238,
+      "ci": 0.140454
+     },
+     "path_B": {
+      "N": 9.78673e-12,
+      "A": 0.0399361,
+      "C": 8.00921e-16,
+      "X": 0.960064,
+      "D": 0.872514,
+      "R": 0.585568,
+      "angle": 44.0839,
+      "ci": 0.127486
+     },
+     "angle_B_minus_A": 21.5601
+    },
+    "parts": {
+     "0.15 < A(path A, 20 h) < 0.6": false,
+     "angle B - angle A > 10 deg": true,
+     "A(path B, 20 h) < 0.05": true
+    },
+    "holds": false
+   },
+   "K2": {
+    "values": {
+     "8 Pa": {
+      "N": 0.0,
+      "A": 0.000118248,
+      "C": 2.26116e-21,
+      "X": 0.999882,
+      "D": 0.969632,
+      "R": 0.428743,
+      "angle": 44.9973,
+      "ci": 0.0303681,
+      "matched": 2.26116e-21,
+      "min_ci": 0.0303681
+     },
+     "11 Pa": {
+      "N": 1.11022e-16,
+      "A": 5.43228e-05,
+      "C": 3.58902e-20,
+      "X": 0.999946,
+      "D": 0.998817,
+      "R": 0.213414,
+      "angle": 44.9988,
+      "ci": 0.00118277,
+      "matched": 3.58902e-20,
+      "min_ci": 0.00118277
+     }
+    },
+    "parts": {
+     "matched (C) at 8 Pa < 0.3": true,
+     "matched (C) at 11 Pa < 0.3": true,
+     "CI at 8 Pa < 0.8": true,
+     "CI at 11 Pa < CI at 8 Pa": true
+    },
+    "holds": true
+   },
+   "K3": {
+    "values": {
+     "direct": {
+      "N": 2.22045e-16,
+      "A": 1.0,
+      "C": 0.0,
+      "X": 0.0,
+      "D": 0.0,
+      "R": 1.0,
+      "angle": 22.0618,
+      "ci": 1.0,
+      "matched": 1.0
+     },
+     "slow ramp (8 h)": {
+      "N": 2.22045e-16,
+      "A": 1.0,
+      "C": 0.0,
+      "X": 0.0,
+      "D": 0.0,
+      "R": 1.0,
+      "angle": 22.0618,
+      "ci": 1.0,
+      "matched": 1.0
+     },
+     "abs_difference_direct_vs_ramp": {
+      "matched": 0.0,
+      "ci": 0.0,
+      "R": 0.0,
+      "angle": 0.0
+     }
+    },
+    "parts": {
+     "|direct - ramp| of matched < 0.02": true,
+     "|direct - ramp| of ci < 0.02": true,
+     "|direct - ramp| of R < 0.02": true
+    },
+    "holds": true
+   },
+   "K4": {
+    "values": {
+     "abrupt": {
+      "C_at_drop": 1.0,
+      "angle_at_drop": 80.7068,
+      "C_+2h": 0.419548,
+      "angle_+2h": 59.9807,
+      "ci_+2h": 0.572031,
+      "C_+6h": 0.135678,
+      "angle_+6h": 49.8446,
+      "ci_+6h": 0.572031,
+      "C_+12h": 0.0155829,
+      "angle_+12h": 45.5564,
+      "ci_+12h": 0.572031,
+      "peak_damage_after_drop": 0.427969,
+      "h_to_half_order": 1.25
+     },
+     "gradual": {
+      "C_at_drop": 0.999907,
+      "angle_at_drop": 80.7035,
+      "C_+2h": 0.999687,
+      "angle_+2h": 80.6956,
+      "ci_+2h": 0.572031,
+      "C_+6h": 0.998266,
+      "angle_+6h": 80.6449,
+      "ci_+6h": 0.572031,
+      "C_+12h": 0.982614,
+      "angle_+12h": 80.086,
+      "ci_+12h": 0.572031,
+      "peak_damage_after_drop": 0.427969,
+      "h_to_half_order": 22.6667
+     },
+     "abrupt + PP1": {
+      "C_at_drop": 1.0,
+      "angle_at_drop": 80.7068,
+      "C_+2h": 0.999901,
+      "angle_+2h": 80.7033,
+      "ci_+2h": 0.572031,
+      "C_+6h": 0.999241,
+      "angle_+6h": 80.6797,
+      "ci_+6h": 0.572031,
+      "C_+12h": 0.991904,
+      "angle_+12h": 80.4177,
+      "ci_+12h": 0.572031,
+      "peak_damage_after_drop": 0.427969,
+      "h_to_half_order": 24.6667
+     }
+    },
+    "parts": {
+     "abrupt: C(+6 h) < 0.5 C(drop)": true,
+     "abrupt: peak damage after the drop > 0.2": true,
+     "gradual: C(+6 h) > 0.8 C(drop)": true,
+     "gradual: peak damage after the drop < 0.1": false,
+     "PP1: C(+6 h) > 0.8 C(drop)": true
+    },
+    "holds": false
+   }
+  },
+  "point fit, tau_x 5.05": {
+   "K1": {
+    "values": {
+     "path_A": {
+      "N": 1.61902e-09,
+      "A": 0.975733,
+      "C": 1.39837e-13,
+      "X": 0.024267,
+      "D": 0.861188,
+      "R": 0.652384,
+      "angle": 22.6185,
+      "ci": 0.138812
+     },
+     "path_B": {
+      "N": 1.72639e-11,
+      "A": 0.039935,
+      "C": 1.42265e-15,
+      "X": 0.960065,
+      "D": 0.872784,
+      "R": 0.585568,
+      "angle": 44.084,
+      "ci": 0.127216
+     },
+     "angle_B_minus_A": 21.4655
+    },
+    "parts": {
+     "0.15 < A(path A, 20 h) < 0.6": false,
+     "angle B - angle A > 10 deg": true,
+     "A(path B, 20 h) < 0.05": true
+    },
+    "holds": false
+   },
+   "K2": {
+    "values": {
+     "8 Pa": {
+      "N": 0.0,
+      "A": 0.000118248,
+      "C": 2.26116e-21,
+      "X": 0.999882,
+      "D": 0.969632,
+      "R": 0.428743,
+      "angle": 44.9973,
+      "ci": 0.0303681,
+      "matched": 2.26116e-21,
+      "min_ci": 0.0303681
+     },
+     "11 Pa": {
+      "N": 1.11022e-16,
+      "A": 5.43228e-05,
+      "C": 3.58902e-20,
+      "X": 0.999946,
+      "D": 0.998817,
+      "R": 0.213414,
+      "angle": 44.9988,
+      "ci": 0.00118277,
+      "matched": 3.58902e-20,
+      "min_ci": 0.00118277
+     }
+    },
+    "parts": {
+     "matched (C) at 8 Pa < 0.3": true,
+     "matched (C) at 11 Pa < 0.3": true,
+     "CI at 8 Pa < 0.8": true,
+     "CI at 11 Pa < CI at 8 Pa": true
+    },
+    "holds": true
+   },
+   "K3": {
+    "values": {
+     "direct": {
+      "N": 2.22045e-16,
+      "A": 1.0,
+      "C": 0.0,
+      "X": 0.0,
+      "D": 0.0,
+      "R": 1.0,
+      "angle": 22.0618,
+      "ci": 1.0,
+      "matched": 1.0
+     },
+     "slow ramp (8 h)": {
+      "N": 2.22045e-16,
+      "A": 1.0,
+      "C": 0.0,
+      "X": 0.0,
+      "D": 0.0,
+      "R": 1.0,
+      "angle": 22.0618,
+      "ci": 1.0,
+      "matched": 1.0
+     },
+     "abs_difference_direct_vs_ramp": {
+      "matched": 0.0,
+      "ci": 0.0,
+      "R": 0.0,
+      "angle": 0.0
+     }
+    },
+    "parts": {
+     "|direct - ramp| of matched < 0.02": true,
+     "|direct - ramp| of ci < 0.02": true,
+     "|direct - ramp| of R < 0.02": true
+    },
+    "holds": true
+   },
+   "K4": {
+    "values": {
+     "abrupt": {
+      "C_at_drop": 1.0,
+      "angle_at_drop": 80.7068,
+      "C_+2h": 0.419548,
+      "angle_+2h": 59.9807,
+      "ci_+2h": 0.572031,
+      "C_+6h": 0.135678,
+      "angle_+6h": 49.8446,
+      "ci_+6h": 0.572031,
+      "C_+12h": 0.0155829,
+      "angle_+12h": 45.5564,
+      "ci_+12h": 0.572031,
+      "peak_damage_after_drop": 0.427969,
+      "h_to_half_order": 1.25
+     },
+     "gradual": {
+      "C_at_drop": 0.999907,
+      "angle_at_drop": 80.7035,
+      "C_+2h": 0.999687,
+      "angle_+2h": 80.6956,
+      "ci_+2h": 0.572031,
+      "C_+6h": 0.998266,
+      "angle_+6h": 80.6449,
+      "ci_+6h": 0.572031,
+      "C_+12h": 0.982614,
+      "angle_+12h": 80.086,
+      "ci_+12h": 0.572031,
+      "peak_damage_after_drop": 0.427969,
+      "h_to_half_order": 22.6667
+     },
+     "abrupt + PP1": {
+      "C_at_drop": 1.0,
+      "angle_at_drop": 80.7068,
+      "C_+2h": 0.999901,
+      "angle_+2h": 80.7033,
+      "ci_+2h": 0.572031,
+      "C_+6h": 0.999241,
+      "angle_+6h": 80.6797,
+      "ci_+6h": 0.572031,
+      "C_+12h": 0.991904,
+      "angle_+12h": 80.4177,
+      "ci_+12h": 0.572031,
+      "peak_damage_after_drop": 0.427969,
+      "h_to_half_order": 24.6667
+     }
+    },
+    "parts": {
+     "abrupt: C(+6 h) < 0.5 C(drop)": true,
+     "abrupt: peak damage after the drop > 0.2": true,
+     "gradual: C(+6 h) > 0.8 C(drop)": true,
+     "gradual: peak damage after the drop < 0.1": false,
+     "PP1: C(+6 h) > 0.8 C(drop)": true
+    },
+    "holds": false
+   }
+  },
+  "point fit, tau_x 5.95": {
+   "K1": {
+    "values": {
+     "path_A": {
+      "N": 3.1446e-12,
+      "A": 0.982766,
+      "C": 2.52024e-16,
+      "X": 0.0172342,
+      "D": 0.856937,
+      "R": 0.652824,
+      "angle": 22.4571,
+      "ci": 0.143063
+     },
+     "path_B": {
+      "N": 9.78673e-12,
+      "A": 0.0399361,
+      "C": 8.00921e-16,
+      "X": 0.960064,
+      "D": 0.872514,
+      "R": 0.585568,
+      "angle": 44.0839,
+      "ci": 0.127486
+     },
+     "angle_B_minus_A": 21.6268
+    },
+    "parts": {
+     "0.15 < A(path A, 20 h) < 0.6": false,
+     "angle B - angle A > 10 deg": true,
+     "A(path B, 20 h) < 0.05": true
+    },
+    "holds": false
+   },
+   "K2": {
+    "values": {
+     "8 Pa": {
+      "N": 0.0,
+      "A": 0.000118248,
+      "C": 2.26116e-21,
+      "X": 0.999882,
+      "D": 0.969632,
+      "R": 0.428743,
+      "angle": 44.9973,
+      "ci": 0.0303681,
+      "matched": 2.26116e-21,
+      "min_ci": 0.0303681
+     },
+     "11 Pa": {
+      "N": 1.11022e-16,
+      "A": 5.43228e-05,
+      "C": 3.58902e-20,
+      "X": 0.999946,
+      "D": 0.998817,
+      "R": 0.213414,
+      "angle": 44.9988,
+      "ci": 0.00118277,
+      "matched": 3.58902e-20,
+      "min_ci": 0.00118277
+     }
+    },
+    "parts": {
+     "matched (C) at 8 Pa < 0.3": true,
+     "matched (C) at 11 Pa < 0.3": true,
+     "CI at 8 Pa < 0.8": true,
+     "CI at 11 Pa < CI at 8 Pa": true
+    },
+    "holds": true
+   },
+   "K3": {
+    "values": {
+     "direct": {
+      "N": 2.22045e-16,
+      "A": 1.0,
+      "C": 0.0,
+      "X": 0.0,
+      "D": 0.0,
+      "R": 1.0,
+      "angle": 22.0618,
+      "ci": 1.0,
+      "matched": 1.0
+     },
+     "slow ramp (8 h)": {
+      "N": 2.22045e-16,
+      "A": 1.0,
+      "C": 0.0,
+      "X": 0.0,
+      "D": 0.0,
+      "R": 1.0,
+      "angle": 22.0618,
+      "ci": 1.0,
+      "matched": 1.0
+     },
+     "abs_difference_direct_vs_ramp": {
+      "matched": 0.0,
+      "ci": 0.0,
+      "R": 0.0,
+      "angle": 0.0
+     }
+    },
+    "parts": {
+     "|direct - ramp| of matched < 0.02": true,
+     "|direct - ramp| of ci < 0.02": true,
+     "|direct - ramp| of R < 0.02": true
+    },
+    "holds": true
+   },
+   "K4": {
+    "values": {
+     "abrupt": {
+      "C_at_drop": 1.0,
+      "angle_at_drop": 80.7068,
+      "C_+2h": 0.419548,
+      "angle_+2h": 59.9807,
+      "ci_+2h": 0.572031,
+      "C_+6h": 0.135678,
+      "angle_+6h": 49.8446,
+      "ci_+6h": 0.572031,
+      "C_+12h": 0.0155829,
+      "angle_+12h": 45.5564,
+      "ci_+12h": 0.572031,
+      "peak_damage_after_drop": 0.427969,
+      "h_to_half_order": 1.25
+     },
+     "gradual": {
+      "C_at_drop": 0.999907,
+      "angle_at_drop": 80.7035,
+      "C_+2h": 0.999687,
+      "angle_+2h": 80.6956,
+      "ci_+2h": 0.572031,
+      "C_+6h": 0.998266,
+      "angle_+6h": 80.6449,
+      "ci_+6h": 0.572031,
+      "C_+12h": 0.982614,
+      "angle_+12h": 80.086,
+      "ci_+12h": 0.572031,
+      "peak_damage_after_drop": 0.427969,
+      "h_to_half_order": 22.6667
+     },
+     "abrupt + PP1": {
+      "C_at_drop": 1.0,
+      "angle_at_drop": 80.7068,
+      "C_+2h": 0.999901,
+      "angle_+2h": 80.7033,
+      "ci_+2h": 0.572031,
+      "C_+6h": 0.999241,
+      "angle_+6h": 80.6797,
+      "ci_+6h": 0.572031,
+      "C_+12h": 0.991904,
+      "angle_+12h": 80.4177,
+      "ci_+12h": 0.572031,
+      "peak_damage_after_drop": 0.427969,
+      "h_to_half_order": 24.6667
+     }
+    },
+    "parts": {
+     "abrupt: C(+6 h) < 0.5 C(drop)": true,
+     "abrupt: peak damage after the drop > 0.2": true,
+     "gradual: C(+6 h) > 0.8 C(drop)": true,
+     "gradual: peak damage after the drop < 0.1": false,
+     "PP1: C(+6 h) > 0.8 C(drop)": true
+    },
+    "holds": false
+   }
+  }
+ },
+ "point_m32": {
+  "K1": {
+   "values": {
+    "path_A": {
+     "N": 9.47756e-11,
+     "A": 0.979037,
+     "C": 7.85108e-15,
+     "X": 0.0209626,
+     "D": 0.859546,
+     "R": 0.652591,
+     "angle": 22.5427,
+     "ci": 0.140454
+    },
+    "path_B": {
+     "N": 9.7885e-12,
+     "A": 0.039025,
+     "C": 7.99726e-16,
+     "X": 0.960975,
+     "D": 0.872514,
+     "R": 0.585517,
+     "angle": 44.1048,
+     "ci": 0.127486
+    },
+    "angle_B_minus_A": 21.5622
+   },
+   "parts": {
+    "0.15 < A(path A, 20 h) < 0.6": false,
+    "angle B - angle A > 10 deg": true,
+    "A(path B, 20 h) < 0.05": true
+   },
+   "holds": false
+  },
+  "K2": {
+   "values": {
+    "8 Pa": {
+     "N": 4.55191e-15,
+     "A": 0.000116755,
+     "C": 4.00199e-19,
+     "X": 0.999883,
+     "D": 0.969632,
+     "R": 0.428743,
+     "angle": 44.9973,
+     "ci": 0.0303681,
+     "matched": 4.00199e-19,
+     "min_ci": 0.0303681
+    },
+    "11 Pa": {
+     "N": 0.0,
+     "A": 5.3737e-05,
+     "C": 1.25315e-20,
+     "X": 0.999946,
+     "D": 0.998817,
+     "R": 0.213414,
+     "angle": 44.9988,
+     "ci": 0.00118277,
+     "matched": 1.25315e-20,
+     "min_ci": 0.00118277
+    }
+   },
+   "parts": {
+    "matched (C) at 8 Pa < 0.3": true,
+    "matched (C) at 11 Pa < 0.3": true,
+    "CI at 8 Pa < 0.8": true,
+    "CI at 11 Pa < CI at 8 Pa": true
+   },
+   "holds": true
+  },
+  "K3": {
+   "values": {
+    "direct": {
+     "N": 3.10862e-15,
+     "A": 1.0,
+     "C": 0.0,
+     "X": 0.0,
+     "D": 0.0,
+     "R": 1.0,
+     "angle": 22.0618,
+     "ci": 1.0,
+     "matched": 1.0
+    },
+    "slow ramp (8 h)": {
+     "N": 3.10862e-15,
+     "A": 1.0,
+     "C": 0.0,
+     "X": 0.0,
+     "D": 0.0,
+     "R": 1.0,
+     "angle": 22.0618,
+     "ci": 1.0,
+     "matched": 1.0
+    },
+    "abs_difference_direct_vs_ramp": {
+     "matched": 0.0,
+     "ci": 0.0,
+     "R": 0.0,
+     "angle": 0.0
+    }
+   },
+   "parts": {
+    "|direct - ramp| of matched < 0.02": true,
+    "|direct - ramp| of ci < 0.02": true,
+    "|direct - ramp| of R < 0.02": true
+   },
+   "holds": true
+  },
+  "K4": {
+   "values": {
+    "abrupt": {
+     "C_at_drop": 1.0,
+     "angle_at_drop": 80.7068,
+     "C_+2h": 0.417149,
+     "angle_+2h": 59.895,
+     "ci_+2h": 0.568794,
+     "C_+6h": 0.134179,
+     "angle_+6h": 49.7911,
+     "ci_+6h": 0.568794,
+     "C_+12h": 0.0153724,
+     "angle_+12h": 45.5489,
+     "ci_+12h": 0.568794,
+     "peak_damage_after_drop": 0.431206,
+     "h_to_half_order": 1.25
+    },
+    "gradual": {
+     "C_at_drop": 0.999906,
+     "angle_at_drop": 80.7034,
+     "C_+2h": 0.999683,
+     "angle_+2h": 80.6954,
+     "ci_+2h": 0.568794,
+     "C_+6h": 0.998224,
+     "angle_+6h": 80.6434,
+     "ci_+6h": 0.568794,
+     "C_+12h": 0.981923,
+     "angle_+12h": 80.0613,
+     "ci_+12h": 0.568794,
+     "peak_damage_after_drop": 0.431206,
+     "h_to_half_order": 22.5
+    },
+    "abrupt + PP1": {
+     "C_at_drop": 1.0,
+     "angle_at_drop": 80.7068,
+     "C_+2h": 0.9999,
+     "angle_+2h": 80.7032,
+     "ci_+2h": 0.568794,
+     "C_+6h": 0.999227,
+     "angle_+6h": 80.6792,
+     "ci_+6h": 0.568794,
+     "C_+12h": 0.991624,
+     "angle_+12h": 80.4077,
+     "ci_+12h": 0.568794,
+     "peak_damage_after_drop": 0.431206,
+     "h_to_half_order": 24.5
+    }
+   },
+   "parts": {
+    "abrupt: C(+6 h) < 0.5 C(drop)": true,
+    "abrupt: peak damage after the drop > 0.2": true,
+    "gradual: C(+6 h) > 0.8 C(drop)": true,
+    "gradual: peak damage after the drop < 0.1": false,
+    "PP1: C(+6 h) > 0.8 C(drop)": true
+   },
+   "holds": false
+  }
+ },
+ "draws": {
+  "n": 400,
+  "fraction_parts": {
+   "K1": {
+    "0.15 < A(path A, 20 h) < 0.6": 0.0,
+    "angle B - angle A > 10 deg": 0.1725,
+    "A(path B, 20 h) < 0.05": 0.09
+   },
+   "K2": {
+    "matched (C) at 8 Pa < 0.3": 1.0,
+    "matched (C) at 11 Pa < 0.3": 1.0,
+    "CI at 8 Pa < 0.8": 1.0,
+    "CI at 11 Pa < CI at 8 Pa": 1.0
+   },
+   "K3": {
+    "|direct - ramp| of matched < 0.02": 1.0,
+    "|direct - ramp| of ci < 0.02": 1.0,
+    "|direct - ramp| of R < 0.02": 1.0
+   },
+   "K4": {
+    "abrupt: C(+6 h) < 0.5 C(drop)": 1.0,
+    "abrupt: peak damage after the drop > 0.2": 1.0,
+    "gradual: C(+6 h) > 0.8 C(drop)": 0.9975,
+    "gradual: peak damage after the drop < 0.1": 0.0,
+    "PP1: C(+6 h) > 0.8 C(drop)": 1.0
+   }
+  },
+  "fraction_holds": {
+   "K1": 0.0,
+   "K2": 1.0,
+   "K3": 1.0,
+   "K4": 0.0
+  },
+  "quantiles": {
+   "K1": {
+    "path_A": {
+     "N": {
+      "p5_p50_p95": [
+       2.59076e-12,
+       4.62811e-11,
+       1.59933e-09
+      ],
+      "n_finite": 400
+     },
+     "A": {
+      "p5_p50_p95": [
+       0.863484,
+       0.985174,
+       0.999911
+      ],
+      "n_finite": 400
+     },
+     "C": {
+      "p5_p50_p95": [
+       2.11934e-16,
+       3.81047e-15,
+       1.3563e-13
+      ],
+      "n_finite": 400
+     },
+     "X": {
+      "p5_p50_p95": [
+       8.87042e-05,
+       0.0148263,
+       0.136516
+      ],
+      "n_finite": 400
+     },
+     "D": {
+      "p5_p50_p95": [
+       0.807235,
+       0.85735,
+       0.899937
+      ],
+      "n_finite": 400
+     },
+     "R": {
+      "p5_p50_p95": [
+       0.601704,
+       0.658966,
+       0.714474
+      ],
+      "n_finite": 400
+     },
+     "angle": {
+      "p5_p50_p95": [
+       21.0765,
+       22.7279,
+       25.4585
+      ],
+      "n_finite": 400
+     },
+     "ci": {
+      "p5_p50_p95": [
+       0.100063,
+       0.14265,
+       0.192765
+      ],
+      "n_finite": 400
+     }
+    },
+    "path_B": {
+     "N": {
+      "p5_p50_p95": [
+       3.3493e-12,
+       1.11817e-11,
+       4.1619e-11
+      ],
+      "n_finite": 400
+     },
+     "A": {
+      "p5_p50_p95": [
+       0.0197377,
+       0.978578,
+       0.999513
+      ],
+      "n_finite": 400
+     },
+     "C": {
+      "p5_p50_p95": [
+       2.8088e-16,
+       9.20556e-16,
+       3.35774e-15
+      ],
+      "n_finite": 400
+     },
+     "X": {
+      "p5_p50_p95": [
+       0.00048662,
+       0.0214216,
+       0.980262
+      ],
+      "n_finite": 400
+     },
+     "D": {
+      "p5_p50_p95": [
+       0.822594,
+       0.871058,
+       0.910246
+      ],
+      "n_finite": 400
+     },
+     "R": {
+      "p5_p50_p95": [
+       0.567492,
+       0.636366,
+       0.701636
+      ],
+      "n_finite": 400
+     },
+     "angle": {
+      "p5_p50_p95": [
+       21.1866,
+       22.9656,
+       44.5439
+      ],
+      "n_finite": 400
+     },
+     "ci": {
+      "p5_p50_p95": [
+       0.0897538,
+       0.128942,
+       0.177406
+      ],
+      "n_finite": 400
+     }
+    },
+    "angle_B_minus_A": {
+     "p5_p50_p95": [
+      -0.203832,
+      -2.50232e-10,
+      22.0999
+     ],
+     "n_finite": 400
+    }
+   },
+   "K2": {
+    "8 Pa": {
+     "N": {
+      "p5_p50_p95": [
+       0.0,
+       1.11022e-16,
+       1.44329e-15
+      ],
+      "n_finite": 400
+     },
+     "A": {
+      "p5_p50_p95": [
+       9.10899e-07,
+       5.74957e-05,
+       0.000958066
+      ],
+      "n_finite": 400
+     },
+     "C": {
+      "p5_p50_p95": [
+       3.15263e-22,
+       2.91508e-20,
+       1.59905e-19
+      ],
+      "n_finite": 400
+     },
+     "X": {
+      "p5_p50_p95": [
+       0.999042,
+       0.999943,
+       0.999999
+      ],
+      "n_finite": 400
+     },
+     "D": {
+      "p5_p50_p95": [
+       0.946662,
+       0.96904,
+       0.983247
+      ],
+      "n_finite": 400
+     },
+     "R": {
+      "p5_p50_p95": [
+       0.376156,
+       0.433424,
+       0.498107
+      ],
+      "n_finite": 400
+     },
+     "angle": {
+      "p5_p50_p95": [
+       44.9774,
+       44.9987,
+       45.0
+      ],
+      "n_finite": 400
+     },
+     "ci": {
+      "p5_p50_p95": [
+       0.0167529,
+       0.0309595,
+       0.0533382
+      ],
+      "n_finite": 400
+     },
+     "matched": {
+      "p5_p50_p95": [
+       3.15263e-22,
+       2.91508e-20,
+       1.59905e-19
+      ],
+      "n_finite": 400
+     },
+     "min_ci": {
+      "p5_p50_p95": [
+       0.0167529,
+       0.0309595,
+       0.0533382
+      ],
+      "n_finite": 400
+     }
+    },
+    "11 Pa": {
+     "N": {
+      "p5_p50_p95": [
+       0.0,
+       2.22045e-16,
+       1.44884e-15
+      ],
+      "n_finite": 400
+     },
+     "A": {
+      "p5_p50_p95": [
+       3.60093e-07,
+       1.70435e-05,
+       0.000334486
+      ],
+      "n_finite": 400
+     },
+     "C": {
+      "p5_p50_p95": [
+       3.96686e-22,
+       3.76467e-20,
+       1.45861e-19
+      ],
+      "n_finite": 400
+     },
+     "X": {
+      "p5_p50_p95": [
+       0.999666,
+       0.999983,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "D": {
+      "p5_p50_p95": [
+       0.996381,
+       0.998773,
+       0.999639
+      ],
+      "n_finite": 400
+     },
+     "R": {
+      "p5_p50_p95": [
+       0.166502,
+       0.22063,
+       0.285701
+      ],
+      "n_finite": 400
+     },
+     "angle": {
+      "p5_p50_p95": [
+       44.9926,
+       44.9996,
+       45.0
+      ],
+      "n_finite": 400
+     },
+     "ci": {
+      "p5_p50_p95": [
+       0.000360686,
+       0.0012269,
+       0.00361872
+      ],
+      "n_finite": 400
+     },
+     "matched": {
+      "p5_p50_p95": [
+       3.96686e-22,
+       3.76467e-20,
+       1.45861e-19
+      ],
+      "n_finite": 400
+     },
+     "min_ci": {
+      "p5_p50_p95": [
+       0.000360686,
+       0.0012269,
+       0.00361872
+      ],
+      "n_finite": 400
+     }
+    }
+   },
+   "K3": {
+    "direct": {
+     "N": {
+      "p5_p50_p95": [
+       1.11022e-16,
+       2.22045e-16,
+       2.22045e-16
+      ],
+      "n_finite": 400
+     },
+     "A": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "C": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     },
+     "X": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     },
+     "D": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     },
+     "R": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "angle": {
+      "p5_p50_p95": [
+       20.6944,
+       22.2285,
+       23.5541
+      ],
+      "n_finite": 400
+     },
+     "ci": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "matched": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     }
+    },
+    "slow ramp (8 h)": {
+     "N": {
+      "p5_p50_p95": [
+       1.11022e-16,
+       2.22045e-16,
+       2.22045e-16
+      ],
+      "n_finite": 400
+     },
+     "A": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "C": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     },
+     "X": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     },
+     "D": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     },
+     "R": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "angle": {
+      "p5_p50_p95": [
+       20.6944,
+       22.2285,
+       23.5541
+      ],
+      "n_finite": 400
+     },
+     "ci": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "matched": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     }
+    },
+    "abs_difference_direct_vs_ramp": {
+     "matched": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     },
+     "ci": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     },
+     "R": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     },
+     "angle": {
+      "p5_p50_p95": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_finite": 400
+     }
+    }
+   },
+   "K4": {
+    "abrupt": {
+     "C_at_drop": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "angle_at_drop": {
+      "p5_p50_p95": [
+       79.2508,
+       80.6275,
+       81.9877
+      ],
+      "n_finite": 400
+     },
+     "C_+2h": {
+      "p5_p50_p95": [
+       0.351835,
+       0.422076,
+       0.491448
+      ],
+      "n_finite": 400
+     },
+     "angle_+2h": {
+      "p5_p50_p95": [
+       57.5606,
+       59.9726,
+       62.4278
+      ],
+      "n_finite": 400
+     },
+     "ci_+2h": {
+      "p5_p50_p95": [
+       0.520752,
+       0.574752,
+       0.629095
+      ],
+      "n_finite": 400
+     },
+     "C_+6h": {
+      "p5_p50_p95": [
+       0.0612283,
+       0.119676,
+       0.188488
+      ],
+      "n_finite": 400
+     },
+     "angle_+6h": {
+      "p5_p50_p95": [
+       47.188,
+       49.2644,
+       51.6381
+      ],
+      "n_finite": 400
+     },
+     "ci_+6h": {
+      "p5_p50_p95": [
+       0.520752,
+       0.574752,
+       0.629095
+      ],
+      "n_finite": 400
+     },
+     "C_+12h": {
+      "p5_p50_p95": [
+       0.00161993,
+       0.0106987,
+       0.0397646
+      ],
+      "n_finite": 400
+     },
+     "angle_+12h": {
+      "p5_p50_p95": [
+       45.0591,
+       45.3777,
+       46.4091
+      ],
+      "n_finite": 400
+     },
+     "ci_+12h": {
+      "p5_p50_p95": [
+       0.520752,
+       0.574752,
+       0.629095
+      ],
+      "n_finite": 400
+     },
+     "peak_damage_after_drop": {
+      "p5_p50_p95": [
+       0.370905,
+       0.425248,
+       0.479248
+      ],
+      "n_finite": 400
+     },
+     "h_to_half_order": {
+      "p5_p50_p95": [
+       0.579167,
+       1.33333,
+       2.0
+      ],
+      "n_finite": 400
+     }
+    },
+    "gradual": {
+     "C_at_drop": {
+      "p5_p50_p95": [
+       0.998836,
+       0.999961,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "angle_at_drop": {
+      "p5_p50_p95": [
+       79.2464,
+       80.6261,
+       81.9552
+      ],
+      "n_finite": 400
+     },
+     "C_+2h": {
+      "p5_p50_p95": [
+       0.995053,
+       0.999835,
+       0.999999
+      ],
+      "n_finite": 400
+     },
+     "angle_+2h": {
+      "p5_p50_p95": [
+       79.1645,
+       80.5708,
+       81.9173
+      ],
+      "n_finite": 400
+     },
+     "ci_+2h": {
+      "p5_p50_p95": [
+       0.520752,
+       0.574752,
+       0.629095
+      ],
+      "n_finite": 400
+     },
+     "C_+6h": {
+      "p5_p50_p95": [
+       0.981629,
+       0.998895,
+       0.99999
+      ],
+      "n_finite": 400
+     },
+     "angle_+6h": {
+      "p5_p50_p95": [
+       78.9209,
+       80.4278,
+       81.8816
+      ],
+      "n_finite": 400
+     },
+     "ci_+6h": {
+      "p5_p50_p95": [
+       0.520752,
+       0.574752,
+       0.629095
+      ],
+      "n_finite": 400
+     },
+     "C_+12h": {
+      "p5_p50_p95": [
+       0.870306,
+       0.986511,
+       0.999595
+      ],
+      "n_finite": 400
+     },
+     "angle_+12h": {
+      "p5_p50_p95": [
+       75.8238,
+       79.8323,
+       81.6762
+      ],
+      "n_finite": 400
+     },
+     "ci_+12h": {
+      "p5_p50_p95": [
+       0.520752,
+       0.574752,
+       0.629095
+      ],
+      "n_finite": 400
+     },
+     "peak_damage_after_drop": {
+      "p5_p50_p95": [
+       0.370905,
+       0.425248,
+       0.479248
+      ],
+      "n_finite": 400
+     },
+     "h_to_half_order": {
+      "p5_p50_p95": [
+       17.0792,
+       22.5,
+       28.2667
+      ],
+      "n_finite": 400
+     }
+    },
+    "abrupt + PP1": {
+     "C_at_drop": {
+      "p5_p50_p95": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "angle_at_drop": {
+      "p5_p50_p95": [
+       79.2508,
+       80.6275,
+       81.9877
+      ],
+      "n_finite": 400
+     },
+     "C_+2h": {
+      "p5_p50_p95": [
+       0.998768,
+       0.999958,
+       1.0
+      ],
+      "n_finite": 400
+     },
+     "angle_+2h": {
+      "p5_p50_p95": [
+       79.2333,
+       80.626,
+       81.9552
+      ],
+      "n_finite": 400
+     },
+     "ci_+2h": {
+      "p5_p50_p95": [
+       0.520752,
+       0.574752,
+       0.629095
+      ],
+      "n_finite": 400
+     },
+     "C_+6h": {
+      "p5_p50_p95": [
+       0.991783,
+       0.999619,
+       0.999999
+      ],
+      "n_finite": 400
+     },
+     "angle_+6h": {
+      "p5_p50_p95": [
+       79.1631,
+       80.5389,
+       81.9129
+      ],
+      "n_finite": 400
+     },
+     "ci_+6h": {
+      "p5_p50_p95": [
+       0.520752,
+       0.574752,
+       0.629095
+      ],
+      "n_finite": 400
+     },
+     "C_+12h": {
+      "p5_p50_p95": [
+       0.944802,
+       0.994574,
+       0.999974
+      ],
+      "n_finite": 400
+     },
+     "angle_+12h": {
+      "p5_p50_p95": [
+       78.254,
+       80.1843,
+       81.7916
+      ],
+      "n_finite": 400
+     },
+     "ci_+12h": {
+      "p5_p50_p95": [
+       0.520752,
+       0.574752,
+       0.629095
+      ],
+      "n_finite": 400
+     },
+     "peak_damage_after_drop": {
+      "p5_p50_p95": [
+       0.370905,
+       0.425248,
+       0.479248
+      ],
+      "n_finite": 400
+     },
+     "h_to_half_order": {
+      "p5_p50_p95": [
+       19.6083,
+       24.5833,
+       30.4833
+      ],
+      "n_finite": 387
+     }
+    }
+   }
+  },
+  "parts_by_quartile_low_high": {
+   "J_star": {
+    "quartiles": [
+     4.12113,
+     5.10159
+    ],
+    "K1: 0.15 < A(path A, 20 h) < 0.6": [
+     0.0,
+     0.0
+    ],
+    "K1: angle B - angle A > 10 deg": [
+     0.3,
+     0.0
+    ],
+    "K1: A(path B, 20 h) < 0.05": [
+     0.13,
+     0.0
+    ],
+    "K2: matched (C) at 8 Pa < 0.3": [
+     1.0,
+     1.0
+    ],
+    "K2: matched (C) at 11 Pa < 0.3": [
+     1.0,
+     1.0
+    ],
+    "K2: CI at 8 Pa < 0.8": [
+     1.0,
+     1.0
+    ],
+    "K2: CI at 11 Pa < CI at 8 Pa": [
+     1.0,
+     1.0
+    ],
+    "K3: |direct - ramp| of matched < 0.02": [
+     1.0,
+     1.0
+    ],
+    "K3: |direct - ramp| of ci < 0.02": [
+     1.0,
+     1.0
+    ],
+    "K3: |direct - ramp| of R < 0.02": [
+     1.0,
+     1.0
+    ],
+    "K4: abrupt: C(+6 h) < 0.5 C(drop)": [
+     1.0,
+     1.0
+    ],
+    "K4: abrupt: peak damage after the drop > 0.2": [
+     1.0,
+     1.0
+    ],
+    "K4: gradual: C(+6 h) > 0.8 C(drop)": [
+     0.99,
+     1.0
+    ],
+    "K4: gradual: peak damage after the drop < 0.1": [
+     0.0,
+     0.0
+    ],
+    "K4: PP1: C(+6 h) > 0.8 C(drop)": [
+     1.0,
+     1.0
+    ]
+   },
+   "t_J": {
+    "quartiles": [
+     0.807785,
+     2.70119
+    ],
+    "K1: 0.15 < A(path A, 20 h) < 0.6": [
+     0.0,
+     0.0
+    ],
+    "K1: angle B - angle A > 10 deg": [
+     0.08,
+     0.45
+    ],
+    "K1: A(path B, 20 h) < 0.05": [
+     0.02,
+     0.26
+    ],
+    "K2: matched (C) at 8 Pa < 0.3": [
+     1.0,
+     1.0
+    ],
+    "K2: matched (C) at 11 Pa < 0.3": [
+     1.0,
+     1.0
+    ],
+    "K2: CI at 8 Pa < 0.8": [
+     1.0,
+     1.0
+    ],
+    "K2: CI at 11 Pa < CI at 8 Pa": [
+     1.0,
+     1.0
+    ],
+    "K3: |direct - ramp| of matched < 0.02": [
+     1.0,
+     1.0
+    ],
+    "K3: |direct - ramp| of ci < 0.02": [
+     1.0,
+     1.0
+    ],
+    "K3: |direct - ramp| of R < 0.02": [
+     1.0,
+     1.0
+    ],
+    "K4: abrupt: C(+6 h) < 0.5 C(drop)": [
+     1.0,
+     1.0
+    ],
+    "K4: abrupt: peak damage after the drop > 0.2": [
+     1.0,
+     1.0
+    ],
+    "K4: gradual: C(+6 h) > 0.8 C(drop)": [
+     1.0,
+     1.0
+    ],
+    "K4: gradual: peak damage after the drop < 0.1": [
+     0.0,
+     0.0
+    ],
+    "K4: PP1: C(+6 h) > 0.8 C(drop)": [
+     1.0,
+     1.0
+    ]
+   },
+   "tau_x": {
+    "quartiles": [
+     5.26272,
+     5.79389
+    ],
+    "K1: 0.15 < A(path A, 20 h) < 0.6": [
+     0.0,
+     0.0
+    ],
+    "K1: angle B - angle A > 10 deg": [
+     0.15,
+     0.2
+    ],
+    "K1: A(path B, 20 h) < 0.05": [
+     0.08,
+     0.12
+    ],
+    "K2: matched (C) at 8 Pa < 0.3": [
+     1.0,
+     1.0
+    ],
+    "K2: matched (C) at 11 Pa < 0.3": [
+     1.0,
+     1.0
+    ],
+    "K2: CI at 8 Pa < 0.8": [
+     1.0,
+     1.0
+    ],
+    "K2: CI at 11 Pa < CI at 8 Pa": [
+     1.0,
+     1.0
+    ],
+    "K3: |direct - ramp| of matched < 0.02": [
+     1.0,
+     1.0
+    ],
+    "K3: |direct - ramp| of ci < 0.02": [
+     1.0,
+     1.0
+    ],
+    "K3: |direct - ramp| of R < 0.02": [
+     1.0,
+     1.0
+    ],
+    "K4: abrupt: C(+6 h) < 0.5 C(drop)": [
+     1.0,
+     1.0
+    ],
+    "K4: abrupt: peak damage after the drop > 0.2": [
+     1.0,
+     1.0
+    ],
+    "K4: gradual: C(+6 h) > 0.8 C(drop)": [
+     1.0,
+     1.0
+    ],
+    "K4: gradual: peak damage after the drop < 0.1": [
+     0.0,
+     0.0
+    ],
+    "K4: PP1: C(+6 h) > 0.8 C(drop)": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ }
+}

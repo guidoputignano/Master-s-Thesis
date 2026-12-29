@@ -6,31 +6,33 @@ This repository contains the complete body of work for the Master's Thesis by Gu
 
 ## Target-specific conditioning (paper, 2026)
 
-The package [`conditioning/`](./conditioning) holds the model and the protocol designer of the paper
+The package [`conditioning/`](./conditioning) holds the model and the design of the paper
 *Target-Specific Shear Conditioning of Endothelial Monolayers for Blood-Contacting Devices*:
 
 - `observations.py`: every published value used (Stefopoulos 2022, Robotti 2014, Wu 2021, same chamber),
-  with its source, panel, how it was read and its role (train or held out);
-- `model.py` and `_kernel.py`: the monolayer-state model (domains ordered along or across the flow,
-  frustrated domains, junction destabilisation, damage, cell retention), in NumPy and compiled with numba;
-- `calibrate.py`: least squares with priors, tempered ensemble, scenario ensembles with the switch shear
-  held fixed, the profile of the switch shear split by data source, leave-one-out refits;
-- `design.py`: protocol design for a target shear, robust over the ensemble (mean minus standard deviation
-  of a readiness score, with a small penalty on changes of shear), reported as the simplest near-optimal
-  path (the best two-level path within 0.01 of the optimum);
-- `device.py`: one pump flow for a whole device (HVAD inflow cannula, eight regions; a second set of
-  region levels, log-spaced within the middle band, checks the effect of our choice);
-- `closed_loop.py`: receding-horizon design with imaging feedback (orientation and density), with a belief
-  that also covers a switch shear outside the range the designs assume;
-- `run_all.py`: reproduces every result, written to `results/conditioning/`:
+  with its source, how it was read, its standard error and reading resolution, and its role (98 training
+  values, 4 held out);
+- `model.py` and `_kernel.py`: the monolayer-state model (cells ordered along or across the flow, collapse
+  after shear changes, junction damage, cell retention), with a bound and a reason for every parameter,
+  compiled with numba;
+- `calibrate.py`: least squares with no priors or penalties, posterior ensemble (adaptive Metropolis),
+  profiles, bound checks, leave-out and sensitivity refits; `bill.py`: refits with each rule removed,
+  changed or added;
+- `design.py`: design for a target shear with no weights, penalties or tolerances: step, ramp and
+  two-level paths within the calibrated shear range, scored by the posterior mean of the worst
+  covered, connected and matched fraction over the use window, chosen by the one-standard-error rule;
+  the key claims K1-K4;
+- `closed_loop.py`: shrinking-horizon control with imaging feedback against held-out simulated monolayers;
+- `device.py`: the HVAD inflow cannula with the shear bands and areas of Ghodrati et al. 2020;
+- `run_all.py`: reproduces every result in `results/conditioning/` from the published values:
 
   ```
-  python -m conditioning.run_all --parts experiment map device device-levels profile loop
+  python -m conditioning.run_all             # all parts in order; --list shows them, --parts runs some
   ```
 
-  (parts can run in separate processes; the map takes about 20 min on four cores).
+  (parts can run in separate processes; see the module docstring).
 
-Tests: `python -m pytest tests/test_conditioning.py`. The earlier receding-horizon controller in
+Tests: `python -m pytest tests`. The earlier receding-horizon controller in
 `endothelial_simulation/control/mpc_controller.py` (single relaxation toward shear-dependent targets,
 senescent-cell ladder, tessellation) is kept for the thesis record and is not used by the paper.
 
@@ -49,7 +51,7 @@ This repository is organized into four primary components, each located in its o
 
 ### 1. 🗂️ Data (`/data`)
 
-This directory contains information regarding the experimental data used to inform and validate the models. The primary dataset was provided by **Costanza Giampietro**.
+This directory contains information regarding the experimental data used to inform and validate the models. The A1 images and notes come from experiments of N. Chala (ETH Zurich, December 2021), received through C. Giampietro. The flow3 and flow5 images come from the experiments of X. Wu (Wu et al. 2021).
 
 > For detailed information on the dataset, its source, associated publications, and access restrictions, please see the dedicated **[data/Costanza/README.md](./data/Costanza/README.md)**.
 

@@ -1,17 +1,28 @@
 # Results of the conditioning package
 
-Written by `python -m conditioning.run_all --recalibrate` (see `conditioning/run_all.py`). Every
-number and figure of the paper *Target-Specific Shear Conditioning of Endothelial Monolayers for
-Blood-Contacting Devices* comes from these files; none of them holds images or per-cell data. All
-design, device and closed-loop results are simulations of the model.
+Every file here is written by one command, from the published values in `conditioning/observations.py`:
 
-| File | Content | Paper |
+```
+python -m conditioning.run_all                      # all parts, in order (about 3 h on four cores)
+python -m conditioning.run_all --parts calibration  # or any parts / groups; see --list
+```
+
+The parts, what each needs and the options are listed in `conditioning/run_all.py`. Files hold small JSON
+aggregates only: no images, masks or per-cell data. The design, closed-loop and device results are
+simulations of the model. Intermediate files (the ensemble's chains, read by the bound checks) go to `_work/`,
+which is not part of the results (git-ignored).
+
+| File | Parts | Content |
 |---|---|---|
-| `calibration.json` | best fit, chi2, fit table (every published value with its prediction), ensemble (320 sets: the chain, of four started at the best fit, with the lowest mean chi2; `chains` holds the diagnostics of all four, which settle in different modes), held-out predictions (breath figures), leave-out refits (`leave_out`, six groups defined in `calibrate.LEAVE_OUT`), scenario ensembles with the switch shear held at 2.2, 3 and 4 Pa (`scenarios`) and at 5.5 Pa (`scenarios_extra`), 32 distinct draws each: designs and the controller's belief use every other draw, the closed loop draws its simulated monolayers from the rest | Figs. 3-4, Tables S1-S2 |
-| `profile_tau_x.json` | chi2 profile over the switch shear (1.5-6 Pa; the two values below the 2 Pa bound show what the bound imposes), all other parameters refitted, split by data source | Fig. S1 |
-| `experiment.json` | the designed arm B (8 Pa, 8 h budget), trajectories of every path (median and 5-95 %), simulated differences B minus A | Fig. 7, `EXPERIMENT_8PA.md` |
-| `conditioning_map.json` | designed path and reference paths for 11 targets on flat silicone, breath figures and gratings across the flow | Fig. 5 |
-| `device.json` | HVAD inflow cannula: designed pump-flow profile, per-region and area-weighted outcomes for four strategies, flat surface and gratings above 3 Pa | Fig. 6 |
-| `device_log_levels.json` | the same device case with the six middle-band regions at the geometric centres of six equal logarithmic bins of 0.3-9 Pa (0.40-6.8 Pa) instead of our levels, a sensitivity check on that choice | Table S4 |
-| `closed_loop.json` | arm B in open loop, in open loop designed up to 5.5 Pa, and in closed loop, against four simulated monolayers per switch scenario (2.2, 3 and 5.5 Pa; not in the controller's belief; own noise seeds), and for 2.2 and 3 Pa also with a tenfold smaller move penalty | Fig. 8 |
-| `calibration_v1_substrate_limits.json`, `model_v1_substrate_limits.py.txt` | the first model version (a shear limit on every domain) and its failed prediction for gratings across the flow, archived as run (not rerun by `run_all`) | Fig. 4a |
+| `calibration.json` | point, tests, ridge, ensemble, bounds, leaveout | `model` (parameter table with bounds and the reason for each, breath-figure order factor), `observations` (sigma rule, assumed durations), `point` (fit for each tau_x interval, chi2, k, AIC, BIC, Birge temperature, spread over the Latin-hypercube starts), `residuals`, `chi2_by_protocol`, `substeps` (m = 1, 2, 4, 8, 32), `p7` (thresholds against protocol values, 1-2 % scans, knife-edge flag), `held_out_point` and `held_out` (breath figures, never fitted), `trace_neff_at_this_fit`, `kappa_ridge`, `ensemble` (400 draws, sampler history and diagnostics, interval weights, `bound_checks`: mirror estimate, wide-bound sampler run, k_f t_J ridge check), `leave_out` |
+| `profiles.json` | profiles | 1-D refit profiles of every continuous parameter except kappa (kappa: `calibration.json` `kappa_ridge`), with the t_J and k_f extensions and the status of each side (closed, open, or limited by the k_f search limit) |
+| `bill.json` | bill | refits after removing each rule, changing a form, or adding a term (`conditioning/bill.py`) |
+| `sensitivity.json` | sensitivity | refits with the adaptation time 16 h, the Wu drop 6 h and 8 h, trace n_eff 6.84, and the full covariance |
+| `design_map.json` (compact) | map, robustness | `problem` (admissible shear, family, outcome, objective, one-standard-error rule, T_u = 24 h from Dardik et al. 1999, calibrated ranges), `rows` (flat silicone 1.5-8 Pa and COC flat, parallel and perpendicular gratings 1.5-10 Pa, for T_c = 8, 12, 16 h: chosen path, best overall, step, best ramp, best two-level, the choice in the lowest and highest quartile of J* and tau_x), `robustness` (grid 0.25 h / 0.05 Pa; T_u = 0 and 48 - T_c) |
+| `experiment.json` | experiment | the 8-Pa experiment on flat silicone (T_c = 8 h, T_u = 24 h): design, arms, trajectories (5/50/95 % every 15 min), differences between arms against what n = 3 or 4 repeats resolve, the landscape over the family, robustness (sub-steps, halves of the draws, T_u, T_c, grid, single parameter sets) |
+| `keys.json` | keys | the key claims K1-K4 with their coded criteria: values and parts at the point fit and over the 400 draws |
+| `closed_loop.json` | loop | shrinking-horizon control with imaging feedback against held-out plants: the 8-Pa experiment and the map row whose choice depends most on tau_x, at k = 1 and 5 fields; open loop, re-planning without images, closed loop and oracle; decision-interval, dispersion, conditioning-window and plant-sample checks |
+| `device.json` (compact) | device | HVAD inflow cannula (Ghodrati et al. 2020 shear bands and areas): outcome curves over the local shear for the operating flow at once, delayed starts and a 1.4 Pa chamber, area-mean bounds per patient, surviving statements, delay dominance, robustness |
+
+Floats in the design, closed-loop and device files are stored to 6 significant digits. Earlier model versions
+and their files are in the git history.

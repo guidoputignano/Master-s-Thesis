@@ -74,7 +74,8 @@ The first move stops short of 2 Pa because of the move penalty w_u.
   cells, 25° at most 30 %, and 27.5° at most 39 %.
 - **Duration.** The time to 90 % / 95 % of the change is 6.9 / 9.0 h for τ = 3 h,
   13.8 / 18 h for τ = 6 h and 18.4 / 24 h for τ = 8 h. Monolayers that adapt more
-  slowly need longer; A1 (normal density, 30 % senescent) had not aligned after 6 h.
+  slowly need longer; A1 (normal density, 30 % senescent) had not aligned at the end of
+  its flow, whose duration was not recorded.
 - **The 2 Pa target is extrapolated.** The plateau was measured at 1.4 Pa only; the
   2 Pa targets come from the shear gate s(τ) = 1 − exp(−(τ − τ_act)/τ_act), with
   τ_act = 0.5 Pa. For τ_act from 0.3 to 0.7 Pa the healthy-cell target at 2 Pa runs
@@ -85,7 +86,7 @@ The first move stops short of 2 Pa because of the move penalty w_u.
 ## The paper run (12 h)
 
 `python -m endothelial_simulation.run_mpc --steps 12 --out results/paper_run/20260924-realistic`
-runs the reported model for twice the A1 flow (seed 42, φ_sen(0) = 0.302, 54 of
+runs the reported model for 12 h (seed 42, φ_sen(0) = 0.302, 54 of
 179 cells). The input is 1.78 Pa in the first hour, then 2 Pa. The healthy cells
 reach 20.4° and aspect ratio 2.29 at 6 h, and 17.1° and 2.35 at 12 h (targets
 16.5° and 2.36). The population reaches 27.8° and 2.21 at 6 h, and 25.5° and 2.24

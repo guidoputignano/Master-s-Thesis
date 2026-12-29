@@ -56,3 +56,6 @@ results/figures/*
 
 # Generated MPC frame PDFs (regenerable via run_mpc.py)
 endothelial_simulation/figures/frames/
+
+# conditioning pipeline: intermediate files (ensemble chains), not results
+results/conditioning/_work/

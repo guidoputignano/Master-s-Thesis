@@ -1,19 +1,22 @@
 """Target-specific conditioning of endothelial monolayers.
 
-A monolayer-state model (orientation domains, junction destabilisation, junction damage, cell
-retention) calibrated on published results from the same parallel-plate chamber, and a protocol
-designer that turns the wall shear stress a device will see into a conditioning path.
+A monolayer-state model (ordering along or across the flow, collapse after shear changes, junction
+damage, cell retention) calibrated on published results from the same parallel-plate chamber, and a
+design of conditioning paths for the wall shear stress a device will see.
 
 Modules
 -------
-observations  published values (digitised or quoted) and the protocols that produced them
-model         the monolayer-state model, integrated for many protocols at once
-calibrate     least-squares calibration, the ensemble of accepted parameter sets, scenario
-              ensembles and the profile of the switch shear
-design        protocol design for a target shear, robust over the ensemble, reported as the
-              simplest near-optimal path
-device        one pump flow conditioning a device whose regions see different shears
-closed_loop   receding-horizon design with imaging feedback against monolayers it does not know
-_kernel       the model's time loop compiled with numba (checked against model.simulate)
-run_all       reproduces every result used in the paper
+observations  published values (digitised or quoted, with SE, reading resolution and source) and the
+              protocols that produced them
+model         the monolayer-state model and its parameter table (bounds with reasons)
+_kernel       the model's time loop compiled with numba
+calibrate     least-squares point fit, posterior ensemble (adaptive Metropolis), profiles, bound checks,
+              leave-out refits and sensitivity refits
+bill          the variant kernel for the bill of the model (removals, form changes, additions)
+design        design for a target shear: the posterior mean of the worst Q = R (1 - D) F over the use
+              window, over step, ramp and two-level paths, chosen by the one-standard-error rule; the
+              key claims K1-K4
+closed_loop   shrinking-horizon control with imaging feedback against held-out plants
+device        the HVAD inflow cannula with the shear bands of Ghodrati et al. 2020
+run_all       reproduces every result in results/conditioning
 """
