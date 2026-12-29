@@ -28,9 +28,10 @@ def test_parts_run_in_dependency_order():
     order = {p: i for i, p in enumerate(R.PARTS)}
     assert R.PARTS[0] == "point"
     assert order["profiles"] < order["ensemble"] < order["bounds"]
-    for p in ("map", "experiment", "keys", "loop", "device"):
+    for p in ("map", "experiment", "switch", "keys", "loop", "device"):
         assert order["ensemble"] < order[p]
     assert order["map"] < order["robustness"] and order["map"] < order["loop"]
+    assert order["experiment"] < order["switch"]
     # a selection is run in pipeline order, whatever order it is given in
     assert R.expand(["device", "map", "point"]) == ["point", "map", "device"]
     assert R.expand(["design"]) == list(R.DESIGN)

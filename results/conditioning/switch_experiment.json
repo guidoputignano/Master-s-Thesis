@@ -1,0 +1,5346 @@
+{
+ "problem": {
+  "question": "Where is the switch shear tau_x? The training data place it only in the interval 5-6 Pa (calibration.json point.interval); no training shear lies inside it.",
+  "protocol": "flat silicone, static culture until t = 0, then a constant shear L from t = 0 to T; the outcome is read at T. One arm per level.",
+  "levels": {
+   "values": [
+    1.4,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5,
+    7.75,
+    8.0
+   ],
+   "reason": "1.4 Pa, the lowest calibrated shear on silicone, and the grid of a quarter of the switch interval's width (0.25 Pa) anchored at its lower end up to 8 Pa, the highest calibrated shear on silicone: the interval's ends, quartiles and midpoint are levels (switch_levels). Finer check inside the interval: 'refinement'."
+  },
+  "durations_h": {
+   "main": 8.0,
+   "check": 16.0,
+   "reason": {
+    "main": "length of the Stefopoulos 2022 protocols (Figs. 1 and 4), the conditioning window T_c of experiment.json",
+    "check": "flow duration of the Robotti 2014 protocols (16 h of steady flow, thesis Sect. 3.3.4; observations.py)"
+   }
+  },
+  "draws": "calibration.json ensemble.draws: 400 posterior draws, tau_x uniform inside 5-6 Pa. The 1.4-4 Pa interval (ensemble.interval_weights) is not in the draws: 'interval_separation' and 'mixture_check'.",
+  "fraction_across": "fraction of the draws with tau_x < L (n_across: their number): the step switch orders native cells across the flow above tau_x (model.preference), along below",
+  "quantities": "angle (mean acute angle to the flow, deg), ar (aspect ratio), ci (connectivity, 1 - D), retention (R) of each draw at T; p5, p25, p50, p75, p95 percentiles, mean and SD (ddof 0) over the draws",
+  "branches": "along: draws with tau_x >= L; across: draws with tau_x < L. angle_median, angle_p5/p95, min, max: angle at T within the branch; matched_fraction_median, _min: A (along) or C (across) at T; tau_x_sd: SD of tau_x within the branch. probability: fraction of the draws in the branch",
+  "branch_difference_deg": "median angle of the across branch minus that of the along branch at T",
+  "branch_gap_deg": "smallest angle of the across branch minus the largest of the along branch (no overlap if > 0)",
+  "observability": "n_draws_angle_on_wrong_side_of_45: draws whose angle at T lies on the other branch's side of 45 deg (the definition of along and across); smallest_margin_to_45_deg: smallest |angle - 45|",
+  "resolution": {
+   "rule": "resolvable(SD, n) = 2 sqrt(2) SD / sqrt(n): the difference between two arms resolved at 2 SE with n repeats per arm (design.resolvable); resolved_n = |branch difference| >= resolvable(SD, n); n_needed = the smallest such n (ceil(8 SD^2 / d^2))",
+   "angle_sd": {
+    "sd": 5.17853,
+    "unit": "deg",
+    "level": "experiment",
+    "n_bands": 22,
+    "source": "Stefopoulos 2022 Figs. 1d,g and 4h,l: RMS of the between-experiment SDs (observations.pooled_between_sd('angle'))"
+   },
+   "repeats": [
+    3,
+    4
+   ],
+   "repeats_reason": "the n' = 3-4 independent experiments behind the Stefopoulos 2022 bands, as in experiment.json inputs.repeats_per_arm"
+  },
+  "tau_x_after": {
+   "tau_x_sd_before": "SD of tau_x over the draws (ddof 0)",
+   "tau_x_sd_after_expected": "sum over the two branches of P(branch) times the SD of tau_x within the branch: the expected posterior SD once the branch is observed",
+   "sd_reduction": "1 - tau_x_sd_after_expected / tau_x_sd_before",
+   "interval_width_after_expected": "P(along) (hi - c) + P(across) (c - lo), c = L clipped to the interval (lo, hi): the expected width of the interval left"
+  },
+  "best": "the level that minimises tau_x_sd_after_expected at the main duration (the lowest such level if tied), with its row's values; inside_switch_interval: the level lies strictly inside the interval; best_L_at_check_duration: the same minimiser at the check duration",
+  "refinement": "the same quantities inside the switch interval on the design's fine level grid (dL / 2 = 0.05 Pa, as design_map.json robustness), at the main duration; best_L and best_sd_reduction on the fine grid, grid_best_L and grid_best_sd_reduction on the level grid, reduction_lost_on_the_grid their difference",
+  "interval_separation": "the point fit restricted to the 1.4-4 Pa interval (calibration.json point.multistart['1.4-4'].theta) with tau_x at the ends moved inside by dL / 2 and at the midpoint (interval_points; the same sets as experiment.json robustness.single_sets): angle at the main duration for every level (angle_of_each_set; across_under_each_set: tau_x < L for the set). draws_angle_p5_p50_p95 and draws_fraction_across: the 400 draws at the same level. smallest_separation_deg = smallest |angle of a 1.4-4 set - angle of a draw| over the three sets and the 400 draws; separation_from_draws_median_deg = smallest |angle of a set - median angle of the draws|; separated_n = smallest_separation_deg >= resolvable(SD, n); n_needed for smallest_separation_deg. separating_levels: the levels separated at the first repeat count; separating_range: their lowest and highest; middle_of_the_range: its midpoint, equally far from both intervals. weight, delta_chi2, chi2: the interval's posterior weight, chi2 above the selected interval and best chi2 (calibration.json)",
+  "mixture_check": "the same as tau_x_after over all four intervals: the draws inside the selected interval and a uniform grid inside each other interval (the midpoints of 400 equal bins), each interval carrying its posterior weight (calibration.json ensemble.interval_weights). P_low_interval_before and branches[*].P_low_interval: probability of the 1.4-4 Pa interval before and within each branch. best_L: the level that minimises the expected SD; at_ensemble_best_L: the row at the level of 'best'. Assumes that a monolayer under a draw of the other intervals orders as the step switch demands by T, as the 1.4-4 Pa sets do ('interval_separation')",
+  "repeats_8pa": "experiment.json differences, chosen design against the step: n_needed = ceil(8 SD^2 / d^2) with d (median_difference) the median difference over the draws and SD the per-repeat SD of design.measurement_sd() (sd_level as stated there); n_needed_at_lower_bound with its lower bound (sd_lower_bound, lower_bound_experiment_sd) where given. None: d = 0, no number of repeats resolves it",
+  "status": "simulations of the model; no experiment has been run"
+ },
+ "inputs": {
+  "surface": "silicone_flat",
+  "switch_interval": [
+   5.0,
+   6.0
+  ],
+  "n_draws": 400,
+  "durations_h": [
+   8.0,
+   16.0
+  ],
+  "repeats_per_arm": [
+   3,
+   4
+  ]
+ },
+ "by_T": {
+  "8": {
+   "T_h": 8.0,
+   "rows": [
+    {
+     "L": 1.4,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 1.5,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 1.75,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 2.0,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 2.25,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 2.5,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 2.75,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 3.0,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 3.25,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 3.5,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 3.75,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 4.0,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 4.25,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 4.5,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 4.75,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 0.990041,
+      "p25": 0.997143,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 0.997944,
+      "sd": 0.00342177
+     },
+     "retention": {
+      "p5": 0.991027,
+      "p25": 0.997362,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 0.998167,
+      "sd": 0.00310982
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 5.0,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 0.97037,
+      "p25": 0.975081,
+      "p50": 0.978345,
+      "p75": 0.982064,
+      "p95": 0.988699,
+      "mean": 0.978615,
+      "sd": 0.00546939
+     },
+     "retention": {
+      "p5": 0.972643,
+      "p25": 0.97858,
+      "p50": 0.981686,
+      "p75": 0.985615,
+      "p95": 0.991072,
+      "mean": 0.981823,
+      "sd": 0.00546573
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 5.25,
+     "fraction_across": 0.2275,
+     "n_across": 91,
+     "angle": {
+      "p5": 20.85,
+      "p25": 21.8245,
+      "p50": 22.4998,
+      "p75": 23.8163,
+      "p95": 81.1295,
+      "mean": 35.4724,
+      "sd": 24.4685
+     },
+     "ar": {
+      "p5": 2.87675,
+      "p25": 2.93664,
+      "p50": 2.97848,
+      "p75": 3.04396,
+      "p95": 3.35098,
+      "mean": 3.03876,
+      "sd": 0.158564
+     },
+     "ci": {
+      "p5": 0.911059,
+      "p25": 0.946845,
+      "p50": 0.955108,
+      "p75": 0.959095,
+      "p95": 0.965557,
+      "mean": 0.948346,
+      "sd": 0.0172626
+     },
+     "retention": {
+      "p5": 0.952918,
+      "p25": 0.95919,
+      "p50": 0.963699,
+      "p75": 0.968395,
+      "p95": 0.972883,
+      "mean": 0.963418,
+      "sd": 0.00638716
+     },
+     "branches": {
+      "along": {
+       "probability": 0.7725,
+       "n": 309,
+       "angle_median": 22.2429,
+       "angle_p5": 20.7394,
+       "angle_p95": 23.5377,
+       "angle_min": 19.8657,
+       "angle_max": 24.5329,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.21898
+      },
+      "across": {
+       "probability": 0.2275,
+       "n": 91,
+       "angle_median": 80.5255,
+       "angle_p5": 79.2377,
+       "angle_p95": 81.8495,
+       "angle_min": 78.496,
+       "angle_max": 82.0608,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.0698546
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.4671,
+     "branch_difference_deg": 58.2826,
+     "branch_gap_deg": 53.9632,
+     "resolvable_n3": 8.45651,
+     "resolved_n3": true,
+     "resolvable_n4": 7.32355,
+     "resolved_n4": true,
+     "n_needed": 1,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.185054,
+     "sd_reduction": 0.36115,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 0.63625
+    },
+    {
+     "L": 5.5,
+     "fraction_across": 0.45,
+     "n_across": 180,
+     "angle": {
+      "p5": 21.1237,
+      "p25": 22.181,
+      "p50": 23.4144,
+      "p75": 80.5269,
+      "p95": 81.7468,
+      "mean": 48.5061,
+      "sd": 29.0827
+     },
+     "ar": {
+      "p5": 2.88532,
+      "p25": 2.95352,
+      "p50": 3.02608,
+      "p75": 3.31153,
+      "p95": 3.37686,
+      "mean": 3.11946,
+      "sd": 0.185416
+     },
+     "ci": {
+      "p5": 0.864267,
+      "p25": 0.883566,
+      "p50": 0.926366,
+      "p75": 0.936729,
+      "p95": 0.944887,
+      "mean": 0.910933,
+      "sd": 0.0290119
+     },
+     "retention": {
+      "p5": 0.932019,
+      "p25": 0.939855,
+      "p50": 0.945648,
+      "p75": 0.951308,
+      "p95": 0.956992,
+      "mean": 0.945364,
+      "sd": 0.00784458
+     },
+     "branches": {
+      "along": {
+       "probability": 0.55,
+       "n": 220,
+       "angle_median": 22.2497,
+       "angle_p5": 20.7836,
+       "angle_p95": 23.5436,
+       "angle_min": 19.8657,
+       "angle_max": 24.2256,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.141474
+      },
+      "across": {
+       "probability": 0.45,
+       "n": 180,
+       "angle_median": 80.6526,
+       "angle_p5": 79.2491,
+       "angle_p95": 82.042,
+       "angle_min": 78.496,
+       "angle_max": 82.7732,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.135641
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.7744,
+     "branch_difference_deg": 58.4029,
+     "branch_gap_deg": 54.2704,
+     "resolvable_n3": 8.45651,
+     "resolved_n3": true,
+     "resolvable_n4": 7.32355,
+     "resolved_n4": true,
+     "n_needed": 1,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.138849,
+     "sd_reduction": 0.520659,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 0.5
+    },
+    {
+     "L": 5.75,
+     "fraction_across": 0.7125,
+     "n_across": 285,
+     "angle": {
+      "p5": 21.5037,
+      "p25": 23.0634,
+      "p50": 80.2099,
+      "p75": 80.9377,
+      "p95": 81.9126,
+      "mean": 63.842,
+      "sd": 26.4648
+     },
+     "ar": {
+      "p5": 2.91202,
+      "p25": 3.02393,
+      "p50": 3.29001,
+      "p75": 3.34047,
+      "p95": 3.3968,
+      "mean": 3.21549,
+      "sd": 0.170738
+     },
+     "ci": {
+      "p5": 0.821798,
+      "p25": 0.838733,
+      "p50": 0.852629,
+      "p75": 0.905328,
+      "p95": 0.921749,
+      "mean": 0.864507,
+      "sd": 0.0342544
+     },
+     "retention": {
+      "p5": 0.91182,
+      "p25": 0.920912,
+      "p50": 0.927831,
+      "p75": 0.934768,
+      "p95": 0.942625,
+      "mean": 0.927653,
+      "sd": 0.00953719
+     },
+     "branches": {
+      "along": {
+       "probability": 0.2875,
+       "n": 115,
+       "angle_median": 22.2678,
+       "angle_p5": 20.7723,
+       "angle_p95": 23.4949,
+       "angle_min": 20.344,
+       "angle_max": 24.1062,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.0660508
+      },
+      "across": {
+       "probability": 0.7125,
+       "n": 285,
+       "angle_median": 80.6837,
+       "angle_p5": 79.203,
+       "angle_p95": 82.0387,
+       "angle_min": 77.7804,
+       "angle_max": 82.7732,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.218843
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.8938,
+     "branch_difference_deg": 58.416,
+     "branch_gap_deg": 53.6742,
+     "resolvable_n3": 8.45651,
+     "resolved_n3": true,
+     "resolvable_n4": 7.32355,
+     "resolved_n4": true,
+     "n_needed": 1,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.174916,
+     "sd_reduction": 0.39615,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 0.60625
+    },
+    {
+     "L": 6.0,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.781273,
+      "p25": 0.79766,
+      "p50": 0.808278,
+      "p75": 0.820467,
+      "p95": 0.837041,
+      "mean": 0.808852,
+      "sd": 0.0166946
+     },
+     "retention": {
+      "p5": 0.891268,
+      "p25": 0.902258,
+      "p50": 0.910522,
+      "p75": 0.918507,
+      "p95": 0.927822,
+      "mean": 0.91028,
+      "sd": 0.0113139
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 6.25,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.742804,
+      "p25": 0.762145,
+      "p50": 0.774996,
+      "p75": 0.788803,
+      "p95": 0.80661,
+      "mean": 0.775033,
+      "sd": 0.0192491
+     },
+     "retention": {
+      "p5": 0.871476,
+      "p25": 0.884025,
+      "p50": 0.893562,
+      "p75": 0.902568,
+      "p95": 0.913577,
+      "mean": 0.893237,
+      "sd": 0.0131035
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 6.5,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.706609,
+      "p25": 0.72836,
+      "p50": 0.742716,
+      "p75": 0.757918,
+      "p95": 0.777475,
+      "mean": 0.742645,
+      "sd": 0.0216833
+     },
+     "retention": {
+      "p5": 0.851652,
+      "p25": 0.866162,
+      "p50": 0.877009,
+      "p75": 0.886786,
+      "p95": 0.899543,
+      "mean": 0.876519,
+      "sd": 0.0148713
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 6.75,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.671757,
+      "p25": 0.69557,
+      "p50": 0.711698,
+      "p75": 0.728774,
+      "p95": 0.75058,
+      "mean": 0.711626,
+      "sd": 0.0239511
+     },
+     "retention": {
+      "p5": 0.832202,
+      "p25": 0.84842,
+      "p50": 0.860285,
+      "p75": 0.871618,
+      "p95": 0.886369,
+      "mean": 0.860118,
+      "sd": 0.0165994
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 7.0,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.6393,
+      "p25": 0.664317,
+      "p50": 0.682489,
+      "p75": 0.700468,
+      "p95": 0.723999,
+      "mean": 0.681919,
+      "sd": 0.0260349
+     },
+     "retention": {
+      "p5": 0.813626,
+      "p25": 0.831245,
+      "p50": 0.844506,
+      "p75": 0.857054,
+      "p95": 0.872849,
+      "mean": 0.84403,
+      "sd": 0.0182783
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 7.25,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.608117,
+      "p25": 0.634882,
+      "p50": 0.65392,
+      "p75": 0.673211,
+      "p95": 0.699128,
+      "mean": 0.653466,
+      "sd": 0.0279305
+     },
+     "retention": {
+      "p5": 0.795735,
+      "p25": 0.814315,
+      "p50": 0.828704,
+      "p75": 0.842558,
+      "p95": 0.859522,
+      "mean": 0.828247,
+      "sd": 0.0199029
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 7.5,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.577148,
+      "p25": 0.606334,
+      "p50": 0.626573,
+      "p75": 0.646329,
+      "p95": 0.674514,
+      "mean": 0.626214,
+      "sd": 0.0296409
+     },
+     "retention": {
+      "p5": 0.777317,
+      "p25": 0.798007,
+      "p50": 0.813144,
+      "p75": 0.828306,
+      "p95": 0.846398,
+      "mean": 0.812765,
+      "sd": 0.0214708
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 7.75,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.548366,
+      "p25": 0.579271,
+      "p50": 0.600226,
+      "p75": 0.620907,
+      "p95": 0.651175,
+      "mean": 0.600113,
+      "sd": 0.0311727
+     },
+     "retention": {
+      "p5": 0.75971,
+      "p25": 0.781747,
+      "p50": 0.798203,
+      "p75": 0.814374,
+      "p95": 0.833474,
+      "mean": 0.797576,
+      "sd": 0.0229809
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 8.0,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.520752,
+      "p25": 0.55338,
+      "p50": 0.574752,
+      "p75": 0.596168,
+      "p95": 0.629095,
+      "mean": 0.575112,
+      "sd": 0.032534
+     },
+     "retention": {
+      "p5": 0.742592,
+      "p25": 0.765683,
+      "p50": 0.783235,
+      "p75": 0.800641,
+      "p95": 0.820747,
+      "mean": 0.782676,
+      "sd": 0.0244328
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    }
+   ]
+  },
+  "16": {
+   "T_h": 16.0,
+   "rows": [
+    {
+     "L": 1.4,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 1.5,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 1.75,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 2.0,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 2.25,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 2.5,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 2.75,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 3.0,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 3.25,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 3.5,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 3.75,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 4.0,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 4.25,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 4.5,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "retention": {
+      "p5": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 1.0,
+      "sd": 0.0
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 4.75,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 0.990041,
+      "p25": 0.997143,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 0.997944,
+      "sd": 0.00342177
+     },
+     "retention": {
+      "p5": 0.982134,
+      "p25": 0.994732,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 1.0,
+      "mean": 0.996347,
+      "sd": 0.00618901
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 5.0,
+     "fraction_across": 0.0,
+     "n_across": 0,
+     "angle": {
+      "p5": 20.6944,
+      "p25": 21.5635,
+      "p50": 22.2285,
+      "p75": 22.7161,
+      "p95": 23.5541,
+      "mean": 22.1768,
+      "sd": 0.867332
+     },
+     "ar": {
+      "p5": 2.86843,
+      "p25": 2.9259,
+      "p50": 2.96006,
+      "p75": 2.99084,
+      "p95": 3.03635,
+      "mean": 2.95725,
+      "sd": 0.0501632
+     },
+     "ci": {
+      "p5": 0.97037,
+      "p25": 0.975081,
+      "p50": 0.978345,
+      "p75": 0.982064,
+      "p95": 0.988699,
+      "mean": 0.978615,
+      "sd": 0.00546939
+     },
+     "retention": {
+      "p5": 0.946034,
+      "p25": 0.957618,
+      "p50": 0.963706,
+      "p75": 0.971437,
+      "p95": 0.982223,
+      "mean": 0.964007,
+      "sd": 0.0107258
+     },
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 22.2285,
+       "angle_p5": 20.6944,
+       "angle_p95": 23.5541,
+       "angle_min": 19.8657,
+       "angle_max": 24.8159,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      },
+      "across": null
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.1841,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 5.25,
+     "fraction_across": 0.2275,
+     "n_across": 91,
+     "angle": {
+      "p5": 20.85,
+      "p25": 21.8245,
+      "p50": 22.4998,
+      "p75": 23.8163,
+      "p95": 81.1295,
+      "mean": 35.4724,
+      "sd": 24.4685
+     },
+     "ar": {
+      "p5": 2.87675,
+      "p25": 2.93664,
+      "p50": 2.97848,
+      "p75": 3.04396,
+      "p95": 3.35098,
+      "mean": 3.03876,
+      "sd": 0.158564
+     },
+     "ci": {
+      "p5": 0.911059,
+      "p25": 0.946845,
+      "p50": 0.955108,
+      "p75": 0.959095,
+      "p95": 0.965557,
+      "mean": 0.948346,
+      "sd": 0.0172626
+     },
+     "retention": {
+      "p5": 0.908052,
+      "p25": 0.920045,
+      "p50": 0.928716,
+      "p75": 0.937789,
+      "p95": 0.946501,
+      "mean": 0.928216,
+      "sd": 0.0122974
+     },
+     "branches": {
+      "along": {
+       "probability": 0.7725,
+       "n": 309,
+       "angle_median": 22.2429,
+       "angle_p5": 20.7394,
+       "angle_p95": 23.5377,
+       "angle_min": 19.8657,
+       "angle_max": 24.5329,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.21898
+      },
+      "across": {
+       "probability": 0.2275,
+       "n": 91,
+       "angle_median": 80.5255,
+       "angle_p5": 79.2377,
+       "angle_p95": 81.8495,
+       "angle_min": 78.496,
+       "angle_max": 82.0608,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.0698546
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.4671,
+     "branch_difference_deg": 58.2826,
+     "branch_gap_deg": 53.9632,
+     "resolvable_n3": 8.45651,
+     "resolved_n3": true,
+     "resolvable_n4": 7.32355,
+     "resolved_n4": true,
+     "n_needed": 1,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.185054,
+     "sd_reduction": 0.36115,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 0.63625
+    },
+    {
+     "L": 5.5,
+     "fraction_across": 0.45,
+     "n_across": 180,
+     "angle": {
+      "p5": 21.1237,
+      "p25": 22.181,
+      "p50": 23.4144,
+      "p75": 80.5269,
+      "p95": 81.7468,
+      "mean": 48.5061,
+      "sd": 29.0827
+     },
+     "ar": {
+      "p5": 2.88532,
+      "p25": 2.95352,
+      "p50": 3.02608,
+      "p75": 3.31153,
+      "p95": 3.37686,
+      "mean": 3.11946,
+      "sd": 0.185416
+     },
+     "ci": {
+      "p5": 0.864267,
+      "p25": 0.883566,
+      "p50": 0.926366,
+      "p75": 0.936729,
+      "p95": 0.944887,
+      "mean": 0.910933,
+      "sd": 0.0290119
+     },
+     "retention": {
+      "p5": 0.86866,
+      "p25": 0.883327,
+      "p50": 0.89425,
+      "p75": 0.904987,
+      "p95": 0.915833,
+      "mean": 0.893774,
+      "sd": 0.0148215
+     },
+     "branches": {
+      "along": {
+       "probability": 0.55,
+       "n": 220,
+       "angle_median": 22.2497,
+       "angle_p5": 20.7836,
+       "angle_p95": 23.5436,
+       "angle_min": 19.8657,
+       "angle_max": 24.2256,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.141474
+      },
+      "across": {
+       "probability": 0.45,
+       "n": 180,
+       "angle_median": 80.6526,
+       "angle_p5": 79.2491,
+       "angle_p95": 82.042,
+       "angle_min": 78.496,
+       "angle_max": 82.7732,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.135641
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.7744,
+     "branch_difference_deg": 58.4029,
+     "branch_gap_deg": 54.2704,
+     "resolvable_n3": 8.45651,
+     "resolved_n3": true,
+     "resolvable_n4": 7.32355,
+     "resolved_n4": true,
+     "n_needed": 1,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.138849,
+     "sd_reduction": 0.520659,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 0.5
+    },
+    {
+     "L": 5.75,
+     "fraction_across": 0.7125,
+     "n_across": 285,
+     "angle": {
+      "p5": 21.5037,
+      "p25": 23.0634,
+      "p50": 80.2099,
+      "p75": 80.9377,
+      "p95": 81.9126,
+      "mean": 63.842,
+      "sd": 26.4648
+     },
+     "ar": {
+      "p5": 2.91202,
+      "p25": 3.02393,
+      "p50": 3.29001,
+      "p75": 3.34047,
+      "p95": 3.3968,
+      "mean": 3.21549,
+      "sd": 0.170738
+     },
+     "ci": {
+      "p5": 0.821798,
+      "p25": 0.838733,
+      "p50": 0.852629,
+      "p75": 0.905328,
+      "p95": 0.921749,
+      "mean": 0.864507,
+      "sd": 0.0342544
+     },
+     "retention": {
+      "p5": 0.831416,
+      "p25": 0.848078,
+      "p50": 0.86087,
+      "p75": 0.873791,
+      "p95": 0.888542,
+      "mean": 0.860631,
+      "sd": 0.0176842
+     },
+     "branches": {
+      "along": {
+       "probability": 0.2875,
+       "n": 115,
+       "angle_median": 22.2678,
+       "angle_p5": 20.7723,
+       "angle_p95": 23.4949,
+       "angle_min": 20.344,
+       "angle_max": 24.1062,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.0660508
+      },
+      "across": {
+       "probability": 0.7125,
+       "n": 285,
+       "angle_median": 80.6837,
+       "angle_p5": 79.203,
+       "angle_p95": 82.0387,
+       "angle_min": 77.7804,
+       "angle_max": 82.7732,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.218843
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 20.8938,
+     "branch_difference_deg": 58.416,
+     "branch_gap_deg": 53.6742,
+     "resolvable_n3": 8.45651,
+     "resolved_n3": true,
+     "resolvable_n4": 7.32355,
+     "resolved_n4": true,
+     "n_needed": 1,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.174916,
+     "sd_reduction": 0.39615,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 0.60625
+    },
+    {
+     "L": 6.0,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.781273,
+      "p25": 0.79766,
+      "p50": 0.808278,
+      "p75": 0.820467,
+      "p95": 0.837041,
+      "mean": 0.808852,
+      "sd": 0.0166946
+     },
+     "retention": {
+      "p5": 0.794359,
+      "p25": 0.814069,
+      "p50": 0.829051,
+      "p75": 0.843656,
+      "p95": 0.860854,
+      "mean": 0.828737,
+      "sd": 0.0205884
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 6.25,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.742804,
+      "p25": 0.762145,
+      "p50": 0.774996,
+      "p75": 0.788803,
+      "p95": 0.80661,
+      "mean": 0.775033,
+      "sd": 0.0192491
+     },
+     "retention": {
+      "p5": 0.75947,
+      "p25": 0.7815,
+      "p50": 0.798454,
+      "p75": 0.814628,
+      "p95": 0.834623,
+      "mean": 0.798044,
+      "sd": 0.0234017
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 6.5,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.706609,
+      "p25": 0.72836,
+      "p50": 0.742716,
+      "p75": 0.757918,
+      "p95": 0.777475,
+      "mean": 0.742645,
+      "sd": 0.0216833
+     },
+     "retention": {
+      "p5": 0.725312,
+      "p25": 0.750237,
+      "p50": 0.769144,
+      "p75": 0.78639,
+      "p95": 0.809177,
+      "mean": 0.768506,
+      "sd": 0.0260652
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 6.75,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.671757,
+      "p25": 0.69557,
+      "p50": 0.711698,
+      "p75": 0.728774,
+      "p95": 0.75058,
+      "mean": 0.711626,
+      "sd": 0.0239511
+     },
+     "retention": {
+      "p5": 0.69256,
+      "p25": 0.719816,
+      "p50": 0.74009,
+      "p75": 0.759718,
+      "p95": 0.78565,
+      "mean": 0.740079,
+      "sd": 0.0285538
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 7.0,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.6393,
+      "p25": 0.664317,
+      "p50": 0.682489,
+      "p75": 0.700468,
+      "p95": 0.723999,
+      "mean": 0.681919,
+      "sd": 0.0260349
+     },
+     "retention": {
+      "p5": 0.661988,
+      "p25": 0.690968,
+      "p50": 0.713191,
+      "p75": 0.734542,
+      "p95": 0.761866,
+      "mean": 0.71272,
+      "sd": 0.0308584
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 7.25,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.608117,
+      "p25": 0.634882,
+      "p50": 0.65392,
+      "p75": 0.673211,
+      "p95": 0.699128,
+      "mean": 0.653466,
+      "sd": 0.0279305
+     },
+     "retention": {
+      "p5": 0.633194,
+      "p25": 0.663108,
+      "p50": 0.68675,
+      "p75": 0.709905,
+      "p95": 0.738778,
+      "mean": 0.686389,
+      "sd": 0.0329784
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 7.5,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.577148,
+      "p25": 0.606334,
+      "p50": 0.626573,
+      "p75": 0.646329,
+      "p95": 0.674514,
+      "mean": 0.626214,
+      "sd": 0.0296409
+     },
+     "retention": {
+      "p5": 0.604221,
+      "p25": 0.636814,
+      "p50": 0.661203,
+      "p75": 0.686091,
+      "p95": 0.716389,
+      "mean": 0.661047,
+      "sd": 0.0349176
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 7.75,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.548366,
+      "p25": 0.579271,
+      "p50": 0.600226,
+      "p75": 0.620907,
+      "p95": 0.651175,
+      "mean": 0.600113,
+      "sd": 0.0311727
+     },
+     "retention": {
+      "p5": 0.577159,
+      "p25": 0.611129,
+      "p50": 0.637128,
+      "p75": 0.663205,
+      "p95": 0.694678,
+      "mean": 0.636656,
+      "sd": 0.0366821
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    },
+    {
+     "L": 8.0,
+     "fraction_across": 1.0,
+     "n_across": 400,
+     "angle": {
+      "p5": 79.2508,
+      "p25": 80.115,
+      "p50": 80.6275,
+      "p75": 81.1466,
+      "p95": 81.9877,
+      "mean": 80.6198,
+      "sd": 0.83891
+     },
+     "ar": {
+      "p5": 3.23351,
+      "p25": 3.28335,
+      "p50": 3.32202,
+      "p75": 3.35659,
+      "p95": 3.40821,
+      "mean": 3.31992,
+      "sd": 0.0530986
+     },
+     "ci": {
+      "p5": 0.520752,
+      "p25": 0.55338,
+      "p50": 0.574752,
+      "p75": 0.596168,
+      "p95": 0.629095,
+      "mean": 0.575112,
+      "sd": 0.032534
+     },
+     "retention": {
+      "p5": 0.551443,
+      "p25": 0.58627,
+      "p50": 0.613457,
+      "p75": 0.641027,
+      "p95": 0.673626,
+      "mean": 0.613179,
+      "sd": 0.0382792
+     },
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "n": 400,
+       "angle_median": 80.6275,
+       "angle_p5": 79.2508,
+       "angle_p95": 81.9877,
+       "angle_min": 77.7804,
+       "angle_max": 83.3051,
+       "matched_fraction_median": 1.0,
+       "matched_fraction_min": 1.0,
+       "tau_x_sd": 0.289667
+      }
+     },
+     "n_draws_angle_on_wrong_side_of_45": 0,
+     "smallest_margin_to_45_deg": 32.7804,
+     "branch_difference_deg": null,
+     "tau_x_sd_before": 0.289667,
+     "tau_x_sd_after_expected": 0.289667,
+     "sd_reduction": 0.0,
+     "interval_width_before": 1.0,
+     "interval_width_after_expected": 1.0
+    }
+   ]
+  }
+ },
+ "best": {
+  "T_h": 8.0,
+  "L": 5.5,
+  "fraction_across": 0.45,
+  "tau_x_sd_before": 0.289667,
+  "tau_x_sd_after_expected": 0.138849,
+  "sd_reduction": 0.520659,
+  "interval_width_after_expected": 0.5,
+  "branches": {
+   "along": {
+    "probability": 0.55,
+    "angle_median": 22.2497
+   },
+   "across": {
+    "probability": 0.45,
+    "angle_median": 80.6526
+   }
+  },
+  "branch_difference_deg": 58.4029,
+  "n_needed": 1,
+  "resolved_n3": true,
+  "resolved_n4": true,
+  "inside_switch_interval": true,
+  "best_L_at_check_duration": 5.5
+ },
+ "refinement": {
+  "dL": 0.05,
+  "rows": [
+   {
+    "L": 5.0,
+    "fraction_across": 0.0,
+    "tau_x_sd_after_expected": 0.289667,
+    "sd_reduction": 0.0,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.05,
+    "fraction_across": 0.03,
+    "tau_x_sd_after_expected": 0.271954,
+    "sd_reduction": 0.0611518,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.1,
+    "fraction_across": 0.0775,
+    "tau_x_sd_after_expected": 0.246551,
+    "sd_reduction": 0.148847,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.15,
+    "fraction_across": 0.12,
+    "tau_x_sd_after_expected": 0.226871,
+    "sd_reduction": 0.216787,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.2,
+    "fraction_across": 0.175,
+    "tau_x_sd_after_expected": 0.204432,
+    "sd_reduction": 0.294254,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.25,
+    "fraction_across": 0.2275,
+    "tau_x_sd_after_expected": 0.185054,
+    "sd_reduction": 0.36115,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.3,
+    "fraction_across": 0.2875,
+    "tau_x_sd_after_expected": 0.165498,
+    "sd_reduction": 0.428662,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.35,
+    "fraction_across": 0.3275,
+    "tau_x_sd_after_expected": 0.154394,
+    "sd_reduction": 0.466995,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.4,
+    "fraction_across": 0.38,
+    "tau_x_sd_after_expected": 0.143543,
+    "sd_reduction": 0.504457,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.45,
+    "fraction_across": 0.405,
+    "tau_x_sd_after_expected": 0.140065,
+    "sd_reduction": 0.516462,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.5,
+    "fraction_across": 0.45,
+    "tau_x_sd_after_expected": 0.138849,
+    "sd_reduction": 0.520659,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.55,
+    "fraction_across": 0.51,
+    "tau_x_sd_after_expected": 0.138629,
+    "sd_reduction": 0.521419,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.6,
+    "fraction_across": 0.5375,
+    "tau_x_sd_after_expected": 0.140359,
+    "sd_reduction": 0.515446,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.65,
+    "fraction_across": 0.5975,
+    "tau_x_sd_after_expected": 0.149704,
+    "sd_reduction": 0.483185,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.7,
+    "fraction_across": 0.65,
+    "tau_x_sd_after_expected": 0.160235,
+    "sd_reduction": 0.44683,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.75,
+    "fraction_across": 0.7125,
+    "tau_x_sd_after_expected": 0.174916,
+    "sd_reduction": 0.39615,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.8,
+    "fraction_across": 0.7525,
+    "tau_x_sd_after_expected": 0.186269,
+    "sd_reduction": 0.356957,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.85,
+    "fraction_across": 0.82,
+    "tau_x_sd_after_expected": 0.210587,
+    "sd_reduction": 0.273004,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.9,
+    "fraction_across": 0.885,
+    "tau_x_sd_after_expected": 0.23676,
+    "sd_reduction": 0.18265,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 5.95,
+    "fraction_across": 0.955,
+    "tau_x_sd_after_expected": 0.267331,
+    "sd_reduction": 0.0771114,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   },
+   {
+    "L": 6.0,
+    "fraction_across": 1.0,
+    "tau_x_sd_after_expected": 0.289667,
+    "sd_reduction": 0.0,
+    "n_draws_angle_on_wrong_side_of_45": 0
+   }
+  ],
+  "best_L": 5.55,
+  "best_sd_reduction": 0.521419,
+  "grid_best_L": 5.5,
+  "grid_best_sd_reduction": 0.520659,
+  "reduction_lost_on_the_grid": 0.000759488
+ },
+ "interval_separation": {
+  "interval": "1.4-4",
+  "weight": 0.0965802,
+  "delta_chi2": 10.3567,
+  "chi2": 133.847,
+  "tau_x_of_the_sets": [
+   1.45,
+   2.7,
+   3.95
+  ],
+  "T_h": 8.0,
+  "rows": [
+   {
+    "L": 1.4,
+    "angle_of_each_set": {
+     "1.45": 21.8596,
+     "2.7": 21.8596,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": false,
+     "2.7": false,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 1.5,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 21.8596,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": false,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 1.75,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 21.8596,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": false,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 2.0,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 21.8596,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": false,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 2.25,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 21.8596,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": false,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 2.5,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 21.8596,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": false,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 2.75,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 3.0,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 3.25,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 3.5,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 3.75,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 21.8596
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": false
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 6.31709e-05,
+    "separation_from_draws_median_deg": 0.368928,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 53761229462
+   },
+   {
+    "L": 4.0,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 55.9317,
+    "separation_from_draws_median_deg": 58.519,
+    "separated_n3": true,
+    "separated_n4": true,
+    "n_needed": 1
+   },
+   {
+    "L": 4.25,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 55.9317,
+    "separation_from_draws_median_deg": 58.519,
+    "separated_n3": true,
+    "separated_n4": true,
+    "n_needed": 1
+   },
+   {
+    "L": 4.5,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 55.9317,
+    "separation_from_draws_median_deg": 58.519,
+    "separated_n3": true,
+    "separated_n4": true,
+    "n_needed": 1
+   },
+   {
+    "L": 4.75,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 55.9317,
+    "separation_from_draws_median_deg": 58.519,
+    "separated_n3": true,
+    "separated_n4": true,
+    "n_needed": 1
+   },
+   {
+    "L": 5.0,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     20.6944,
+     22.2285,
+     23.5541
+    ],
+    "draws_fraction_across": 0.0,
+    "smallest_separation_deg": 55.9317,
+    "separation_from_draws_median_deg": 58.519,
+    "separated_n3": true,
+    "separated_n4": true,
+    "n_needed": 1
+   },
+   {
+    "L": 5.25,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     20.85,
+     22.4998,
+     81.1295
+    ],
+    "draws_fraction_across": 0.2275,
+    "smallest_separation_deg": 0.0044076,
+    "separation_from_draws_median_deg": 58.2478,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 11043306
+   },
+   {
+    "L": 5.5,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     21.1237,
+     23.4144,
+     81.7468
+    ],
+    "draws_fraction_across": 0.45,
+    "smallest_separation_deg": 0.0044076,
+    "separation_from_draws_median_deg": 57.3331,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 11043306
+   },
+   {
+    "L": 5.75,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     21.5037,
+     80.2099,
+     81.9126
+    ],
+    "draws_fraction_across": 0.7125,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.537607,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   },
+   {
+    "L": 6.0,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     79.2508,
+     80.6275,
+     81.9877
+    ],
+    "draws_fraction_across": 1.0,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.120058,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   },
+   {
+    "L": 6.25,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     79.2508,
+     80.6275,
+     81.9877
+    ],
+    "draws_fraction_across": 1.0,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.120058,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   },
+   {
+    "L": 6.5,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     79.2508,
+     80.6275,
+     81.9877
+    ],
+    "draws_fraction_across": 1.0,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.120058,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   },
+   {
+    "L": 6.75,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     79.2508,
+     80.6275,
+     81.9877
+    ],
+    "draws_fraction_across": 1.0,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.120058,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   },
+   {
+    "L": 7.0,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     79.2508,
+     80.6275,
+     81.9877
+    ],
+    "draws_fraction_across": 1.0,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.120058,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   },
+   {
+    "L": 7.25,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     79.2508,
+     80.6275,
+     81.9877
+    ],
+    "draws_fraction_across": 1.0,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.120058,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   },
+   {
+    "L": 7.5,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     79.2508,
+     80.6275,
+     81.9877
+    ],
+    "draws_fraction_across": 1.0,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.120058,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   },
+   {
+    "L": 7.75,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     79.2508,
+     80.6275,
+     81.9877
+    ],
+    "draws_fraction_across": 1.0,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.120058,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   },
+   {
+    "L": 8.0,
+    "angle_of_each_set": {
+     "1.45": 80.7476,
+     "2.7": 80.7476,
+     "3.95": 80.7476
+    },
+    "across_under_each_set": {
+     "1.45": true,
+     "2.7": true,
+     "3.95": true
+    },
+    "draws_angle_p5_p50_p95": [
+     79.2508,
+     80.6275,
+     81.9877
+    ],
+    "draws_fraction_across": 1.0,
+    "smallest_separation_deg": 0.00285915,
+    "separation_from_draws_median_deg": 0.120058,
+    "separated_n3": false,
+    "separated_n4": false,
+    "n_needed": 26243933
+   }
+  ],
+  "separating_levels": [
+   4.0,
+   4.25,
+   4.5,
+   4.75,
+   5.0
+  ],
+  "separating_range": [
+   4.0,
+   5.0
+  ],
+  "middle_of_the_range": 4.5,
+  "smallest_separation_in_the_range_deg": 55.9317
+ },
+ "mixture_check": {
+  "weights": {
+   "1.4-4": 0.0965802,
+   "4-5": 0.00246764,
+   "5-6": 0.899453,
+   "6-8": 0.00149962
+  },
+  "rows": [
+   {
+    "L": 1.4,
+    "fraction_across": 0.0,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.913484,
+    "sd_reduction": 0.0,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 1.0,
+      "tau_x_sd": 0.913484,
+      "P_low_interval": 0.0965802
+     },
+     "across": null
+    }
+   },
+   {
+    "L": 1.5,
+    "fraction_across": 0.00362176,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.882683,
+    "sd_reduction": 0.0337175,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.996378,
+      "tau_x_sd": 0.88579,
+      "P_low_interval": 0.0932964
+     },
+     "across": {
+      "probability": 0.00362176,
+      "tau_x_sd": 0.0280832,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 1.75,
+    "fraction_across": 0.0130383,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.805619,
+    "sd_reduction": 0.118081,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.986962,
+      "tau_x_sd": 0.814923,
+      "P_low_interval": 0.0846455
+     },
+     "across": {
+      "probability": 0.0130383,
+      "tau_x_sd": 0.101308,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 2.0,
+    "fraction_across": 0.0222135,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.734819,
+    "sd_reduction": 0.195586,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.977787,
+      "tau_x_sd": 0.747591,
+      "P_low_interval": 0.0760563
+     },
+     "across": {
+      "probability": 0.0222135,
+      "tau_x_sd": 0.172618,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 2.25,
+    "fraction_across": 0.03163,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.666709,
+    "sd_reduction": 0.270147,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.96837,
+      "tau_x_sd": 0.680457,
+      "P_low_interval": 0.0670717
+     },
+     "across": {
+      "probability": 0.03163,
+      "tau_x_sd": 0.2458,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 2.5,
+    "fraction_across": 0.0408051,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.604956,
+    "sd_reduction": 0.337749,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.959195,
+      "tau_x_sd": 0.617201,
+      "P_low_interval": 0.0581478
+     },
+     "across": {
+      "probability": 0.0408051,
+      "tau_x_sd": 0.317104,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 2.75,
+    "fraction_across": 0.0502217,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.546534,
+    "sd_reduction": 0.401704,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.949778,
+      "tau_x_sd": 0.554796,
+      "P_low_interval": 0.0488098
+     },
+     "across": {
+      "probability": 0.0502217,
+      "tau_x_sd": 0.390284,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 3.0,
+    "fraction_across": 0.0593968,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.49471,
+    "sd_reduction": 0.458436,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.940603,
+      "tau_x_sd": 0.496802,
+      "P_low_interval": 0.0395314
+     },
+     "across": {
+      "probability": 0.0593968,
+      "tau_x_sd": 0.461588,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 3.25,
+    "fraction_across": 0.0688134,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.447111,
+    "sd_reduction": 0.510543,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.931187,
+      "tau_x_sd": 0.440633,
+      "P_low_interval": 0.0298187
+     },
+     "across": {
+      "probability": 0.0688134,
+      "tau_x_sd": 0.534767,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 3.5,
+    "fraction_across": 0.0779885,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.406614,
+    "sd_reduction": 0.554876,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.922011,
+      "tau_x_sd": 0.389743,
+      "P_low_interval": 0.0201643
+     },
+     "across": {
+      "probability": 0.0779885,
+      "tau_x_sd": 0.606071,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 3.75,
+    "fraction_across": 0.0874051,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.37166,
+    "sd_reduction": 0.59314,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.912595,
+      "tau_x_sd": 0.3422,
+      "P_low_interval": 0.0100539
+     },
+     "across": {
+      "probability": 0.0874051,
+      "tau_x_sd": 0.67925,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 4.0,
+    "fraction_across": 0.0965802,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.344721,
+    "sd_reduction": 0.62263,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.90342,
+      "tau_x_sd": 0.301336,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.0965802,
+      "tau_x_sd": 0.750553,
+      "P_low_interval": 1.0
+     }
+    }
+   },
+   {
+    "L": 4.25,
+    "fraction_across": 0.0971971,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.343659,
+    "sd_reduction": 0.623793,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.902803,
+      "tau_x_sd": 0.299191,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.0971971,
+      "tau_x_sd": 0.756699,
+      "P_low_interval": 0.993653
+     }
+    }
+   },
+   {
+    "L": 4.5,
+    "fraction_across": 0.0978141,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.343538,
+    "sd_reduction": 0.623925,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.902186,
+      "tau_x_sd": 0.29776,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.0978141,
+      "tau_x_sd": 0.765774,
+      "P_low_interval": 0.987386
+     }
+    }
+   },
+   {
+    "L": 4.75,
+    "fraction_across": 0.098431,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.344272,
+    "sd_reduction": 0.623121,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.901569,
+      "tau_x_sd": 0.296912,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.098431,
+      "tau_x_sd": 0.778061,
+      "P_low_interval": 0.981198
+     }
+    }
+   },
+   {
+    "L": 5.0,
+    "fraction_across": 0.0990479,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.345765,
+    "sd_reduction": 0.621488,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.900952,
+      "tau_x_sd": 0.296512,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.0990479,
+      "tau_x_sd": 0.793776,
+      "P_low_interval": 0.975086
+     }
+    }
+   },
+   {
+    "L": 5.25,
+    "fraction_across": 0.303673,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.526998,
+    "sd_reduction": 0.42309,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.696327,
+      "tau_x_sd": 0.229158,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.303673,
+      "tau_x_sd": 1.20995,
+      "P_low_interval": 0.31804
+     }
+    }
+   },
+   {
+    "L": 5.5,
+    "fraction_across": 0.503802,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.614504,
+    "sd_reduction": 0.327296,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.496198,
+      "tau_x_sd": 0.160014,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.503802,
+      "tau_x_sd": 1.06213,
+      "P_low_interval": 0.191703
+     }
+    }
+   },
+   {
+    "L": 5.75,
+    "fraction_across": 0.739908,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.746208,
+    "sd_reduction": 0.183118,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.260092,
+      "tau_x_sd": 0.11622,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.739908,
+      "tau_x_sd": 0.967662,
+      "P_low_interval": 0.13053
+     }
+    }
+   },
+   {
+    "L": 6.0,
+    "fraction_across": 0.9985,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.910886,
+    "sd_reduction": 0.00284366,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.00149962,
+      "tau_x_sd": 0.577348,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.9985,
+      "tau_x_sd": 0.911387,
+      "P_low_interval": 0.0967253
+     }
+    }
+   },
+   {
+    "L": 6.25,
+    "fraction_across": 0.998688,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.910847,
+    "sd_reduction": 0.00288604,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.00131217,
+      "tau_x_sd": 0.505179,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.998688,
+      "tau_x_sd": 0.91138,
+      "P_low_interval": 0.0967071
+     }
+    }
+   },
+   {
+    "L": 6.5,
+    "fraction_across": 0.998875,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.910887,
+    "sd_reduction": 0.00284272,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.00112472,
+      "tau_x_sd": 0.43301,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.998875,
+      "tau_x_sd": 0.911425,
+      "P_low_interval": 0.096689
+     }
+    }
+   },
+   {
+    "L": 6.75,
+    "fraction_across": 0.999063,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.911018,
+    "sd_reduction": 0.00269966,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.000937263,
+      "tau_x_sd": 0.360841,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.999063,
+      "tau_x_sd": 0.911534,
+      "P_low_interval": 0.0966708
+     }
+    }
+   },
+   {
+    "L": 7.0,
+    "fraction_across": 0.99925,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.911252,
+    "sd_reduction": 0.00244286,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.00074981,
+      "tau_x_sd": 0.288672,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.99925,
+      "tau_x_sd": 0.911719,
+      "P_low_interval": 0.0966527
+     }
+    }
+   },
+   {
+    "L": 7.25,
+    "fraction_across": 0.999438,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.911603,
+    "sd_reduction": 0.00205838,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.000562358,
+      "tau_x_sd": 0.216502,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.999438,
+      "tau_x_sd": 0.911994,
+      "P_low_interval": 0.0966346
+     }
+    }
+   },
+   {
+    "L": 7.5,
+    "fraction_across": 0.999625,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.912084,
+    "sd_reduction": 0.00153229,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.000374905,
+      "tau_x_sd": 0.14433,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.999625,
+      "tau_x_sd": 0.912372,
+      "P_low_interval": 0.0966165
+     }
+    }
+   },
+   {
+    "L": 7.75,
+    "fraction_across": 0.999813,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.912706,
+    "sd_reduction": 0.00085075,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": {
+      "probability": 0.000187453,
+      "tau_x_sd": 0.0721543,
+      "P_low_interval": 0.0
+     },
+     "across": {
+      "probability": 0.999813,
+      "tau_x_sd": 0.912864,
+      "P_low_interval": 0.0965983
+     }
+    }
+   },
+   {
+    "L": 8.0,
+    "fraction_across": 1.0,
+    "tau_x_sd_before": 0.913484,
+    "tau_x_sd_after_expected": 0.913484,
+    "sd_reduction": 0.0,
+    "P_low_interval_before": 0.0965802,
+    "branches": {
+     "along": null,
+     "across": {
+      "probability": 1.0,
+      "tau_x_sd": 0.913484,
+      "P_low_interval": 0.0965802
+     }
+    }
+   }
+  ],
+  "best_L": 4.5,
+  "best_sd_reduction": 0.623925,
+  "at_ensemble_best_L": {
+   "L": 5.5,
+   "fraction_across": 0.503802,
+   "tau_x_sd_before": 0.913484,
+   "tau_x_sd_after_expected": 0.614504,
+   "sd_reduction": 0.327296,
+   "P_low_interval_before": 0.0965802,
+   "branches": {
+    "along": {
+     "probability": 0.496198,
+     "tau_x_sd": 0.160014,
+     "P_low_interval": 0.0
+    },
+    "across": {
+     "probability": 0.503802,
+     "tau_x_sd": 1.06213,
+     "P_low_interval": 0.191703
+    }
+   }
+  }
+ },
+ "repeats_8pa": [
+  {
+   "quantity": "angle",
+   "time": "T_c",
+   "t_h": 8.0,
+   "median_difference": 0.0,
+   "sd": 5.17853,
+   "sd_level": "experiment",
+   "n_needed": null
+  },
+  {
+   "quantity": "ar",
+   "time": "T_c",
+   "t_h": 8.0,
+   "median_difference": 0.0,
+   "sd": 0.27843,
+   "sd_level": "experiment",
+   "n_needed": null
+  },
+  {
+   "quantity": "ci",
+   "time": "T_c",
+   "t_h": 8.0,
+   "median_difference": 0.23393,
+   "sd": 0.387298,
+   "sd_level": "cell (60 cells of one representative experiment)",
+   "n_needed": 22,
+   "sd_lower_bound": 0.05,
+   "sd_lower_bound_level": "experiment (lower bound: the printed SEM of one experiment)",
+   "n_needed_at_lower_bound": 1
+  },
+  {
+   "quantity": "retention",
+   "time": "T_c",
+   "t_h": 8.0,
+   "median_difference": 0.12775,
+   "sd": 0.114908,
+   "sd_level": "field (10 fields of one representative experiment)",
+   "n_needed": 7,
+   "sd_lower_bound": 0.0363372,
+   "sd_lower_bound_level": "experiment (lower bound: the printed SEM of one experiment)",
+   "n_needed_at_lower_bound": 1
+  },
+  {
+   "quantity": "angle",
+   "time": "T_c+T_u",
+   "t_h": 32.0,
+   "median_difference": 0.0,
+   "sd": 5.17853,
+   "sd_level": "experiment",
+   "n_needed": null
+  },
+  {
+   "quantity": "ar",
+   "time": "T_c+T_u",
+   "t_h": 32.0,
+   "median_difference": 0.0,
+   "sd": 0.27843,
+   "sd_level": "experiment",
+   "n_needed": null
+  },
+  {
+   "quantity": "ci",
+   "time": "T_c+T_u",
+   "t_h": 32.0,
+   "median_difference": 0.23393,
+   "sd": 0.387298,
+   "sd_level": "cell (60 cells of one representative experiment)",
+   "n_needed": 22,
+   "sd_lower_bound": 0.05,
+   "sd_lower_bound_level": "experiment (lower bound: the printed SEM of one experiment)",
+   "n_needed_at_lower_bound": 1
+  },
+  {
+   "quantity": "retention",
+   "time": "T_c+T_u",
+   "t_h": 32.0,
+   "median_difference": 0.0608904,
+   "sd": 0.114908,
+   "sd_level": "field (10 fields of one representative experiment)",
+   "n_needed": 29,
+   "sd_lower_bound": 0.0363372,
+   "sd_lower_bound_level": "experiment (lower bound: the printed SEM of one experiment)",
+   "n_needed_at_lower_bound": 3
+  }
+ ]
+}

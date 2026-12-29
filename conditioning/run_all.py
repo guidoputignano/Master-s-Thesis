@@ -19,15 +19,17 @@ Parts, in the order they run (default: all). Each part reads only what the parts
   map          design map (flat silicone; COC flat and gratings)            design_map.json
   robustness   grid refinement and use window of the map                    design_map.json
   experiment   the 8-Pa experiment                                          experiment.json
+  switch       the switch-placing experiment (constant shear from static    switch_experiment.json
+               culture), and the repeats the 8-Pa contrasts need
   keys         key claims K1-K4                                             keys.json
   loop         shrinking-horizon control against held-out plants           closed_loop.json
   device       HVAD inflow cannula (Ghodrati 2020 bands)                    device.json
 
-Groups: `calibration` (point ... sensitivity), `design` (map robustness experiment keys), `all`.
+Groups: `calibration` (point ... sensitivity), `design` (map robustness experiment switch keys), `all`.
 What each part needs: tests, ridge, profiles, leaveout, bill and sensitivity the point; ensemble the
-profiles; bounds the ensemble's chains (--out/_work, git-ignored); map, experiment, keys, loop and device
-the ensemble draws; robustness and loop design_map.json. A part whose input is missing stops with a
-message. Parts can run in separate processes once their inputs exist, for example
+profiles; bounds the ensemble's chains (--out/_work, git-ignored); map, experiment, switch, keys, loop and
+device the ensemble draws; robustness and loop design_map.json; switch experiment.json. A part whose input
+is missing stops with a message. Parts can run in separate processes once their inputs exist, for example
 `--parts leaveout bill sensitivity` alongside `--parts map robustness loop`.
 
 --processes  worker processes of the calibration fits and samplers (default 3)
@@ -43,17 +45,18 @@ from pathlib import Path
 
 DEFAULT_OUT = Path(__file__).resolve().parents[1] / "results" / "conditioning"
 CALIBRATION = ("point", "tests", "ridge", "profiles", "ensemble", "bounds", "leaveout", "bill", "sensitivity")
-DESIGN = ("map", "robustness", "experiment", "keys")
+DESIGN = ("map", "robustness", "experiment", "switch", "keys")
 PARTS = CALIBRATION + DESIGN + ("loop", "device")
 GROUPS = {"calibration": CALIBRATION, "design": DESIGN, "all": PARTS}
 OUTPUTS = {"point": "calibration.json", "tests": "calibration.json", "ridge": "calibration.json",
            "profiles": "profiles.json", "ensemble": "calibration.json", "bounds": "calibration.json",
            "leaveout": "calibration.json", "bill": "bill.json", "sensitivity": "sensitivity.json",
            "map": "design_map.json", "robustness": "design_map.json", "experiment": "experiment.json",
-           "keys": "keys.json", "loop": "closed_loop.json", "device": "device.json"}
+           "switch": "switch_experiment.json", "keys": "keys.json", "loop": "closed_loop.json",
+           "device": "device.json"}
 # every file the pipeline writes; anything else in the results folder (other than README.md) is not produced by it
 RESULT_FILES = tuple(sorted(set(OUTPUTS.values())))
-THREADS = {"map": 3, "robustness": 3, "experiment": 3, "keys": 3, "loop": 2, "device": 1}
+THREADS = {"map": 3, "robustness": 3, "experiment": 3, "switch": 3, "keys": 3, "loop": 2, "device": 1}
 
 
 def _has(out, name, *keys):
@@ -78,11 +81,13 @@ def missing_input(part, out):
         w = Path(os.environ.get("CONDITIONING_WORK") or Path(out) / "_work") / "ensemble_chains.npz"
         if not w.exists() or not _has(out, "calibration.json", "ensemble"):
             return f"the ensemble and its chains {w} (part 'ensemble')"
-    if part in ("map", "robustness", "experiment", "keys", "loop", "device") and \
+    if part in ("map", "robustness", "experiment", "switch", "keys", "loop", "device") and \
             not _has(out, "calibration.json", "ensemble"):
         return "calibration.json with the ensemble draws (part 'ensemble')"
     if part in ("robustness", "loop") and not _has(out, "design_map.json"):
         return "design_map.json (part 'map')"
+    if part == "switch" and not _has(out, "experiment.json", "differences"):
+        return "experiment.json (part 'experiment')"
     return None
 
 

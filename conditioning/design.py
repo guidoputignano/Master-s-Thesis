@@ -50,9 +50,15 @@ kinds in order of their number of free parameters (step, ramp, two-level):
 SE_k is the paired standard error of the posterior-mean gap over the draws (Monte Carlo error over the draws);
 the posterior SD of d_i and P(d_i > 0) are reported with it.
 
+Switch-placing experiment
+-------------------------
+Constant shear L from static culture for T h on flat silicone (switch_experiment): for each level, the fraction of
+the draws that order across (tau_x < L), the outcome at T, the two branches (along, across) and what observing the
+branch tells about tau_x (expected posterior SD and interval width). Definitions: switch_experiment.json 'problem'.
+
 Main functions: calibrated_range, longest_course, Path, family, references, shear_paths, outcomes, one_se,
-design, trajectories, keys. `python -m conditioning.design [map experiment keys robustness]` writes
-results/conditioning/design_map.json, experiment.json and keys.json.
+design, trajectories, keys, switch_experiment. `python -m conditioning.design [map experiment switch keys robustness]`
+writes results/conditioning/design_map.json, experiment.json, switch_experiment.json and keys.json.
 """
 import json
 import os
@@ -218,6 +224,32 @@ def switch_interval(path=None):
     ensemble draws hold tau_x uniform inside it (calibrate.ensemble)."""
     lab = json.load(open(path or OUT / "calibration.json"))["point"]["interval"]
     return M.TAU_X_INTERVALS[[f"{a:g}-{b:g}" for a, b in M.TAU_X_INTERVALS].index(lab)]
+
+
+def interval_label(interval):
+    return "{:g}-{:g}".format(*interval)
+
+
+def interval_points(interval, dL=DL):
+    """tau_x values that stand for one switch interval (lo, hi) in single-set runs: the two ends moved inside by half
+    the level grid (dL / 2), so that neither equals a training shear or a level of the grid, and the midpoint."""
+    lo, hi = interval
+    return tuple(float(np.round(x, 10)) for x in (lo + dL / 2, (lo + hi) / 2, hi - dL / 2))
+
+
+def interval_fit_sets(label, cal=None):
+    """Single parameter sets of one tau_x interval: the point fit restricted to that interval
+    (calibration.json point.multistart[label].theta) with tau_x at interval_points(interval).
+    Returns dict tau_x -> parameter vector (20,)."""
+    cal = cal if cal is not None else json.load(open(OUT / "calibration.json"))
+    iv = M.TAU_X_INTERVALS[[interval_label(x) for x in M.TAU_X_INTERVALS].index(label)]
+    base = M.theta_vector(cal["point"]["multistart"][label]["theta"])
+    out = {}
+    for tx in interval_points(iv):
+        v = base.copy()
+        v[M.IDX["tau_x"]] = tx
+        out[tx] = v
+    return out
 
 
 def path_flags(p, tau, surface="silicone_flat", T_c=None):
@@ -579,7 +611,7 @@ def resolvable(sd, n):
 
 
 # ------------------------------------------------------------------------------------------------
-# Stages (results/conditioning/design_map.json, experiment.json, keys.json)
+# Stages (results/conditioning/design_map.json, experiment.json, switch_experiment.json, keys.json)
 # ------------------------------------------------------------------------------------------------
 # Output directory: results/conditioning, or $CONDITIONING_OUT (run_all --out sets both)
 OUT = _FsPath(os.environ.get("CONDITIONING_OUT") or _FsPath(__file__).resolve().parents[1] / "results" / "conditioning")
@@ -865,10 +897,7 @@ def experiment_robustness(base, thetas=None, tau=8.0, T_c=T_C_EXPERIMENT, T_u=T_
         v = th0.copy()
         v[M.IDX["tau_x"]] = tx
         pts[f"point fit with tau_x {tx:g}"] = v
-    alt = M.theta_vector(cal["point"]["multistart"]["1.4-4"]["theta"])
-    for tx in (1.45, 2.7, 3.95):
-        v = alt.copy()
-        v[M.IDX["tau_x"]] = tx
+    for tx, v in interval_fit_sets("1.4-4", cal).items():
         pts[f"1.4-4 Pa interval fit (chi2 {cal['point']['multistart']['1.4-4']['best_chi2']:.2f}), tau_x {tx:g}"] = v
     out["single_sets"] = {}
     for lab, v in pts.items():
@@ -894,6 +923,373 @@ def stage_experiment(log=print, threads=3):
         log(f"  {nm:70s} J {v['J']:.4f} q {np.round(v['q_p5_p50_p95'], 3)}")
     res["robustness"] = experiment_robustness(res, th, threads=threads, log=log)
     write("experiment.json", res)
+    return res
+
+
+# ------------------------------------------------------------------------------------------------
+# The switch-placing experiment (results/conditioning/switch_experiment.json)
+# ------------------------------------------------------------------------------------------------
+# Repeats per arm: the n' = 3-4 independent experiments behind the Stefopoulos 2022 bands, as in experiment().
+SWITCH_REPEATS = (3, 4)
+SWITCH_QUANTITIES = ("angle", "ar", "ci", "retention")
+ACROSS_ANGLE = 45.0        # deg, definition: along means below 45 deg, across above (model.PARAMS theta_A, theta_C)
+
+
+def robotti_flow_h():
+    """Flow duration of the Robotti 2014 protocols (16 h of steady flow, thesis Sect. 3.3.4), from observations.py."""
+    v = {p.duration for p in O.P.values() if p.source.startswith(O.ROB14) and any(a > 0 for _, a, _ in p.segments)}
+    if len(v) != 1:
+        raise ValueError(f"Robotti 2014 protocols have several flow durations: {sorted(v)}")
+    return float(v.pop())
+
+
+def switch_levels(surface="silicone_flat", interval=None):
+    """Constant levels of the switch-placing experiment: the lowest calibrated shear on the surface's material and the
+    grid of a quarter of the switch interval's width anchored at its lower end (0.25 Pa from 1.5 to 8 Pa for 5-6 Pa),
+    so that the interval's two ends, its quartiles and its midpoint are levels; up to the highest calibrated shear."""
+    lo, hi = calibrated_range(surface)
+    a, b = interval or switch_interval()
+    step = (b - a) / 4.0
+    k = np.arange(np.ceil((lo - a) / step - 1e-9), np.floor((hi - a) / step + 1e-9) + 1)
+    return np.unique(np.round(np.r_[lo, a + step * k], 10))
+
+
+def switch_outcomes(levels, durations, thetas, surface="silicone_flat", m=M.M_SUB, threads=3):
+    """Constant shear L from static culture (flow starts at t = 0), for every level and parameter set: the state at each
+    duration T. Returns dict T -> dict quantity -> (n_levels, n_sets), quantities angle, ar, ci, retention, A, C."""
+    durations = sorted(float(T) for T in durations)
+    n = int(round(max(durations) / M.DT))
+    sh = np.repeat(np.asarray(levels, float)[:, None], n, axis=1)
+    rec = np.array([int(round(T / M.DT)) for T in durations], np.int64)
+    o = M.batch(sh, np.atleast_2d(thetas), surface, None, rec, ("A", "C", "angle", "ar", "ci", "R"), m, np.float64,
+                threads)
+    return {T: dict(angle=o["angle"][:, :, j], ar=o["ar"][:, :, j], ci=o["ci"][:, :, j], retention=o["R"][:, :, j],
+                    A=o["A"][:, :, j], C=o["C"][:, :, j]) for j, T in enumerate(durations)}
+
+
+def n_needed(sd, d):
+    """Smallest number of repeats per arm with resolvable(sd, n) <= |d|: ceil(8 sd^2 / d^2), the inverse of
+    resolvable (difference between two arms at 2 SE). None if d = 0 (no number of repeats resolves it)."""
+    d = abs(float(d))
+    if d == 0.0:
+        return None
+    n = max(1, int(np.ceil(8.0 * sd ** 2 / d ** 2)))
+    while n > 1 and resolvable(sd, n - 1) <= d:          # guard against rounding of the ceiling
+        n -= 1
+    while resolvable(sd, n) > d:
+        n += 1
+    return n
+
+
+def _stats(x):
+    p = np.percentile(x, [5, 25, 50, 75, 95])
+    return dict(p5=p[0], p25=p[1], p50=p[2], p75=p[3], p95=p[4], mean=float(np.mean(x)), sd=float(np.std(x)))
+
+
+def tau_x_after(tx, across, L, interval):
+    """What observing the branch at level L tells about tau_x. tx (n_draws,) switch shears of the draws; across
+    (n_draws,) bool. Returns the SD of tau_x before, the expected SD after (each branch's SD weighted by its
+    probability), the reduction 1 - after / before, and the expected width of the interval left."""
+    lo, hi = interval
+    sd0 = float(np.std(tx))
+    p_ac = float(np.mean(across))
+    exp_sd = 0.0
+    for p, msk in ((1.0 - p_ac, ~across), (p_ac, across)):
+        if p > 0:
+            exp_sd += p * float(np.std(tx[msk]))
+    c = min(max(L, lo), hi)
+    width = (1.0 - p_ac) * (hi - c) + p_ac * (c - lo)
+    return dict(tau_x_sd_before=sd0, tau_x_sd_after_expected=exp_sd,
+                sd_reduction=(1.0 - exp_sd / sd0) if sd0 > 0 else 0.0,
+                interval_width_before=hi - lo, interval_width_after_expected=width)
+
+
+def _switch_row(L, o, i, tx, interval, sd_angle, ns):
+    """Summary of one level L at one duration: o = switch_outcomes(...)[T]; i = index of L."""
+    across = tx < L
+    ang = o["angle"][i]
+    row = dict(L=float(L), fraction_across=float(np.mean(across)), n_across=int(across.sum()),
+               **{q: _stats(o[q][i]) for q in SWITCH_QUANTITIES})
+    br = {}
+    for nm, msk in (("along", ~across), ("across", across)):
+        if msk.any():
+            a = ang[msk]
+            br[nm] = dict(probability=float(np.mean(msk)), n=int(msk.sum()), angle_median=float(np.median(a)),
+                          angle_p5=float(np.percentile(a, 5)), angle_p95=float(np.percentile(a, 95)),
+                          angle_min=float(a.min()), angle_max=float(a.max()),
+                          matched_fraction_median=float(np.median((o["C"] if nm == "across" else o["A"])[i][msk])),
+                          matched_fraction_min=float(np.min((o["C"] if nm == "across" else o["A"])[i][msk])),
+                          tau_x_sd=float(np.std(tx[msk])))
+        else:
+            br[nm] = None
+    row["branches"] = br
+    # the branch is observable: the angle lies on the branch's side of 45 deg for every draw
+    row["n_draws_angle_on_wrong_side_of_45"] = int(np.sum((ang > ACROSS_ANGLE) != across))
+    row["smallest_margin_to_45_deg"] = float(np.min(np.abs(ang - ACROSS_ANGLE)))
+    if br["along"] and br["across"]:
+        d = br["across"]["angle_median"] - br["along"]["angle_median"]
+        row["branch_difference_deg"] = d
+        row["branch_gap_deg"] = br["across"]["angle_min"] - br["along"]["angle_max"]
+        for n in ns:
+            row[f"resolvable_n{n}"] = float(resolvable(sd_angle, n))
+            row[f"resolved_n{n}"] = bool(abs(d) >= resolvable(sd_angle, n))
+        row["n_needed"] = n_needed(sd_angle, d)
+    else:
+        row["branch_difference_deg"] = None
+    row.update(tau_x_after(tx, across, L, interval))
+    return row
+
+
+def _mixture_sample(tx, cal, n_per_interval=None):
+    """Weighted sample of tau_x over all four intervals: the draws inside the selected interval, and n points at the
+    midpoints of n equal bins (uniform inside the interval) for each other interval, each interval carrying its
+    posterior weight (calibration.json ensemble.interval_weights: uniform prior, likelihood flat inside an interval)."""
+    w = cal["ensemble"]["interval_weights"]["weights"]
+    sel = cal["point"]["interval"]
+    n = n_per_interval or len(tx)
+    xs, ws = [], []
+    for iv in M.TAU_X_INTERVALS:
+        lab = interval_label(iv)
+        x = np.asarray(tx, float) if lab == sel else iv[0] + (iv[1] - iv[0]) * (np.arange(n) + 0.5) / n
+        xs.append(x)
+        ws.append(np.full(len(x), w[lab] / len(x)))
+    return np.concatenate(xs), np.concatenate(ws)
+
+
+def _wsd(x, w):
+    w = w / w.sum()
+    m = w @ x
+    return float(np.sqrt(w @ (x - m) ** 2))
+
+
+def mixture_after(xs, ws, L, low_interval):
+    """The same as tau_x_after over the weighted sample of all intervals, with the probability of the interval
+    low_interval (lo, hi) before and in each branch."""
+    ac = xs < L
+    p_ac = float(ws[ac].sum() / ws.sum())
+    exp_sd = 0.0
+    br = {}
+    inlow = (xs > low_interval[0]) & (xs < low_interval[1])
+    for nm, msk, p in (("along", ~ac, 1.0 - p_ac), ("across", ac, p_ac)):
+        if p > 0:
+            s = _wsd(xs[msk], ws[msk])
+            exp_sd += p * s
+            br[nm] = dict(probability=p, tau_x_sd=s,
+                          P_low_interval=float(ws[msk & inlow].sum() / ws[msk].sum()))
+        else:
+            br[nm] = None
+    sd0 = _wsd(xs, ws)
+    return dict(fraction_across=p_ac, tau_x_sd_before=sd0, tau_x_sd_after_expected=exp_sd,
+                sd_reduction=1.0 - exp_sd / sd0, P_low_interval_before=float(ws[inlow].sum() / ws.sum()), branches=br)
+
+
+def switch_problem(levels, durations, interval, sds, ns):
+    lo, hi = calibrated_range("silicone_flat")
+    return dict(
+        question="Where is the switch shear tau_x? The training data place it only in the interval {:g}-{:g} Pa "
+                 "(calibration.json point.interval); no training shear lies inside it.".format(*interval),
+        protocol="flat silicone, static culture until t = 0, then a constant shear L from t = 0 to T; the outcome is "
+                 "read at T. One arm per level.",
+        levels=dict(values=[float(x) for x in levels],
+                    reason=f"{lo:g} Pa, the lowest calibrated shear on silicone, and the grid of a quarter of the "
+                           f"switch interval's width ({(interval[1] - interval[0]) / 4:g} Pa) anchored at its lower end "
+                           f"up to {hi:g} Pa, the highest calibrated shear on silicone: the interval's ends, quartiles and "
+                           "midpoint are levels (switch_levels). Finer check inside the interval: 'refinement'."),
+        durations_h=dict(main=float(durations[0]), check=float(durations[1]),
+                         reason=dict(main="length of the Stefopoulos 2022 protocols (Figs. 1 and 4), the conditioning "
+                                          "window T_c of experiment.json",
+                                     check="flow duration of the Robotti 2014 protocols (16 h of steady flow, thesis "
+                                           "Sect. 3.3.4; observations.py)")),
+        draws="calibration.json ensemble.draws: 400 posterior draws, tau_x uniform inside {:g}-{:g} Pa. The 1.4-4 Pa "
+              "interval (ensemble.interval_weights) is not in the draws: 'interval_separation' and "
+              "'mixture_check'.".format(*interval),
+        fraction_across="fraction of the draws with tau_x < L (n_across: their number): the step switch orders "
+                        "native cells across the flow above tau_x (model.preference), along below",
+        quantities="angle (mean acute angle to the flow, deg), ar (aspect ratio), ci (connectivity, 1 - D), retention "
+                   "(R) of each draw at T; p5, p25, p50, p75, p95 percentiles, mean and SD (ddof 0) over the draws",
+        branches="along: draws with tau_x >= L; across: draws with tau_x < L. angle_median, angle_p5/p95, min, max: "
+                 "angle at T within the branch; matched_fraction_median, _min: A (along) or C (across) at T; tau_x_sd: SD of "
+                 "tau_x within the branch. probability: fraction of the draws in the branch",
+        branch_difference_deg="median angle of the across branch minus that of the along branch at T",
+        branch_gap_deg="smallest angle of the across branch minus the largest of the along branch (no overlap if > 0)",
+        observability="n_draws_angle_on_wrong_side_of_45: draws whose angle at T lies on the other branch's side of "
+                      "45 deg (the definition of along and across); smallest_margin_to_45_deg: smallest |angle - 45|",
+        resolution=dict(rule="resolvable(SD, n) = 2 sqrt(2) SD / sqrt(n): the difference between two arms resolved at "
+                             "2 SE with n repeats per arm (design.resolvable); resolved_n = |branch difference| >= "
+                             "resolvable(SD, n); n_needed = the smallest such n (ceil(8 SD^2 / d^2))",
+                        angle_sd=sds["angle"], repeats=list(ns),
+                        repeats_reason="the n' = 3-4 independent experiments behind the Stefopoulos 2022 bands, as in "
+                                       "experiment.json inputs.repeats_per_arm"),
+        tau_x_after=dict(tau_x_sd_before="SD of tau_x over the draws (ddof 0)",
+                         tau_x_sd_after_expected="sum over the two branches of P(branch) times the SD of tau_x within "
+                                                 "the branch: the expected posterior SD once the branch is observed",
+                         sd_reduction="1 - tau_x_sd_after_expected / tau_x_sd_before",
+                         interval_width_after_expected="P(along) (hi - c) + P(across) (c - lo), c = L clipped to the "
+                                                       "interval (lo, hi): the expected width of the interval left"),
+        best="the level that minimises tau_x_sd_after_expected at the main duration (the lowest such level if tied), "
+             "with its row's values; inside_switch_interval: the level lies strictly inside the interval; "
+             "best_L_at_check_duration: the same minimiser at the check duration",
+        refinement="the same quantities inside the switch interval on the design's fine level grid (dL / 2 = "
+                   f"{DL / 2:g} Pa, as design_map.json robustness), at the main duration; best_L and "
+                   "best_sd_reduction on the fine grid, grid_best_L and grid_best_sd_reduction on the level grid, "
+                   "reduction_lost_on_the_grid their difference",
+        interval_separation="the point fit restricted to the 1.4-4 Pa interval (calibration.json "
+                            "point.multistart['1.4-4'].theta) with tau_x at the ends moved inside by dL / 2 and at the "
+                            "midpoint (interval_points; the same sets as experiment.json robustness.single_sets): angle "
+                            "at the main duration for every level (angle_of_each_set; across_under_each_set: tau_x < L "
+                            "for the set). draws_angle_p5_p50_p95 and draws_fraction_across: the 400 draws at the same "
+                            "level. smallest_separation_deg = smallest |angle of a 1.4-4 set - angle of a draw| over the "
+                            "three sets and the 400 draws; separation_from_draws_median_deg = smallest |angle of a set - "
+                            "median angle of the draws|; separated_n = smallest_separation_deg >= resolvable(SD, n); "
+                            "n_needed for smallest_separation_deg. separating_levels: the levels separated at the first "
+                            "repeat count; separating_range: their lowest and highest; middle_of_the_range: its "
+                            "midpoint, equally far from both intervals. weight, delta_chi2, chi2: the interval's "
+                            "posterior weight, chi2 above the selected interval and best chi2 (calibration.json)",
+        mixture_check="the same as tau_x_after over all four intervals: the draws inside the selected interval and a "
+                      "uniform grid inside each other interval (the midpoints of 400 equal bins), each interval "
+                      "carrying its posterior weight (calibration.json ensemble.interval_weights). "
+                      "P_low_interval_before and branches[*].P_low_interval: probability of the 1.4-4 Pa interval "
+                      "before and within each branch. best_L: the level that minimises the expected SD; "
+                      "at_ensemble_best_L: the row at the level of 'best'. Assumes that a monolayer under a draw of the other "
+                      "intervals orders as the step switch demands by T, as the 1.4-4 Pa sets do "
+                      "('interval_separation')",
+        repeats_8pa="experiment.json differences, chosen design against the step: n_needed = ceil(8 SD^2 / d^2) with "
+                    "d (median_difference) the median difference over the draws and SD the per-repeat SD of "
+                    "design.measurement_sd() (sd_level as stated there); n_needed_at_lower_bound with its lower bound "
+                    "(sd_lower_bound, lower_bound_experiment_sd) where given. None: d = 0, no number of repeats "
+                    "resolves it",
+        status="simulations of the model; no experiment has been run")
+
+
+def switch_experiment(thetas=None, threads=3, log=print):
+    """The switch-placing experiment: constant shear L from static culture for T h on flat silicone, at every level of
+    switch_levels() and the durations T_C_EXPERIMENT (main) and robotti_flow_h() (check). Returns the result dict of
+    switch_experiment.json (definitions in its 'problem' block) and the per-draw outcomes at the main duration."""
+    th = load_draws() if thetas is None else np.atleast_2d(thetas)
+    _, cal = load_point()
+    interval = switch_interval()
+    levels = switch_levels(interval=interval)
+    durations = (T_C_EXPERIMENT, robotti_flow_h())
+    sds = measurement_sd()
+    sd_a = sds["angle"]["sd"]
+    ns = SWITCH_REPEATS
+    tx = th[:, M.IDX["tau_x"]]
+    oc = switch_outcomes(levels, durations, th, threads=threads)
+    res = dict(problem=switch_problem(levels, durations, interval, sds, ns),
+               inputs=dict(surface="silicone_flat", switch_interval=list(interval), n_draws=int(th.shape[0]),
+                           durations_h=list(durations), repeats_per_arm=list(ns)),
+               by_T={})
+    for T in durations:
+        res["by_T"][f"{T:g}"] = dict(T_h=T, rows=[_switch_row(L, oc[T], i, tx, interval, sd_a, ns)
+                                                  for i, L in enumerate(levels)])
+    rows = res["by_T"][f"{T_C_EXPERIMENT:g}"]["rows"]
+    e = np.array([r["tau_x_sd_after_expected"] for r in rows])
+    ib = int(np.argmin(e))
+    b = rows[ib]
+    res["best"] = dict(T_h=T_C_EXPERIMENT, L=b["L"], fraction_across=b["fraction_across"],
+                       tau_x_sd_before=b["tau_x_sd_before"], tau_x_sd_after_expected=b["tau_x_sd_after_expected"],
+                       sd_reduction=b["sd_reduction"], interval_width_after_expected=b["interval_width_after_expected"],
+                       branches={k: (None if v is None else dict(probability=v["probability"],
+                                                                 angle_median=v["angle_median"]))
+                                 for k, v in b["branches"].items()},
+                       branch_difference_deg=b["branch_difference_deg"], n_needed=b.get("n_needed"),
+                       **{f"resolved_n{n}": b.get(f"resolved_n{n}") for n in ns},
+                       inside_switch_interval=bool(interval[0] < b["L"] < interval[1]),
+                       best_L_at_check_duration=res["by_T"][f"{durations[1]:g}"]["rows"][int(np.argmin(
+                           [r["tau_x_sd_after_expected"] for r in res["by_T"][f"{durations[1]:g}"]["rows"]]))]["L"])
+    log(f"switch: best L {b['L']:g} Pa at {T_C_EXPERIMENT:g} h, fraction across {b['fraction_across']:.3f}, tau_x SD "
+        f"{b['tau_x_sd_before']:.4f} -> {b['tau_x_sd_after_expected']:.4f} (reduction {b['sd_reduction']:.3f}), branch "
+        f"difference {b['branch_difference_deg']:.2f} deg")
+    # refinement inside the interval on the fine level grid
+    fine = _grid(interval[0], interval[1], DL / 2)
+    of = switch_outcomes(fine, (T_C_EXPERIMENT,), th, threads=threads)[T_C_EXPERIMENT]
+    frow = [_switch_row(L, of, i, tx, interval, sd_a, ns) for i, L in enumerate(fine)]
+    ef = np.array([r["tau_x_sd_after_expected"] for r in frow])
+    jb = int(np.argmin(ef))
+    res["refinement"] = dict(dL=DL / 2, rows=[dict(L=r["L"], fraction_across=r["fraction_across"],
+                                                   tau_x_sd_after_expected=r["tau_x_sd_after_expected"],
+                                                   sd_reduction=r["sd_reduction"],
+                                                   n_draws_angle_on_wrong_side_of_45=r["n_draws_angle_on_wrong_side_of_45"])
+                                              for r in frow],
+                             best_L=frow[jb]["L"], best_sd_reduction=frow[jb]["sd_reduction"],
+                             grid_best_L=b["L"], grid_best_sd_reduction=b["sd_reduction"],
+                             reduction_lost_on_the_grid=frow[jb]["sd_reduction"] - b["sd_reduction"])
+    log(f"switch refinement: best L {frow[jb]['L']:g} Pa, reduction {frow[jb]['sd_reduction']:.4f}")
+    # the 1.4-4 Pa interval: single sets against the draws
+    sets = interval_fit_sets("1.4-4", cal)
+    oa = switch_outcomes(levels, (T_C_EXPERIMENT,), np.array(list(sets.values())), threads=threads)[T_C_EXPERIMENT]
+    od = oc[T_C_EXPERIMENT]
+    seprows = []
+    for i, L in enumerate(levels):
+        sa = oa["angle"][i]
+        da = od["angle"][i]
+        smallest = float(np.min(np.abs(sa[:, None] - da[None, :])))
+        r = dict(L=float(L), angle_of_each_set={f"{tx:g}": float(a) for tx, a in zip(sets, sa)},
+                 across_under_each_set={f"{tx:g}": bool(tx < L) for tx in sets},
+                 draws_angle_p5_p50_p95=[float(v) for v in np.percentile(da, [5, 50, 95])],
+                 draws_fraction_across=float(np.mean(tx < L)),
+                 smallest_separation_deg=smallest,
+                 separation_from_draws_median_deg=float(np.min(np.abs(sa - np.median(da)))))
+        for n in ns:
+            r[f"separated_n{n}"] = bool(smallest >= resolvable(sd_a, n))
+        r["n_needed"] = n_needed(sd_a, smallest) if smallest > 0 else None
+        seprows.append(r)
+    sep_L = [r["L"] for r in seprows if r[f"separated_n{ns[0]}"]]
+    lo_iv = M.TAU_X_INTERVALS[0]
+    res["interval_separation"] = dict(
+        interval=interval_label(lo_iv), weight=cal["ensemble"]["interval_weights"]["weights"][interval_label(lo_iv)],
+        delta_chi2=cal["point"]["intervals"][interval_label(lo_iv)]["dchi2"],
+        chi2=cal["point"]["multistart"][interval_label(lo_iv)]["best_chi2"],
+        tau_x_of_the_sets=[float(x) for x in sets], T_h=T_C_EXPERIMENT, rows=seprows,
+        separating_levels=sep_L,
+        separating_range=[min(sep_L), max(sep_L)] if sep_L else None,
+        middle_of_the_range=(float(np.round((min(sep_L) + max(sep_L)) / 2, 10)) if sep_L else None),
+        smallest_separation_in_the_range_deg=(float(min(r["smallest_separation_deg"] for r in seprows
+                                                        if r["L"] in sep_L)) if sep_L else None))
+    if sep_L:
+        log(f"switch: the 1.4-4 Pa sets are separated from the draws at {', '.join(f'{x:g}' for x in sep_L)} Pa "
+            f"(smallest separation {res['interval_separation']['smallest_separation_in_the_range_deg']:.1f} deg)")
+    # all four intervals with their posterior weights
+    xs, ws = _mixture_sample(tx, cal)
+    mrows = [dict(L=float(L), **mixture_after(xs, ws, L, lo_iv)) for L in levels]
+    em = np.array([r["tau_x_sd_after_expected"] for r in mrows])
+    km = int(np.argmin(em))
+    res["mixture_check"] = dict(weights=cal["ensemble"]["interval_weights"]["weights"], rows=mrows,
+                                best_L=mrows[km]["L"], best_sd_reduction=mrows[km]["sd_reduction"],
+                                at_ensemble_best_L=mrows[ib])
+    log(f"switch mixture check: best L {mrows[km]['L']:g} Pa, SD {mrows[km]['tau_x_sd_before']:.3f} -> "
+        f"{mrows[km]['tau_x_sd_after_expected']:.3f}; at {b['L']:g} Pa {mrows[ib]['tau_x_sd_after_expected']:.3f}")
+    res["repeats_8pa"] = repeats_8pa(sds)
+    return res, oc[T_C_EXPERIMENT], tx
+
+
+def repeats_8pa(sds=None, exp=None):
+    """Repeats per arm needed for each contrast of the 8-Pa experiment, chosen design against the step
+    (experiment.json differences), at the per-repeat SD and, where given, at its lower bound."""
+    sds = sds or measurement_sd()
+    exp = exp or json.load(open(OUT / "experiment.json"))
+    out = []
+    for r in exp["differences"]:
+        if not (r["arm_a"] == "chosen design" and r["arm_b"] == "step"):
+            continue
+        q = r["quantity"]
+        s = sds[q]
+        row = dict(quantity=q, time=r["time"], t_h=r["t_h"], median_difference=r["p50"], sd=s["sd"], sd_level=s["level"],
+                   n_needed=n_needed(s["sd"], r["p50"]))
+        if "lower_bound_experiment_sd" in s:
+            row.update(sd_lower_bound=s["lower_bound_experiment_sd"], sd_lower_bound_level="experiment (lower bound: "
+                       "the printed SEM of one experiment)",
+                       n_needed_at_lower_bound=n_needed(s["lower_bound_experiment_sd"], r["p50"]))
+        out.append(row)
+    return out
+
+
+def stage_switch(log=print, threads=3):
+    res, _, _ = switch_experiment(threads=threads, log=log)
+    for r in res["repeats_8pa"]:
+        log(f"8-Pa repeats: {r['quantity']:9s} {r['time']:8s} d {r['median_difference']:+.4f} n {r['n_needed']} "
+            f"(lower bound {r.get('n_needed_at_lower_bound')})")
+    write("switch_experiment.json", res)
     return res
 
 
@@ -974,7 +1370,8 @@ def stage_keys(log=print, threads=3):
     return res
 
 
-STAGES = dict(map=stage_map, robustness=stage_robustness, experiment=stage_experiment, keys=stage_keys)
+STAGES = dict(map=stage_map, robustness=stage_robustness, experiment=stage_experiment, switch=stage_switch,
+              keys=stage_keys)
 
 if __name__ == "__main__":
     import sys

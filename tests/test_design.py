@@ -99,3 +99,83 @@ def test_receding_horizon_paths_keep_the_applied_prefix():
     assert np.all(sh[:k] == 6.0) and np.all(sh[k:k + k // 2] == 0.0) and np.all(sh[k + k // 2:] == 8.0)
     with pytest.raises(ValueError):
         D.shear_paths([D.Path("step")], 8.0, 8.0, 0.0, t0=2.0)
+
+
+# ------------------------------------------------------------------------------------------------
+# The switch-placing experiment (switch_experiment.json) and the repeats of the 8-Pa contrasts
+# ------------------------------------------------------------------------------------------------
+SWITCH = CAL.parent / "switch_experiment.json"
+EXPERIMENT = CAL.parent / "experiment.json"
+
+
+def switch_result():
+    if not SWITCH.exists():
+        pytest.skip("results/conditioning/switch_experiment.json not written yet")
+    return json.load(open(SWITCH))
+
+
+def test_switch_levels_and_durations_come_from_the_interval_and_the_sources():
+    lv = D.switch_levels(interval=(5.0, 6.0))
+    assert lv[0] == pytest.approx(1.4) and lv[1] == pytest.approx(1.5) and lv[-1] == pytest.approx(8.0)
+    assert np.allclose(np.diff(lv[1:]), 0.25)
+    for x in (5.0, 5.25, 5.5, 5.75, 6.0):                      # ends, quartiles and midpoint of the interval
+        assert np.any(np.isclose(lv, x))
+    assert D.robotti_flow_h() == 16.0
+    # the single sets of an interval: ends moved inside by dL / 2, and the midpoint (experiment.json single_sets)
+    assert D.interval_points((1.4, 4.0)) == (1.45, 2.7, 3.95)
+    assert D.interval_points((5.0, 6.0)) == (5.05, 5.5, 5.95)
+
+
+def test_switch_fraction_across_is_monotone_zero_below_and_one_above_the_interval():
+    r = switch_result()
+    lo, hi = r["inputs"]["switch_interval"]
+    assert (lo, hi) == (5.0, 6.0)
+    for d in r["by_T"].values():
+        L = np.array([x["L"] for x in d["rows"]])
+        f = np.array([x["fraction_across"] for x in d["rows"]])
+        assert np.all(np.diff(L) > 0) and np.all(np.diff(f) >= 0)
+        assert np.all(f[L <= lo] == 0.0) and np.all(f[L >= hi] == 1.0)
+        assert np.all((f > 0) & (f < 1) == ((L > lo) & (L < hi)))
+        assert all(x["n_draws_angle_on_wrong_side_of_45"] == 0 for x in d["rows"])
+    # the branch read from the angle (45 deg) is the branch of the step switch (tau_x < L), from the function itself
+    th = draws(40)
+    lv = D.switch_levels()
+    o = D.switch_outcomes(lv, (8.0,), th, threads=1)[8.0]
+    assert np.all((o["angle"] > D.ACROSS_ANGLE) == (th[:, M.IDX["tau_x"]][None, :] < lv[:, None]))
+
+
+def test_best_switch_level_lies_inside_the_interval():
+    r = switch_result()
+    lo, hi = r["inputs"]["switch_interval"]
+    b = r["best"]
+    assert lo < b["L"] < hi and b["inside_switch_interval"]
+    rows = r["by_T"]["8"]["rows"]
+    assert b["tau_x_sd_after_expected"] == min(x["tau_x_sd_after_expected"] for x in rows)
+    assert 0.0 < b["sd_reduction"] < 1.0
+    assert lo < r["refinement"]["best_L"] < hi
+    # a uniform interval split at its midpoint halves the SD and the width
+    tx = 5.0 + (np.arange(1000) + 0.5) / 1000
+    a = D.tau_x_after(tx, tx < 5.5, 5.5, (5.0, 6.0))
+    assert a["sd_reduction"] == pytest.approx(0.5, abs=1e-3)
+    assert a["interval_width_after_expected"] == pytest.approx(0.5)
+    assert D.tau_x_after(tx, tx < 4.5, 4.5, (5.0, 6.0))["sd_reduction"] == 0.0
+
+
+def test_n_needed_reproduces_resolvable():
+    for sd in (0.05, 0.387, 5.18):
+        for d in (0.01, 0.0609, 0.234, 1.0, 58.4, -0.234):
+            n = D.n_needed(sd, d)
+            assert D.resolvable(sd, n) <= abs(d)
+            assert n == 1 or D.resolvable(sd, n - 1) > abs(d)
+    assert D.n_needed(1.0, 0.0) is None
+    if not EXPERIMENT.exists():
+        pytest.skip("results/conditioning/experiment.json not written yet")
+    exp = json.load(open(EXPERIMENT))
+    sds = exp["measurement_sd"]
+    for row in exp["differences"]:
+        n = D.n_needed(sds[row["quantity"]]["sd"], row["p50"])
+        for k in exp["inputs"]["repeats_per_arm"]:
+            assert row[f"resolved_n{k}"] == (n is not None and n <= k)
+    r = switch_result()
+    for row in r["repeats_8pa"]:
+        assert row["n_needed"] == D.n_needed(row["sd"], row["median_difference"])
