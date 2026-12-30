@@ -7,7 +7,7 @@ This repository contains the complete body of work for the Master's Thesis by Gu
 ## Target-specific conditioning (paper, 2026)
 
 The package [`conditioning/`](./conditioning) holds the model and the design of the paper
-*Target-Specific Shear Conditioning of Endothelial Monolayers for Blood-Contacting Devices*:
+*A Model Predictive Control Platform for Target-Specific Shear Conditioning of Endothelial Monolayers on Blood-Contacting Devices*:
 
 - `observations.py`: every published value used (Stefopoulos 2022, Robotti 2014, Wu 2021, same chamber),
   with its source, how it was read, its standard error and reading resolution, and its role (98 training
@@ -24,6 +24,9 @@ The package [`conditioning/`](./conditioning) holds the model and the design of 
   the key claims K1-K4;
 - `closed_loop.py`: shrinking-horizon control with imaging feedback against held-out simulated monolayers;
 - `device.py`: the HVAD inflow cannula with the shear bands and areas of Ghodrati et al. 2020;
+- `leaveout_switch.py`: leave-out tests with the switch interval refitted; `design_checks.py`: the design map
+  under other definitions of readiness and with the 1.4-4 Pa switch interval as a mixture; `supporting.py`:
+  the supporting numbers the paper quotes, derived from the stored results and short model runs;
 - `run_all.py`: reproduces every result in `results/conditioning/` from the published values:
 
   ```
@@ -31,6 +34,11 @@ The package [`conditioning/`](./conditioning) holds the model and the design of 
   ```
 
   (parts can run in separate processes; see the module docstring).
+
+`results/conditioning/README.md` describes every results file. The comparison of twelve candidate model
+structures (Supplementary Table S3) is in [`candidates/`](./candidates), outside the package, which never
+imports it. Its table is `results/conditioning/candidates.json`, which `run_all` does not write;
+`python -m candidates.check` evaluates every row at its stored optimum (see `candidates/README.md`).
 
 Tests: `python -m pytest tests`. The earlier receding-horizon controller in
 `endothelial_simulation/control/mpc_controller.py` (single relaxation toward shear-dependent targets,

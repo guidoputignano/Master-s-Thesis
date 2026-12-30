@@ -1,0 +1,3288 @@
+{
+ "experiments": {
+  "value": {
+   "stef22_1.4": "Stefopoulos et al., Adv Sci 2022;9:2102148 (doi 10.1002/advs.202102148), Fig. 1c,d",
+   "stef22_8": "Stefopoulos et al., Adv Sci 2022;9:2102148 (doi 10.1002/advs.202102148), Fig. 1f,g",
+   "stef22_1.4_to_8": "Stefopoulos et al., Adv Sci 2022;9:2102148 (doi 10.1002/advs.202102148), Fig. 4g,h",
+   "stef22_8_to_1.4": "Stefopoulos et al., Adv Sci 2022;9:2102148 (doi 10.1002/advs.202102148), Fig. 4k,l",
+   "stef22_8_to_1.4_pp1": "Stefopoulos et al., Adv Sci 2022;9:2102148 (doi 10.1002/advs.202102148), Fig. 4k,l (PP1)",
+   "stef22_gradual": "Stefopoulos et al., Adv Sci 2022;9:2102148 (doi 10.1002/advs.202102148), Fig. S5",
+   "rob14_coc_flat_1.4": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_flat_4": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_flat_5": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_flat_6": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_flat_8": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_par_1.4": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_par_4": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_par_6": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_par_8": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_par_10": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Figs. 6-8",
+   "rob14_coc_perp_10": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Fig. 10",
+   "rob14_static_flat": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Fig. 8a CTRL",
+   "rob14_static_par": "Robotti et al., Biomaterials 2014 (doi 10.1016/j.biomaterials.2014.06.046); figures of the thesis reprint, ch. 3 (doi 10.3929/ethz-b-000171210), Fig. 8b CTRL",
+   "wu21_fig5_flat": "Wu et al., Biomaterials 2021;273:120816 (doi 10.1016/j.biomaterials.2021.120816), Fig. 5",
+   "wu21_fig5_bf": "Wu et al., Biomaterials 2021;273:120816 (doi 10.1016/j.biomaterials.2021.120816), Fig. 5"
+  },
+  "what": "protocol name -> source (observations.py)"
+ },
+ "bill_drivers": {
+  "base_chi2": {
+   "value": 123.49,
+   "what": "chi2 of the bill's base refit at its stored theta (bill.json base)",
+   "stored": 123.49
+  },
+  "recruitment kappa (-> 0)": {
+   "dchi2": {
+    "value": 84.0614,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 84.0614,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "stef22_8": 39.2837,
+     "stef22_8_to_1.4": 10.596,
+     "rob14_coc_flat_5": 10.5943,
+     "wu21_fig5_flat": 7.47043,
+     "rob14_coc_par_10": 5.96106,
+     "stef22_1.4": 5.79829,
+     "rob14_coc_flat_4": 5.25716,
+     "stef22_8_to_1.4_pp1": 3.84139,
+     "rob14_coc_flat_6": 2.62942,
+     "rob14_coc_flat_1.4": 1.24034,
+     "rob14_coc_par_4": 0.949226,
+     "rob14_coc_par_8": 0.836224,
+     "rob14_coc_perp_10": 0.0772354,
+     "rob14_static_flat": 0.0,
+     "rob14_static_par": -0.041593,
+     "rob14_coc_par_6": -0.106203,
+     "stef22_gradual": -0.750488,
+     "rob14_coc_par_1.4": -2.43562,
+     "stef22_1.4_to_8": -2.91515,
+     "rob14_coc_flat_8": -4.22425
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "lag of the across drive t_p (-> 0)": {
+   "dchi2": {
+    "value": 79.7057,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 79.7057,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "stef22_8": 34.6774,
+     "stef22_1.4": 28.5737,
+     "rob14_coc_flat_5": 9.42619,
+     "rob14_coc_flat_4": 4.41143,
+     "stef22_1.4_to_8": 3.90121,
+     "rob14_coc_flat_6": 2.63758,
+     "rob14_coc_par_4": 1.95538,
+     "rob14_coc_flat_8": 0.975899,
+     "rob14_coc_flat_1.4": 0.925006,
+     "rob14_coc_perp_10": 0.51204,
+     "stef22_8_to_1.4_pp1": 0.414603,
+     "rob14_static_par": 0.125062,
+     "rob14_coc_par_8": 0.00370123,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_par_6": -0.206795,
+     "stef22_8_to_1.4": -0.250292,
+     "wu21_fig5_flat": -0.43458,
+     "stef22_gradual": -1.10787,
+     "rob14_coc_par_10": -2.09525,
+     "rob14_coc_par_1.4": -4.7387
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "fast collapse route (k_f, J*, t_J) and the PP1 rule": {
+   "dchi2": {
+    "value": 342.226,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 342.226,
+    "kind": "removal",
+    "dk": 4
+   },
+   "by_experiment": {
+    "value": {
+     "stef22_8_to_1.4_pp1": 210.199,
+     "stef22_8_to_1.4": 61.8765,
+     "stef22_gradual": 46.661,
+     "stef22_1.4_to_8": 9.35739,
+     "wu21_fig5_flat": 7.4623,
+     "stef22_8": 2.85517,
+     "rob14_coc_par_10": 1.40737,
+     "stef22_1.4": 1.29183,
+     "rob14_coc_par_1.4": 1.28497,
+     "rob14_coc_par_6": 0.280426,
+     "rob14_static_par": 0.0950714,
+     "rob14_coc_flat_5": 0.0137802,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_6": -0.000515177,
+     "rob14_coc_flat_4": -0.000778238,
+     "rob14_coc_flat_1.4": -0.00357781,
+     "rob14_coc_flat_8": -0.00474264,
+     "rob14_coc_perp_10": -0.0373756,
+     "rob14_coc_par_8": -0.0496233,
+     "rob14_coc_par_4": -0.462241
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "PP1 rule (PP1 does not hold J = 0)": {
+   "dchi2": {
+    "value": 253.79,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 253.79,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "stef22_8_to_1.4_pp1": 188.668,
+     "stef22_8_to_1.4": 56.9863,
+     "stef22_8": 2.94643,
+     "stef22_1.4_to_8": 2.0971,
+     "wu21_fig5_flat": 1.60502,
+     "stef22_1.4": 1.55016,
+     "rob14_coc_par_6": 0.288798,
+     "rob14_coc_par_4": 0.228527,
+     "stef22_gradual": 0.159187,
+     "rob14_coc_perp_10": 0.0219059,
+     "rob14_coc_flat_1.4": 0.0107615,
+     "rob14_coc_flat_4": 0.00262216,
+     "rob14_coc_par_10": 0.00164541,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_8": -0.0193359,
+     "rob14_coc_par_8": -0.0219667,
+     "rob14_static_par": -0.0285225,
+     "rob14_coc_flat_6": -0.0364785,
+     "rob14_coc_flat_5": -0.0589262,
+     "rob14_coc_par_1.4": -0.610847
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "slow collapse route (k_s, eps)": {
+   "dchi2": {
+    "value": 44.6254,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 44.6254,
+    "kind": "removal",
+    "dk": 2
+   },
+   "by_experiment": {
+    "value": {
+     "stef22_gradual": 40.7587,
+     "stef22_8_to_1.4": 3.76981,
+     "rob14_coc_par_6": 0.494142,
+     "rob14_coc_par_10": 0.249335,
+     "stef22_8": 0.155452,
+     "rob14_coc_par_1.4": 0.145064,
+     "rob14_static_par": 0.00840762,
+     "rob14_coc_flat_8": 0.00716444,
+     "rob14_coc_perp_10": 0.000985487,
+     "rob14_coc_flat_6": 0.000827113,
+     "rob14_coc_flat_5": 3.98142e-05,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -0.000141868,
+     "rob14_coc_flat_1.4": -0.000636146,
+     "rob14_coc_par_8": -0.0177027,
+     "stef22_8_to_1.4_pp1": -0.031238,
+     "stef22_1.4": -0.0530884,
+     "rob14_coc_par_4": -0.0534094,
+     "stef22_1.4_to_8": -0.0887967,
+     "wu21_fig5_flat": -0.719524
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "growth of the slow collapse (eps + X -> first order)": {
+   "dchi2": {
+    "value": 44.6325,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 44.6325,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "stef22_gradual": 40.7046,
+     "stef22_8_to_1.4": 3.77456,
+     "rob14_coc_par_6": 0.489841,
+     "rob14_coc_par_10": 0.251018,
+     "stef22_8": 0.162449,
+     "rob14_coc_par_1.4": 0.145294,
+     "stef22_8_to_1.4_pp1": 0.0163083,
+     "rob14_static_par": 0.00842139,
+     "rob14_coc_flat_8": 0.00835291,
+     "rob14_coc_perp_10": 0.00137165,
+     "rob14_coc_flat_6": 0.00111634,
+     "rob14_coc_flat_5": 0.000175605,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -0.000151341,
+     "rob14_coc_flat_1.4": -0.000678862,
+     "rob14_coc_par_8": -0.0172569,
+     "stef22_1.4": -0.053142,
+     "rob14_coc_par_4": -0.0534935,
+     "stef22_1.4_to_8": -0.0884454,
+     "wu21_fig5_flat": -0.717855
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "excess-shear damage (k_l, L, Delta_g, D_c) and the (1 - M) rule; stripping gets its own threshold": {
+   "dchi2": {
+    "value": 1119.38,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 1119.38,
+    "kind": "removal",
+    "dk": 4
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_par_10": 619.642,
+     "rob14_coc_flat_8": 220.307,
+     "rob14_coc_flat_6": 129.734,
+     "wu21_fig5_flat": 73.824,
+     "rob14_coc_par_8": 49.3964,
+     "rob14_coc_flat_5": 29.5285,
+     "rob14_coc_par_1.4": 1.51711,
+     "rob14_coc_perp_10": 0.832428,
+     "rob14_static_par": 0.117001,
+     "stef22_8_to_1.4": 0.0595795,
+     "stef22_8": 0.00890222,
+     "stef22_gradual": 0.00303029,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -0.00261287,
+     "rob14_coc_flat_1.4": -0.0187598,
+     "stef22_8_to_1.4_pp1": -0.0334648,
+     "rob14_coc_par_4": -0.543852,
+     "stef22_1.4": -0.550617,
+     "stef22_1.4_to_8": -0.856253,
+     "rob14_coc_par_6": -3.58089
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "rule (1 - M): damage only on cells not ordered as demanded": {
+   "dchi2": {
+    "value": 209.445,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 209.445,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_perp_10": 127.484,
+     "rob14_coc_par_10": 65.6699,
+     "wu21_fig5_flat": 11.3252,
+     "rob14_coc_flat_6": 10.5096,
+     "rob14_coc_flat_5": 1.96015,
+     "rob14_coc_par_8": 0.93387,
+     "rob14_coc_par_6": 0.495578,
+     "rob14_coc_par_1.4": 0.0297159,
+     "stef22_8": 0.0278975,
+     "stef22_1.4_to_8": 0.00863006,
+     "rob14_static_par": 0.00167221,
+     "stef22_gradual": 0.00040855,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -0.000811435,
+     "rob14_coc_flat_1.4": -0.00373551,
+     "stef22_8_to_1.4": -0.0074961,
+     "rob14_coc_par_4": -0.0109671,
+     "stef22_8_to_1.4_pp1": -0.0123049,
+     "stef22_1.4": -0.0139253,
+     "rob14_coc_flat_8": -8.95228
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "grating rise of the damage limit Delta_g (-> 0)": {
+   "dchi2": {
+    "value": 172.966,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 172.966,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_par_8": 97.803,
+     "wu21_fig5_flat": 24.1821,
+     "rob14_coc_flat_6": 18.4209,
+     "rob14_coc_par_10": 13.9153,
+     "rob14_coc_flat_8": 9.36112,
+     "rob14_coc_par_6": 7.05446,
+     "rob14_coc_flat_5": 1.0738,
+     "rob14_coc_perp_10": 0.99421,
+     "rob14_coc_par_1.4": 0.290428,
+     "stef22_8": 0.234464,
+     "stef22_8_to_1.4": 0.0658335,
+     "rob14_static_par": 0.0174442,
+     "stef22_gradual": 0.00101655,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -0.00363597,
+     "rob14_coc_flat_1.4": -0.0194931,
+     "stef22_8_to_1.4_pp1": -0.0806453,
+     "stef22_1.4_to_8": -0.103301,
+     "rob14_coc_par_4": -0.106607,
+     "stef22_1.4": -0.134417
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "cell loss per collapse k_r (-> 0)": {
+   "dchi2": {
+    "value": 8.00632,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 8.00632,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_par_6": 9.16717,
+     "rob14_coc_par_8": 0.708304,
+     "rob14_coc_flat_5": 0.135619,
+     "rob14_coc_par_1.4": 0.0481154,
+     "stef22_1.4_to_8": 0.0351556,
+     "stef22_8": 0.00850234,
+     "stef22_gradual": 0.00392945,
+     "rob14_static_par": 0.00272058,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -0.000115654,
+     "rob14_coc_flat_1.4": -0.00051809,
+     "stef22_8_to_1.4_pp1": -0.0105237,
+     "rob14_coc_par_4": -0.0177509,
+     "stef22_1.4": -0.0250366,
+     "stef22_8_to_1.4": -0.0331049,
+     "rob14_coc_flat_6": -0.064026,
+     "rob14_coc_perp_10": -0.114882,
+     "wu21_fig5_flat": -0.166748,
+     "rob14_coc_par_10": -0.447197,
+     "rob14_coc_flat_8": -1.22329
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "stripping k_t (-> 0)": {
+   "dchi2": {
+    "value": 159.491,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 159.491,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_flat_8": 95.5863,
+     "rob14_coc_perp_10": 50.2147,
+     "rob14_coc_flat_6": 7.50458,
+     "rob14_coc_par_8": 7.21788,
+     "wu21_fig5_flat": 1.7419,
+     "rob14_coc_par_1.4": 0.738553,
+     "rob14_coc_par_10": 0.28557,
+     "stef22_8_to_1.4": 0.192708,
+     "stef22_8": 0.0517962,
+     "rob14_static_par": 0.0490693,
+     "stef22_gradual": 0.0155285,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -0.001546,
+     "rob14_coc_flat_1.4": -0.00734887,
+     "stef22_8_to_1.4_pp1": -0.0949149,
+     "rob14_coc_par_4": -0.268616,
+     "stef22_1.4_to_8": -0.318469,
+     "stef22_1.4": -0.321701,
+     "rob14_coc_flat_5": -0.780387,
+     "rob14_coc_par_6": -2.3147
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "contact guidance of damaged cells on gratings (D_c)": {
+   "dchi2": {
+    "value": 86.254,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 86.254,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_par_10": 86.4075,
+     "rob14_coc_par_1.4": 1.19079,
+     "rob14_coc_par_6": 0.190149,
+     "rob14_static_par": 0.0865745,
+     "rob14_coc_flat_5": 0.0612866,
+     "rob14_coc_flat_6": 0.0354171,
+     "rob14_coc_flat_8": 0.0287692,
+     "stef22_8_to_1.4_pp1": 0.00963672,
+     "wu21_fig5_flat": 0.00821254,
+     "stef22_gradual": 0.000364168,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -0.00239863,
+     "rob14_coc_flat_1.4": -0.0118985,
+     "rob14_coc_perp_10": -0.0200597,
+     "stef22_8": -0.0296076,
+     "rob14_coc_par_8": -0.0528625,
+     "stef22_8_to_1.4": -0.056553,
+     "rob14_coc_par_4": -0.429166,
+     "stef22_1.4": -0.465243,
+     "stef22_1.4_to_8": -0.696862
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "COC ordering factor f_coc (-> 1)": {
+   "dchi2": {
+    "value": 350.183,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 350.183,
+    "kind": "removal",
+    "dk": 1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_flat_6": 188.978,
+     "rob14_coc_flat_8": 76.9145,
+     "rob14_coc_flat_4": 25.1459,
+     "wu21_fig5_flat": 24.5639,
+     "stef22_8_to_1.4_pp1": 15.8925,
+     "rob14_coc_flat_1.4": 15.8907,
+     "rob14_coc_par_1.4": 6.47913,
+     "stef22_8_to_1.4": 5.53503,
+     "stef22_8": 4.64075,
+     "rob14_coc_perp_10": 2.94666,
+     "rob14_static_par": 0.878455,
+     "stef22_1.4": 0.196049,
+     "rob14_static_flat": 0.0,
+     "stef22_gradual": -0.102996,
+     "rob14_coc_par_8": -0.439396,
+     "rob14_coc_par_6": -0.722479,
+     "rob14_coc_par_4": -2.12035,
+     "stef22_1.4_to_8": -2.93267,
+     "rob14_coc_par_10": -5.2679,
+     "rob14_coc_flat_5": -6.29281
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "across angle on gratings = flat across angle (no mirror rule)": {
+   "dchi2": {
+    "value": 20.9252,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 20.9252,
+    "kind": "form",
+    "dk": 0
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_perp_10": 19.8566,
+     "stef22_8_to_1.4_pp1": 1.59557,
+     "stef22_8_to_1.4": 0.209577,
+     "stef22_1.4": 0.0585726,
+     "stef22_1.4_to_8": 0.0510295,
+     "rob14_coc_par_4": 0.0103833,
+     "rob14_coc_flat_1.4": 0.0057333,
+     "rob14_coc_par_8": 0.00340777,
+     "rob14_coc_flat_4": 0.00134545,
+     "rob14_static_flat": 0.0,
+     "rob14_static_par": -0.00155742,
+     "rob14_coc_flat_8": -0.00370824,
+     "rob14_coc_flat_6": -0.0230975,
+     "rob14_coc_par_6": -0.0280862,
+     "rob14_coc_par_1.4": -0.0280999,
+     "rob14_coc_par_10": -0.0282446,
+     "rob14_coc_flat_5": -0.0305166,
+     "wu21_fig5_flat": -0.0764872,
+     "stef22_gradual": -0.126274,
+     "stef22_8": -0.520922
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "contact guidance: linear weight D with a finite rate (k_cg replaces D_c)": {
+   "dchi2": {
+    "value": 11.5955,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 11.5955,
+    "kind": "form",
+    "dk": 0
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_par_8": 6.08157,
+     "rob14_coc_par_6": 2.62034,
+     "rob14_coc_par_10": 2.45138,
+     "rob14_coc_flat_8": 0.548578,
+     "rob14_coc_par_1.4": 0.298876,
+     "rob14_coc_flat_6": 0.150136,
+     "rob14_coc_flat_5": 0.0587397,
+     "rob14_static_par": 0.017988,
+     "stef22_gradual": 0.00167479,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -0.000801077,
+     "stef22_8_to_1.4": -0.00211421,
+     "rob14_coc_flat_1.4": -0.00368626,
+     "stef22_8_to_1.4_pp1": -0.00473951,
+     "stef22_8": -0.0110942,
+     "rob14_coc_perp_10": -0.0433935,
+     "rob14_coc_par_4": -0.109688,
+     "wu21_fig5_flat": -0.113632,
+     "stef22_1.4": -0.141763,
+     "stef22_1.4_to_8": -0.202827
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "one stripping threshold for all surfaces instead of the surface's damage limit": {
+   "dchi2": {
+    "value": 34.9228,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 34.9228,
+    "kind": "form",
+    "dk": -1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_par_8": 14.2572,
+     "rob14_coc_flat_8": 12.0749,
+     "wu21_fig5_flat": 7.06016,
+     "rob14_coc_par_10": 2.73228,
+     "rob14_coc_flat_5": 1.36664,
+     "rob14_coc_perp_10": 0.811527,
+     "rob14_coc_par_1.4": 0.31704,
+     "rob14_coc_flat_6": 0.263114,
+     "stef22_8_to_1.4": 0.115364,
+     "stef22_8": 0.0230784,
+     "rob14_static_par": 0.0191642,
+     "stef22_gradual": 0.00449568,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -9.79271e-06,
+     "rob14_coc_flat_1.4": -0.00261879,
+     "stef22_8_to_1.4_pp1": -0.0503823,
+     "rob14_coc_par_4": -0.116689,
+     "stef22_1.4": -0.151443,
+     "stef22_1.4_to_8": -0.219814,
+     "rob14_coc_par_6": -3.58125
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "smooth switch: tanh of width w_x, tau_x continuous": {
+   "dchi2": {
+    "value": -2.98361,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": -2.98361,
+    "kind": "addition",
+    "dk": -1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_flat_8": 0.466113,
+     "rob14_coc_flat_1.4": 0.338102,
+     "rob14_coc_flat_4": 0.20446,
+     "rob14_coc_par_6": 0.192806,
+     "rob14_coc_par_1.4": 0.117041,
+     "rob14_coc_par_10": 0.102984,
+     "stef22_8_to_1.4": 0.0719567,
+     "stef22_gradual": 0.00878518,
+     "rob14_static_par": 0.00673568,
+     "rob14_coc_par_8": 0.00199547,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_perp_10": -0.00412109,
+     "stef22_8_to_1.4_pp1": -0.0132205,
+     "rob14_coc_par_4": -0.0431171,
+     "stef22_8": -0.0437372,
+     "wu21_fig5_flat": -0.0686202,
+     "stef22_1.4": -0.0732968,
+     "stef22_1.4_to_8": -0.0862039,
+     "rob14_coc_flat_5": -1.33656,
+     "rob14_coc_flat_6": -2.82571
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "finite contact-guidance rate k_cg above D_c": {
+   "dchi2": {
+    "value": 0.0147882,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 0.0147882,
+    "kind": "addition",
+    "dk": -1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_par_10": 0.0121892,
+     "rob14_coc_par_6": 0.0077589,
+     "rob14_coc_flat_8": 0.000550663,
+     "rob14_coc_par_1.4": 0.000284547,
+     "stef22_1.4_to_8": 0.000231707,
+     "rob14_coc_perp_10": 0.000209383,
+     "stef22_8": 0.000114457,
+     "rob14_coc_flat_6": 9.1221e-05,
+     "stef22_gradual": 3.29655e-05,
+     "rob14_static_par": 1.58895e-05,
+     "rob14_coc_flat_1.4": 2.11864e-06,
+     "rob14_coc_flat_4": 4.74987e-07,
+     "rob14_static_flat": 0.0,
+     "stef22_8_to_1.4_pp1": -6.09663e-05,
+     "rob14_coc_par_4": -0.000105081,
+     "stef22_1.4": -0.000136804,
+     "rob14_coc_flat_5": -0.000208589,
+     "stef22_8_to_1.4": -0.00127632,
+     "wu21_fig5_flat": -0.00237897,
+     "rob14_coc_par_8": -0.00252655
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "junction healing k_h": {
+   "dchi2": {
+    "value": -1.68474,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": -1.68474,
+    "kind": "addition",
+    "dk": -1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_flat_6": 1.1964,
+     "wu21_fig5_flat": 0.097016,
+     "rob14_coc_perp_10": 0.0793154,
+     "stef22_8": 0.0323537,
+     "rob14_coc_flat_1.4": 0.00925172,
+     "stef22_1.4": 0.00485735,
+     "stef22_1.4_to_8": 0.0035979,
+     "rob14_coc_par_4": 0.00351744,
+     "rob14_coc_flat_4": 0.00222949,
+     "stef22_8_to_1.4": 0.00027039,
+     "rob14_static_flat": 0.0,
+     "rob14_static_par": -0.000530399,
+     "stef22_gradual": -0.00225405,
+     "stef22_8_to_1.4_pp1": -0.00518718,
+     "rob14_coc_par_1.4": -0.00952285,
+     "rob14_coc_par_6": -0.186552,
+     "rob14_coc_flat_5": -0.201985,
+     "rob14_coc_par_8": -0.267618,
+     "rob14_coc_par_10": -0.51262,
+     "rob14_coc_flat_8": -1.92727
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "own silicone damage limit": {
+   "dchi2": {
+    "value": -0.774369,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": -0.774369,
+    "kind": "addition",
+    "dk": -1
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_flat_8": 0.931082,
+     "rob14_coc_flat_6": 0.218483,
+     "rob14_coc_par_8": 0.0759744,
+     "rob14_coc_par_1.4": 0.0429907,
+     "stef22_8": 0.0322903,
+     "stef22_8_to_1.4": 0.011457,
+     "rob14_coc_flat_1.4": 0.00273462,
+     "rob14_static_par": 0.00242759,
+     "rob14_coc_flat_4": 0.000626834,
+     "rob14_static_flat": 0.0,
+     "stef22_gradual": -0.00124438,
+     "stef22_8_to_1.4_pp1": -0.0126525,
+     "rob14_coc_par_4": -0.0158619,
+     "stef22_1.4": -0.0213313,
+     "stef22_1.4_to_8": -0.0301964,
+     "rob14_coc_flat_5": -0.0340146,
+     "rob14_coc_perp_10": -0.0709987,
+     "wu21_fig5_flat": -0.41018,
+     "rob14_coc_par_6": -0.711433,
+     "rob14_coc_par_10": -0.784522
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "grating pre-order fraction a_grat < 1": {
+   "dchi2": {
+    "value": -0.032919,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": -0.032919,
+    "kind": "addition",
+    "dk": -1
+   },
+   "by_experiment": {
+    "value": {
+     "wu21_fig5_flat": 0.00707718,
+     "rob14_coc_par_8": 0.0059268,
+     "stef22_8_to_1.4": 0.00503709,
+     "rob14_coc_flat_5": 0.000502615,
+     "stef22_8_to_1.4_pp1": 0.000360664,
+     "rob14_coc_par_1.4": 0.000255823,
+     "rob14_static_par": 1.42859e-05,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_4": -2.4772e-06,
+     "rob14_coc_flat_1.4": -1.10505e-05,
+     "rob14_coc_par_4": -9.44737e-05,
+     "stef22_1.4": -0.000127006,
+     "rob14_coc_flat_6": -0.000183298,
+     "stef22_gradual": -0.000230069,
+     "stef22_8": -0.000301148,
+     "rob14_coc_perp_10": -0.00047918,
+     "rob14_coc_flat_8": -0.00114548,
+     "stef22_1.4_to_8": -0.00400898,
+     "rob14_coc_par_6": -0.0182013,
+     "rob14_coc_par_10": -0.0273091
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  },
+  "cell loss from damaged junctions k_d": {
+   "dchi2": {
+    "value": 0.000220395,
+    "what": "rise of chi2 against the base refit, recomputed at the stored thetas",
+    "stored": 0.000220395,
+    "kind": "addition",
+    "dk": -1
+   },
+   "by_experiment": {
+    "value": {
+     "stef22_8_to_1.4": 0.00118346,
+     "stef22_1.4_to_8": 0.000334096,
+     "rob14_coc_par_10": 0.000148723,
+     "rob14_coc_perp_10": 9.73886e-05,
+     "stef22_8_to_1.4_pp1": 9.53118e-05,
+     "rob14_coc_par_8": 5.85732e-05,
+     "stef22_1.4": 5.57029e-05,
+     "rob14_coc_par_4": 4.12897e-05,
+     "rob14_coc_flat_8": 3.85847e-05,
+     "stef22_gradual": 2.39986e-05,
+     "rob14_coc_flat_1.4": 8.35903e-07,
+     "rob14_coc_flat_4": 1.87403e-07,
+     "rob14_static_flat": 0.0,
+     "rob14_coc_flat_6": -1.90675e-06,
+     "rob14_coc_flat_5": -5.71954e-06,
+     "rob14_static_par": -6.2428e-06,
+     "stef22_8": -7.10669e-05,
+     "rob14_coc_par_1.4": -0.000111807,
+     "rob14_coc_par_6": -0.000257859,
+     "wu21_fig5_flat": -0.00140315
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) against the base refit, largest first; the 'data that demand it' of the bill table"
+   }
+  }
+ },
+ "switch_drivers": {
+  "selected": {
+   "value": "5-6",
+   "what": "the tau_x interval of the point fit (Pa)"
+  },
+  "1.4-4": {
+   "dchi2": {
+    "value": 10.3567,
+    "what": "cost of the interval: chi2 of its best fit minus that of the selected fit",
+    "stored": 10.3567
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_flat_5": 16.3857,
+     "rob14_coc_flat_4": 11.466,
+     "rob14_coc_flat_1.4": 3.7509,
+     "rob14_coc_par_6": 1.10249,
+     "stef22_1.4": 0.338883,
+     "stef22_8_to_1.4": 0.326635,
+     "stef22_1.4_to_8": 0.320286,
+     "stef22_gradual": 0.0210236,
+     "stef22_8": 0.00826146,
+     "rob14_static_flat": 0.0,
+     "rob14_static_par": -0.0295882,
+     "rob14_coc_perp_10": -0.0749521,
+     "stef22_8_to_1.4_pp1": -0.0861295,
+     "wu21_fig5_flat": -0.136895,
+     "rob14_coc_par_8": -0.183308,
+     "rob14_coc_par_10": -0.444041,
+     "rob14_coc_par_1.4": -0.639713,
+     "rob14_coc_flat_8": -2.82244,
+     "rob14_coc_flat_6": -2.99668,
+     "rob14_coc_par_4": -15.9498
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) at the interval's best fit against the selected fit, largest first"
+   }
+  },
+  "4-5": {
+   "dchi2": {
+    "value": 19.1687,
+    "what": "cost of the interval: chi2 of its best fit minus that of the selected fit",
+    "stored": 19.1687
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_flat_5": 20.2477,
+     "rob14_coc_flat_4": 2.03295,
+     "rob14_coc_flat_1.4": 0.119481,
+     "rob14_coc_par_1.4": 0.0868491,
+     "rob14_coc_par_10": 0.00953423,
+     "rob14_static_par": 0.00495988,
+     "stef22_8_to_1.4": 0.00423675,
+     "rob14_coc_par_6": 0.00222159,
+     "stef22_gradual": 0.00180623,
+     "rob14_static_flat": 0.0,
+     "stef22_8_to_1.4_pp1": -0.00250504,
+     "rob14_coc_par_8": -0.00515605,
+     "wu21_fig5_flat": -0.00747758,
+     "rob14_coc_perp_10": -0.00965993,
+     "stef22_8": -0.0121335,
+     "rob14_coc_par_4": -0.0320147,
+     "stef22_1.4": -0.0470109,
+     "stef22_1.4_to_8": -0.0577803,
+     "rob14_coc_flat_8": -1.36663,
+     "rob14_coc_flat_6": -1.8006
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) at the interval's best fit against the selected fit, largest first"
+   }
+  },
+  "6-8": {
+   "dchi2": {
+    "value": 23.0398,
+    "what": "cost of the interval: chi2 of its best fit minus that of the selected fit",
+    "stored": 23.0398
+   },
+   "by_experiment": {
+    "value": {
+     "rob14_coc_par_6": 21.5808,
+     "rob14_coc_flat_5": 2.69845,
+     "rob14_coc_flat_6": 1.30622,
+     "rob14_coc_par_1.4": 1.01744,
+     "rob14_coc_flat_4": 0.363878,
+     "rob14_static_par": 0.0715489,
+     "stef22_gradual": 0.0204021,
+     "rob14_static_flat": 0.0,
+     "stef22_8_to_1.4_pp1": -0.0325966,
+     "stef22_8": -0.0654813,
+     "stef22_8_to_1.4": -0.072825,
+     "rob14_coc_par_8": -0.0759593,
+     "rob14_coc_par_10": -0.178731,
+     "rob14_coc_perp_10": -0.225569,
+     "rob14_coc_flat_1.4": -0.233438,
+     "rob14_coc_par_4": -0.367968,
+     "stef22_1.4": -0.435386,
+     "wu21_fig5_flat": -0.499392,
+     "stef22_1.4_to_8": -0.535629,
+     "rob14_coc_flat_8": -1.29591
+    },
+    "what": "rise of the summed z^2 of each experiment (protocol) at the interval's best fit against the selected fit, largest first"
+   }
+  }
+ },
+ "static_prefix": {
+  "design": {
+   "value": "6 Pa for 8 h (whole window), then 8 Pa",
+   "what": "the design for 8 Pa at T_c 8 h (design_map.json) that the path repeats",
+   "level_Pa": 6.0,
+   "hold_h": 8.0
+  },
+  "8": {
+   "J": {
+    "value": 0.354537,
+    "what": "expected readiness of: static for 0 h, 6 Pa for 8 h, then 8 Pa (T_c 8 h, 400 draws)"
+   },
+   "J_chosen_in_family": {
+    "value": 0.354537,
+    "what": "expected readiness of the path the map chooses at T_c 8 h (6 Pa for 8 h (whole window), then 8 Pa)"
+   },
+   "gain_over_family": {
+    "value": 2.79242e-07,
+    "what": "three-level path minus the map's choice"
+   }
+  },
+  "12": {
+   "J": {
+    "value": 0.354537,
+    "what": "expected readiness of: static for 4 h, 6 Pa for 8 h, then 8 Pa (T_c 12 h, 400 draws)"
+   },
+   "J_chosen_in_family": {
+    "value": 0.338473,
+    "what": "expected readiness of the path the map chooses at T_c 12 h (6 Pa for 12 h (whole window), then 8 Pa)"
+   },
+   "gain_over_family": {
+    "value": 0.0160643,
+    "what": "three-level path minus the map's choice"
+   }
+  },
+  "16": {
+   "J": {
+    "value": 0.354537,
+    "what": "expected readiness of: static for 8 h, 6 Pa for 8 h, then 8 Pa (T_c 16 h, 400 draws)"
+   },
+   "J_chosen_in_family": {
+    "value": 0.323149,
+    "what": "expected readiness of the path the map chooses at T_c 16 h (6 Pa for 16 h (whole window), then 8 Pa)"
+   },
+   "gain_over_family": {
+    "value": 0.0313883,
+    "what": "three-level path minus the map's choice"
+   }
+  }
+ },
+ "leave_out_near_optimum": {
+  "gradual drop (Fig. S5)": {
+   "stored_retained_chi2": {
+    "value": 120.726,
+    "what": "chi2 on the retained values at the stored leave-out theta",
+    "stored": 120.726
+   },
+   "polished_retained_chi2": {
+    "value": 120.658,
+    "what": "the same after the further polish"
+   },
+   "lowered_by": {
+    "value": 0.0677287,
+    "what": "how much the further polish lowered the retained chi2"
+   },
+   "target": {
+    "value": 121.132,
+    "what": "chi2 of the all-data optimum on the same retained values (calibration.json)"
+   },
+   "converged_after": {
+    "value": true,
+    "what": "retained chi2 within 0.05 of the target (calibrate.leave_out's convergence rule)"
+   },
+   "left_out_rms_z_stored": {
+    "value": 1.5314,
+    "what": "rms z of the left-out values at the stored refit"
+   },
+   "left_out_rms_z_after": {
+    "value": 1.4863,
+    "what": "rms z of the left-out values after the further polish"
+   },
+   "passed_after": {
+    "value": true,
+    "what": "rms z at most 2 (the leave-out rule)"
+   },
+   "J_star_after": {
+    "value": 3.49932,
+    "what": "J* (Pa) after the further polish"
+   },
+   "polish_history": {
+    "value": [
+     120.726,
+     120.663,
+     120.658
+    ],
+    "what": "retained chi2 before and after each grid-polish round",
+    "seconds": 66.0
+   }
+  },
+  "abrupt drop (Fig. 4k,l)": {
+   "stored_retained_chi2": {
+    "value": 117.206,
+    "what": "chi2 on the retained values at the stored leave-out theta",
+    "stored": 117.206
+   },
+   "polished_retained_chi2": {
+    "value": 117.206,
+    "what": "the same after the further polish"
+   },
+   "lowered_by": {
+    "value": 1.07212e-07,
+    "what": "how much the further polish lowered the retained chi2"
+   },
+   "target": {
+    "value": 118.41,
+    "what": "chi2 of the all-data optimum on the same retained values (calibration.json)"
+   },
+   "converged_after": {
+    "value": true,
+    "what": "retained chi2 within 0.05 of the target (calibrate.leave_out's convergence rule)"
+   },
+   "left_out_rms_z_stored": {
+    "value": 1.21122,
+    "what": "rms z of the left-out values at the stored refit"
+   },
+   "left_out_rms_z_after": {
+    "value": 1.21125,
+    "what": "rms z of the left-out values after the further polish"
+   },
+   "passed_after": {
+    "value": true,
+    "what": "rms z at most 2 (the leave-out rule)"
+   },
+   "J_star_after": {
+    "value": 2.7,
+    "what": "J* (Pa) after the further polish"
+   },
+   "polish_history": {
+    "value": [
+     117.206,
+     117.206
+    ],
+    "what": "retained chi2 before and after each grid-polish round",
+    "seconds": 27.5
+   }
+  },
+  "abrupt rise from aligned (Fig. 4g,h)": {
+   "stored_retained_chi2": {
+    "value": 113.01,
+    "what": "chi2 on the retained values at the stored leave-out theta",
+    "stored": 113.01
+   },
+   "polished_retained_chi2": {
+    "value": 113.01,
+    "what": "the same after the further polish"
+   },
+   "lowered_by": {
+    "value": 0.0,
+    "what": "how much the further polish lowered the retained chi2"
+   },
+   "target": {
+    "value": 114.631,
+    "what": "chi2 of the all-data optimum on the same retained values (calibration.json)"
+   },
+   "converged_after": {
+    "value": true,
+    "what": "retained chi2 within 0.05 of the target (calibrate.leave_out's convergence rule)"
+   },
+   "left_out_rms_z_stored": {
+    "value": 1.44363,
+    "what": "rms z of the left-out values at the stored refit"
+   },
+   "left_out_rms_z_after": {
+    "value": 1.44363,
+    "what": "rms z of the left-out values after the further polish"
+   },
+   "passed_after": {
+    "value": true,
+    "what": "rms z at most 2 (the leave-out rule)"
+   },
+   "J_star_after": {
+    "value": 4.30745,
+    "what": "J* (Pa) after the further polish"
+   },
+   "polish_history": {
+    "value": [
+     113.01,
+     113.01
+    ],
+    "what": "retained chi2 before and after each grid-polish round",
+    "seconds": 27.1
+   }
+  },
+  "PP1 during the drop (Fig. 4l)": {
+   "stored_retained_chi2": {
+    "value": 119.661,
+    "what": "chi2 on the retained values at the stored leave-out theta",
+    "stored": 119.661
+   },
+   "polished_retained_chi2": {
+    "value": 119.661,
+    "what": "the same after the further polish"
+   },
+   "lowered_by": {
+    "value": 0.0,
+    "what": "how much the further polish lowered the retained chi2"
+   },
+   "target": {
+    "value": 120.195,
+    "what": "chi2 of the all-data optimum on the same retained values (calibration.json)"
+   },
+   "converged_after": {
+    "value": true,
+    "what": "retained chi2 within 0.05 of the target (calibrate.leave_out's convergence rule)"
+   },
+   "left_out_rms_z_stored": {
+    "value": 1.08447,
+    "what": "rms z of the left-out values at the stored refit"
+   },
+   "left_out_rms_z_after": {
+    "value": 1.08447,
+    "what": "rms z of the left-out values after the further polish"
+   },
+   "passed_after": {
+    "value": true,
+    "what": "rms z at most 2 (the leave-out rule)"
+   },
+   "J_star_after": {
+    "value": 4.06984,
+    "what": "J* (Pa) after the further polish"
+   },
+   "polish_history": {
+    "value": [
+     119.661,
+     119.661
+    ],
+    "what": "retained chi2 before and after each grid-polish round",
+    "seconds": 50.9
+   }
+  },
+  "drop after 8 Pa, flat (Wu Fig. 5)": {
+   "stored_retained_chi2": {
+    "value": 120.688,
+    "what": "chi2 on the retained values at the stored leave-out theta",
+    "stored": 120.688
+   },
+   "polished_retained_chi2": {
+    "value": 120.688,
+    "what": "the same after the further polish"
+   },
+   "lowered_by": {
+    "value": 4.34064e-07,
+    "what": "how much the further polish lowered the retained chi2"
+   },
+   "target": {
+    "value": 121.598,
+    "what": "chi2 of the all-data optimum on the same retained values (calibration.json)"
+   },
+   "converged_after": {
+    "value": true,
+    "what": "retained chi2 within 0.05 of the target (calibrate.leave_out's convergence rule)"
+   },
+   "left_out_rms_z_stored": {
+    "value": 1.02571,
+    "what": "rms z of the left-out values at the stored refit"
+   },
+   "left_out_rms_z_after": {
+    "value": 1.02571,
+    "what": "rms z of the left-out values after the further polish"
+   },
+   "passed_after": {
+    "value": true,
+    "what": "rms z at most 2 (the leave-out rule)"
+   },
+   "J_star_after": {
+    "value": 3.89906,
+    "what": "J* (Pa) after the further polish"
+   },
+   "polish_history": {
+    "value": [
+     120.688,
+     120.688
+    ],
+    "what": "retained chi2 before and after each grid-polish round",
+    "seconds": 25.6
+   }
+  },
+  "perpendicular gratings at 10 Pa": {
+   "stored_retained_chi2": {
+    "value": 123.14,
+    "what": "chi2 on the retained values at the stored leave-out theta",
+    "stored": 123.14
+   },
+   "polished_retained_chi2": {
+    "value": 123.14,
+    "what": "the same after the further polish"
+   },
+   "lowered_by": {
+    "value": 1.23106e-07,
+    "what": "how much the further polish lowered the retained chi2"
+   },
+   "target": {
+    "value": 123.263,
+    "what": "chi2 of the all-data optimum on the same retained values (calibration.json)"
+   },
+   "converged_after": {
+    "value": true,
+    "what": "retained chi2 within 0.05 of the target (calibrate.leave_out's convergence rule)"
+   },
+   "left_out_rms_z_stored": {
+    "value": 0.374993,
+    "what": "rms z of the left-out values at the stored refit"
+   },
+   "left_out_rms_z_after": {
+    "value": 0.374993,
+    "what": "rms z of the left-out values after the further polish"
+   },
+   "passed_after": {
+    "value": true,
+    "what": "rms z at most 2 (the leave-out rule)"
+   },
+   "J_star_after": {
+    "value": 4.05895,
+    "what": "J* (Pa) after the further polish"
+   },
+   "polish_history": {
+    "value": [
+     123.14,
+     123.14
+    ],
+    "what": "retained chi2 before and after each grid-polish round",
+    "seconds": 64.8
+   }
+  }
+ },
+ "slow_ramp": {
+  "path": {
+   "value": "ramp 0 to 8 Pa over 8 h, then 8 Pa for 24 h",
+   "what": "the path"
+  },
+  "max_J_point": {
+   "value": 2.98863,
+   "what": "largest junction transient (Pa) over every sub-step of the path, at the point fit",
+   "at_h": 8.0
+  },
+  "max_J_point_recorded": {
+   "value": 2.95018,
+   "what": "largest J (Pa) in the 5-min records of the model (J of the last sub-step of each step), at the point fit"
+  },
+  "J_star_point": {
+   "value": 4.05921,
+   "what": "junction threshold J* (Pa) of the point fit"
+  },
+  "fires_point": {
+   "value": false,
+   "what": "whether the fast collapse fires anywhere on the path at the point fit"
+  },
+  "n_draws_firing": {
+   "value": 1,
+   "what": "draws in which the transient exceeds their J* somewhere on the path",
+   "of": 400
+  },
+  "max_J_over_J_star_draws_p5_p50_p95": {
+   "value": [
+    0.0573976,
+    0.370242,
+    0.789874
+   ],
+   "what": "ratio of the largest transient to J* over the draws (5, 50, 95 %)"
+  },
+  "kernel_check_max_abs_Pa": {
+   "value": 2.66454e-14,
+   "what": "largest difference to the kernel's recorded J (last sub-step of each step)"
+  }
+ },
+ "half_order": {
+  "drop_h": {
+   "value": 12.0,
+   "what": "time of the drop to 1.4 Pa in the gradual drop (h from the start of flow)"
+  },
+  "across_fraction": {
+   "all_data_fit_h": {
+    "value": 34.6667,
+    "what": "time (h from the start of flow) at which the fraction ordered across falls below half its value at the drop, all-data fit"
+   },
+   "leave_out_refit_h": {
+    "value": 14.4167,
+    "what": "the same in the refit without the gradual drop"
+   },
+   "difference_h": {
+    "value": 20.25,
+    "what": "all-data fit minus refit"
+   }
+  },
+  "mean_angle": {
+   "all_data_fit_h": {
+    "value": 34.6667,
+    "what": "first time (h from the start of flow) after the drop at which the mean angle falls below halfway between its peak and 45 deg (Fig. 4b rule), all-data fit"
+   },
+   "leave_out_refit_h": {
+    "value": 14.4167,
+    "what": "the same in the refit without the gradual drop"
+   },
+   "difference_h": {
+    "value": 20.25,
+    "what": "all-data fit minus refit"
+   }
+  },
+  "leave_out_J_star": {
+   "value": 3.19998,
+   "what": "J* (Pa) of the refit without the gradual drop"
+  }
+ },
+ "recomputations": {
+  "residuals": {
+   "by_source": {
+    "value": {
+     "Stefopoulos Fig. 1": {
+      "n": 20,
+      "chi2": 12.4049,
+      "rms_z": 0.787555
+     },
+     "Stefopoulos Fig. 4": {
+      "n": 20,
+      "chi2": 17.2351,
+      "rms_z": 0.928309
+     },
+     "Stefopoulos Fig. S5": {
+      "n": 19,
+      "chi2": 2.35857,
+      "rms_z": 0.352329
+     },
+     "Robotti flat": {
+      "n": 16,
+      "chi2": 37.4418,
+      "rms_z": 1.52974
+     },
+     "Robotti gratings": {
+      "n": 19,
+      "chi2": 52.1581,
+      "rms_z": 1.65685
+     },
+     "Wu flat": {
+      "n": 4,
+      "chi2": 1.89202,
+      "rms_z": 0.687754
+     }
+    },
+    "what": "n, chi2 and rms z of the training values per source (grouping of Fig. 3g)"
+   },
+   "silicone_rms_z_range": {
+    "value": [
+     0.352329,
+     0.928309
+    ],
+    "what": "lowest and highest rms z of the four sources on silicone"
+   },
+   "robotti_chi2": {
+    "value": 89.5999,
+    "what": "chi2 contributed by the Robotti values (flat COC and gratings)",
+    "of_total": 123.49
+   },
+   "values_beyond_2_sigma": {
+    "value": [
+     {
+      "protocol": "rob14_coc_par_4",
+      "time": 16.0,
+      "quantity": "angle",
+      "value": 51.0,
+      "prediction": 22.0618,
+      "z": -4.132
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "time": 16.0,
+      "quantity": "angle",
+      "value": 12.0,
+      "prediction": 22.0618,
+      "z": 4.00938
+     },
+     {
+      "protocol": "rob14_coc_flat_5",
+      "time": 16.0,
+      "quantity": "angle",
+      "value": 21.5,
+      "prediction": 36.3054,
+      "z": 3.28621
+     },
+     {
+      "protocol": "rob14_coc_flat_8",
+      "time": 16.0,
+      "quantity": "ci",
+      "value": 0.26,
+      "prediction": 0.0989184,
+      "z": -3.21623
+     },
+     {
+      "protocol": "rob14_coc_par_10",
+      "time": 16.0,
+      "quantity": "ci",
+      "value": 0.07,
+      "prediction": 0.175352,
+      "z": 2.62691
+     },
+     {
+      "protocol": "rob14_coc_flat_8",
+      "time": 16.0,
+      "quantity": "angle",
+      "value": 39.5,
+      "prediction": 48.0893,
+      "z": 2.14411
+     }
+    ],
+    "what": "training values with |z| > 2 at the point fit, largest |z| first",
+    "n": 6,
+    "n_beyond_3": 4
+   },
+   "ln_n": {
+    "value": 4.58497,
+    "what": "ln n, the BIC price of one parameter",
+    "n": 98
+   }
+  },
+  "leave_out_gradual": {
+   "n_values": {
+    "value": 19,
+    "what": "left-out values of the gradual drop"
+   },
+   "rms_z": {
+    "value": 1.5314,
+    "what": "their rms z in the refit without them"
+   },
+   "max_abs_z": {
+    "value": 2.82861,
+    "what": "their largest |z|"
+   },
+   "trace_sigma_deg": {
+    "value": [
+     12.3222
+    ],
+    "what": "sigma of each value of the live trace (deg)"
+   },
+   "trace_at_or_above_75": {
+    "value": [
+     8.0,
+     30.0
+    ],
+    "what": "first and last time (h) of the published trace's run at or above 75 deg around its peak (observations.TRACE_T, TRACE_Y)"
+   }
+  },
+  "calibrated_range_silicone": {
+   "value": [
+    1.4,
+    8.0
+   ],
+   "what": "lowest and highest non-zero training shear on silicone (Pa)"
+  },
+  "design_map": {
+   "gain_over_step": {
+    "value": {
+     "6.5": 0.057445,
+     "7": 0.096607,
+     "7.5": 0.122047,
+     "8": 0.137275
+    },
+    "what": "chosen minus step expected readiness on flat silicone at T_c 8 h, targets from 6.5 Pa"
+   },
+   "grid_refinement": {
+    "value": {
+     "n": 42,
+     "n_changed": 7,
+     "changed": [
+      [
+       5.5,
+       8.0
+      ],
+      [
+       6.0,
+       8.0
+      ],
+      [
+       5.5,
+       12.0
+      ],
+      [
+       6.0,
+       12.0
+      ],
+      [
+       5.5,
+       16.0
+      ],
+      [
+       6.0,
+       16.0
+      ],
+      [
+       6.5,
+       16.0
+      ]
+     ],
+     "max_abs_dJ_best": 0.002294,
+     "max_abs_dJ_chosen": 0.002881
+    },
+    "what": "halved grid: rows whose chosen path changed (target, T_c) and the largest change of the best and of the chosen expected readiness"
+   },
+   "use_window": {
+    "value": {
+     "n": 84,
+     "n_changed": 7,
+     "changed": [
+      [
+       5.5,
+       8.0,
+       40.0
+      ],
+      [
+       6.0,
+       8.0,
+       0.0
+      ],
+      [
+       5.5,
+       12.0,
+       0.0
+      ],
+      [
+       6.0,
+       12.0,
+       0.0
+      ],
+      [
+       5.5,
+       16.0,
+       0.0
+      ],
+      [
+       6.0,
+       16.0,
+       0.0
+      ],
+      [
+       6.5,
+       16.0,
+       0.0
+      ]
+     ],
+     "windows": [
+      0.0,
+      32.0,
+      36.0,
+      40.0
+     ]
+    },
+    "what": "use window 0 or 48 h - T_c: rows whose chosen path changed (target, T_c, T_u)"
+   }
+  },
+  "experiment": {
+   "tau_x_lowest_quarter": {
+    "value": {
+     "J_own_choice": 0.414534,
+     "own_choice": "5.3 Pa for 8 h (whole window), then 8 Pa",
+     "J_of_other_choice": 0.348313,
+     "other_choice": "6 Pa for 8 h (whole window), then 8 Pa"
+    },
+    "what": "lowest quarter of the draws in tau_x: expected readiness at 8 Pa of its own choice and of the choice of the highest quarter"
+   },
+   "tau_x_highest_quarter": {
+    "value": {
+     "J_own_choice": 0.358665,
+     "J_of_other_choice": 0.0
+    },
+    "what": "highest quarter: its own choice and the choice of the lowest quarter"
+   },
+   "cells_removed_during_use": {
+    "value": {
+     "chosen design": 0.519848,
+     "step": 0.51952
+    },
+    "what": "1 - median retention after use / median retention at T_c, 8-Pa arms"
+   },
+   "repeats_8pa": {
+    "value": [
+     {
+      "quantity": "angle",
+      "time": "T_c",
+      "median_difference": 0.0,
+      "sd": 5.17853,
+      "n_needed": null,
+      "n_needed_recomputed": null
+     },
+     {
+      "quantity": "ar",
+      "time": "T_c",
+      "median_difference": 0.0,
+      "sd": 0.27843,
+      "n_needed": null,
+      "n_needed_recomputed": null
+     },
+     {
+      "quantity": "ci",
+      "time": "T_c",
+      "median_difference": 0.23393,
+      "sd": 0.387298,
+      "n_needed": 22,
+      "n_needed_recomputed": 22,
+      "sd_lower_bound": 0.05,
+      "n_needed_at_lower_bound": 1,
+      "n_needed_at_lower_bound_recomputed": 1
+     },
+     {
+      "quantity": "retention",
+      "time": "T_c",
+      "median_difference": 0.12775,
+      "sd": 0.114908,
+      "n_needed": 7,
+      "n_needed_recomputed": 7,
+      "sd_lower_bound": 0.0363372,
+      "n_needed_at_lower_bound": 1,
+      "n_needed_at_lower_bound_recomputed": 1
+     },
+     {
+      "quantity": "angle",
+      "time": "T_c+T_u",
+      "median_difference": 0.0,
+      "sd": 5.17853,
+      "n_needed": null,
+      "n_needed_recomputed": null
+     },
+     {
+      "quantity": "ar",
+      "time": "T_c+T_u",
+      "median_difference": 0.0,
+      "sd": 0.27843,
+      "n_needed": null,
+      "n_needed_recomputed": null
+     },
+     {
+      "quantity": "ci",
+      "time": "T_c+T_u",
+      "median_difference": 0.23393,
+      "sd": 0.387298,
+      "n_needed": 22,
+      "n_needed_recomputed": 22,
+      "sd_lower_bound": 0.05,
+      "n_needed_at_lower_bound": 1,
+      "n_needed_at_lower_bound_recomputed": 1
+     },
+     {
+      "quantity": "retention",
+      "time": "T_c+T_u",
+      "median_difference": 0.0608904,
+      "sd": 0.114908,
+      "n_needed": 29,
+      "n_needed_recomputed": 29,
+      "sd_lower_bound": 0.0363372,
+      "n_needed_at_lower_bound": 3,
+      "n_needed_at_lower_bound_recomputed": 3
+     }
+    ],
+    "what": "repeats per arm that each 8-Pa contrast (chosen design minus step) needs, stored and recomputed with design.n_needed"
+   }
+  },
+  "repeats_rule": {
+   "ratio_80_power_to_rule": {
+    "value": 1.96222,
+    "what": "repeats needed for 80 % power at a two-sided 5 % level over those of the 2-SE rule"
+   },
+   "power_of_rule": {
+    "value": 0.516005,
+    "what": "power of a two-sided 5 % test when the true difference equals twice its SE (the rule's threshold)"
+   }
+  },
+  "closed_loop": {
+   "experiment: 8 Pa, T_c 8 h, k = 1": {
+    "tau_x_sd_over_prior": {
+     "value": 1.00001,
+     "what": "SD of tau_x at the end of the window over the prior SD, mean over plants"
+    },
+    "J_star_sd_over_prior": {
+     "value": 0.998643,
+     "what": "the same for J*"
+    },
+    "tau_x_sd_ratio_per_decision": {
+     "value": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.00001
+      ],
+      [
+       2.0,
+       0.99999
+      ],
+      [
+       3.0,
+       0.999848
+      ],
+      [
+       4.0,
+       0.998077
+      ],
+      [
+       5.0,
+       0.995048
+      ],
+      [
+       6.0,
+       0.997554
+      ],
+      [
+       7.0,
+       1.00001
+      ]
+     ],
+     "what": "(decision time h, SD ratio of tau_x)"
+    },
+    "plants_at_or_above_target": {
+     "value": 0,
+     "what": "plants whose switch lies at or above the target",
+     "of": 32
+    },
+    "correct_side": {
+     "value": 32,
+     "what": "plants whose final belief mean lies on the same side of the target as their switch"
+    },
+    "gain_closed_minus_replan_at_or_above": {
+     "value": null,
+     "what": "mean gain of the closed loop over re-planning, plants at or above the target"
+    },
+    "gain_closed_minus_replan_below": {
+     "value": 0.000177219,
+     "what": "the same, plants below the target"
+    },
+    "replan_beats_oracle": {
+     "value": {
+      "n": 8,
+      "max": 0.010755
+     },
+     "what": "plants for which re-planning reaches a higher q than the oracle, and the largest margin"
+    }
+   },
+   "experiment: 8 Pa, T_c 8 h, k = 5": {
+    "tau_x_sd_over_prior": {
+     "value": 1.00245,
+     "what": "SD of tau_x at the end of the window over the prior SD, mean over plants"
+    },
+    "J_star_sd_over_prior": {
+     "value": 0.991624,
+     "what": "the same for J*"
+    },
+    "tau_x_sd_ratio_per_decision": {
+     "value": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.00002
+      ],
+      [
+       2.0,
+       0.999983
+      ],
+      [
+       3.0,
+       0.999699
+      ],
+      [
+       4.0,
+       1.00032
+      ],
+      [
+       5.0,
+       0.996764
+      ],
+      [
+       6.0,
+       0.996434
+      ],
+      [
+       7.0,
+       1.00244
+      ]
+     ],
+     "what": "(decision time h, SD ratio of tau_x)"
+    },
+    "plants_at_or_above_target": {
+     "value": 0,
+     "what": "plants whose switch lies at or above the target",
+     "of": 32
+    },
+    "correct_side": {
+     "value": 32,
+     "what": "plants whose final belief mean lies on the same side of the target as their switch"
+    },
+    "gain_closed_minus_replan_at_or_above": {
+     "value": null,
+     "what": "mean gain of the closed loop over re-planning, plants at or above the target"
+    },
+    "gain_closed_minus_replan_below": {
+     "value": 0.000362094,
+     "what": "the same, plants below the target"
+    },
+    "replan_beats_oracle": {
+     "value": {
+      "n": 8,
+      "max": 0.010755
+     },
+     "what": "plants for which re-planning reaches a higher q than the oracle, and the largest margin"
+    }
+   },
+   "map: 5.5 Pa, T_c 8 h, k = 1": {
+    "tau_x_sd_over_prior": {
+     "value": 0.474901,
+     "what": "SD of tau_x at the end of the window over the prior SD, mean over plants"
+    },
+    "J_star_sd_over_prior": {
+     "value": 0.995425,
+     "what": "the same for J*"
+    },
+    "tau_x_sd_ratio_per_decision": {
+     "value": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       4.0,
+       0.952372
+      ],
+      [
+       5.0,
+       0.54084
+      ],
+      [
+       6.0,
+       0.488873
+      ],
+      [
+       7.0,
+       0.474902
+      ]
+     ],
+     "what": "(decision time h, SD ratio of tau_x)"
+    },
+    "plants_at_or_above_target": {
+     "value": 17,
+     "what": "plants whose switch lies at or above the target",
+     "of": 32
+    },
+    "correct_side": {
+     "value": 32,
+     "what": "plants whose final belief mean lies on the same side of the target as their switch"
+    },
+    "gain_closed_minus_replan_at_or_above": {
+     "value": 0.0149706,
+     "what": "mean gain of the closed loop over re-planning, plants at or above the target"
+    },
+    "gain_closed_minus_replan_below": {
+     "value": 0.0,
+     "what": "the same, plants below the target"
+    },
+    "replan_beats_oracle": {
+     "value": {
+      "n": 0,
+      "max": 0.0
+     },
+     "what": "plants for which re-planning reaches a higher q than the oracle, and the largest margin"
+    },
+    "final_lowering_at_or_above": {
+     "value": {
+      "n": 17,
+      "start_h": [
+       5.0,
+       7.0
+      ],
+      "levels_Pa": [
+       0.0,
+       2.3,
+       2.8
+      ]
+     },
+     "what": "plants at or above the target whose closed-loop path ends T_c below the target: number, first and last start (h) of that last run, and its levels"
+    }
+   },
+   "map: 5.5 Pa, T_c 8 h, k = 5": {
+    "tau_x_sd_over_prior": {
+     "value": 0.477353,
+     "what": "SD of tau_x at the end of the window over the prior SD, mean over plants"
+    },
+    "J_star_sd_over_prior": {
+     "value": 0.993186,
+     "what": "the same for J*"
+    },
+    "tau_x_sd_ratio_per_decision": {
+     "value": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       4.0,
+       0.791166
+      ],
+      [
+       5.0,
+       0.475637
+      ],
+      [
+       6.0,
+       0.476458
+      ],
+      [
+       7.0,
+       0.477352
+      ]
+     ],
+     "what": "(decision time h, SD ratio of tau_x)"
+    },
+    "plants_at_or_above_target": {
+     "value": 17,
+     "what": "plants whose switch lies at or above the target",
+     "of": 32
+    },
+    "correct_side": {
+     "value": 32,
+     "what": "plants whose final belief mean lies on the same side of the target as their switch"
+    },
+    "gain_closed_minus_replan_at_or_above": {
+     "value": 0.0186942,
+     "what": "mean gain of the closed loop over re-planning, plants at or above the target"
+    },
+    "gain_closed_minus_replan_below": {
+     "value": 0.0,
+     "what": "the same, plants below the target"
+    },
+    "replan_beats_oracle": {
+     "value": {
+      "n": 0,
+      "max": 0.0
+     },
+     "what": "plants for which re-planning reaches a higher q than the oracle, and the largest margin"
+    },
+    "final_lowering_at_or_above": {
+     "value": {
+      "n": 17,
+      "start_h": [
+       4.0,
+       5.0
+      ],
+      "levels_Pa": [
+       1.4,
+       1.5,
+       2.8
+      ]
+     },
+     "what": "plants at or above the target whose closed-loop path ends T_c below the target: number, first and last start (h) of that last run, and its levels"
+    }
+   },
+   "angle_offset": {
+    "pipeline_deg": {
+     "value": 38.4,
+     "what": "image pipeline, mean angle per field on flat silicone (flow3 (1.4 Pa, folder label 18 h); closed_loop.json)"
+    },
+    "hand_traced_deg": {
+     "value": 21.0,
+     "what": "hand-traced mean angle, Wu 2021 Fig. 4e (observations.WU_FIG4E)"
+    },
+    "offset_deg": {
+     "value": 17.4,
+     "what": "pipeline minus hand tracing"
+    },
+    "in_sd_one_field": {
+     "value": 2.86887,
+     "what": "offset in SDs of the image noise with one field (s_field)"
+    },
+    "in_sd_five_fields": {
+     "value": 6.41499,
+     "what": "offset in SDs with five fields (s_field / sqrt 5)"
+    }
+   }
+  },
+  "device": {
+   "8.0": {
+    "q_difference": {
+     "value": {
+      "1.4": 0.0,
+      "1.5": 0.0,
+      "1.75": 0.0,
+      "2": 0.0,
+      "2.25": 0.0,
+      "2.5": 0.0,
+      "2.75": 0.0,
+      "3": 0.0,
+      "3.25": 0.0,
+      "3.5": 0.0,
+      "3.75": 0.0,
+      "4": 0.0,
+      "4.25": 0.0,
+      "4.5": 0.0,
+      "4.75": -0.003794,
+      "5": -0.036898,
+      "5.25": 0.12589,
+      "5.5": 0.263045,
+      "5.75": 0.410723,
+      "6": 0.55594,
+      "6.25": 0.494102,
+      "6.5": 0.439201,
+      "6.75": 0.390454,
+      "7": 0.347164,
+      "7.25": 0.308716,
+      "7.5": 0.274563,
+      "7.75": 0.244221,
+      "8": 0.217262
+     },
+     "what": "posterior-mean q, operating flow at once minus chamber, per shear (Pa) on the calibrated range"
+    },
+    "min": {
+     "value": -0.036898,
+     "what": "its minimum",
+     "tau": 5.0
+    },
+    "max": {
+     "value": 0.55594,
+     "what": "its maximum",
+     "tau": 6.0
+    },
+    "chamber_ahead_Pa": {
+     "value": [
+      4.75,
+      5.0
+     ],
+     "what": "shears at which the chamber is ahead"
+    },
+    "operating_flow_ahead_Pa": {
+     "value": [
+      5.25,
+      5.5,
+      5.75,
+      6.0,
+      6.25,
+      6.5,
+      6.75,
+      7.0,
+      7.25,
+      7.5,
+      7.75,
+      8.0
+     ],
+     "what": "shears at which the operating flow is ahead"
+    },
+    "delay_gain_max": {
+     "value": 0.0286301,
+     "what": "largest gain in posterior-mean q of a delayed start over the immediate start, over delays and calibrated shears"
+    }
+   },
+   "12.0": {
+    "q_difference": {
+     "value": {
+      "1.4": 0.0,
+      "1.5": 0.0,
+      "1.75": 0.0,
+      "2": 0.0,
+      "2.25": 0.0,
+      "2.5": 0.0,
+      "2.75": 0.0,
+      "3": 0.0,
+      "3.25": 0.0,
+      "3.5": 0.0,
+      "3.75": 0.0,
+      "4": 0.0,
+      "4.25": 0.0,
+      "4.5": 0.0,
+      "4.75": -0.00468,
+      "5": -0.045139,
+      "5.25": 0.11088,
+      "5.5": 0.24298,
+      "5.75": 0.387246,
+      "6": 0.530577,
+      "6.25": 0.467179,
+      "6.5": 0.411423,
+      "6.75": 0.362381,
+      "7": 0.319237,
+      "7.25": 0.281275,
+      "7.5": 0.247868,
+      "7.75": 0.218464,
+      "8": 0.19258
+     },
+     "what": "posterior-mean q, operating flow at once minus chamber, per shear (Pa) on the calibrated range"
+    },
+    "min": {
+     "value": -0.045139,
+     "what": "its minimum",
+     "tau": 5.0
+    },
+    "max": {
+     "value": 0.530577,
+     "what": "its maximum",
+     "tau": 6.0
+    },
+    "chamber_ahead_Pa": {
+     "value": [
+      4.75,
+      5.0
+     ],
+     "what": "shears at which the chamber is ahead"
+    },
+    "operating_flow_ahead_Pa": {
+     "value": [
+      5.25,
+      5.5,
+      5.75,
+      6.0,
+      6.25,
+      6.5,
+      6.75,
+      7.0,
+      7.25,
+      7.5,
+      7.75,
+      8.0
+     ],
+     "what": "shears at which the operating flow is ahead"
+    },
+    "delay_gain_max": {
+     "value": 0.0553246,
+     "what": "largest gain in posterior-mean q of a delayed start over the immediate start, over delays and calibrated shears"
+    }
+   },
+   "16.0": {
+    "q_difference": {
+     "value": {
+      "1.4": 0.0,
+      "1.5": 0.0,
+      "1.75": 0.0,
+      "2": 0.0,
+      "2.25": 0.0,
+      "2.5": 0.0,
+      "2.75": 0.0,
+      "3": 0.0,
+      "3.25": 0.0,
+      "3.5": 0.0,
+      "3.75": 0.0,
+      "4": 0.0,
+      "4.25": 0.0,
+      "4.5": 0.0,
+      "4.75": -0.005562,
+      "5": -0.053298,
+      "5.25": 0.096155,
+      "5.5": 0.22348,
+      "5.75": 0.364645,
+      "6": 0.50639,
+      "6.25": 0.441746,
+      "6.5": 0.38543,
+      "6.75": 0.336358,
+      "7": 0.293591,
+      "7.25": 0.256311,
+      "7.5": 0.223808,
+      "7.75": 0.195464,
+      "8": 0.170743
+     },
+     "what": "posterior-mean q, operating flow at once minus chamber, per shear (Pa) on the calibrated range"
+    },
+    "min": {
+     "value": -0.053298,
+     "what": "its minimum",
+     "tau": 5.0
+    },
+    "max": {
+     "value": 0.50639,
+     "what": "its maximum",
+     "tau": 6.0
+    },
+    "chamber_ahead_Pa": {
+     "value": [
+      4.75,
+      5.0
+     ],
+     "what": "shears at which the chamber is ahead"
+    },
+    "operating_flow_ahead_Pa": {
+     "value": [
+      5.25,
+      5.5,
+      5.75,
+      6.0,
+      6.25,
+      6.5,
+      6.75,
+      7.0,
+      7.25,
+      7.5,
+      7.75,
+      8.0
+     ],
+     "what": "shears at which the operating flow is ahead"
+    },
+    "delay_gain_max": {
+     "value": 0.0804694,
+     "what": "largest gain in posterior-mean q of a delayed start over the immediate start, over delays and calibrated shears"
+    }
+   }
+  },
+  "kernel_crosscheck": {
+   "max_relative_difference": {
+    "value": 0.0,
+    "what": "largest relative difference of a training prediction between the model kernel and the bill's variant kernel at default flags",
+    "n_sets": 401,
+    "sets": "point fit and the posterior draws"
+   }
+  }
+ },
+ "seconds": 0.0,
+ "switch_silicone": {
+  "full_fit": {
+   "direction": "from 5-6 to 1.4-4 Pa",
+   "silicone_sum": {
+    "value": 0.792064,
+    "what": "sum over the silicone protocols of the change of z^2 summed over each protocol's values, 'to' minus 'from'"
+   },
+   "by_protocol": {
+    "value": {
+     "stef22_1.4": 0.338883,
+     "stef22_8_to_1.4": 0.326635,
+     "stef22_1.4_to_8": 0.320286,
+     "wu21_fig5_flat": -0.136895,
+     "stef22_8_to_1.4_pp1": -0.0861295,
+     "stef22_gradual": 0.0210236,
+     "stef22_8": 0.00826146
+    },
+    "what": "the same per protocol"
+   },
+   "total": {
+    "value": 10.3567,
+    "what": "change of chi2 over all retained values"
+   }
+  },
+  "flat COC, every shear under flow (Robotti Figs. 6-8)": {
+   "direction": "from 1.4-4 (the best interval of this refit) to 5-6 Pa",
+   "silicone_sum": {
+    "value": -1.95289,
+    "what": "sum over the silicone protocols of the change of z^2 summed over each protocol's values, 'to' minus 'from'"
+   },
+   "by_protocol": {
+    "value": {
+     "stef22_1.4_to_8": -0.621928,
+     "wu21_fig5_flat": -0.599856,
+     "stef22_1.4": -0.477728,
+     "stef22_8_to_1.4": -0.250051,
+     "stef22_8_to_1.4_pp1": 0.0511117,
+     "stef22_8": -0.0499778,
+     "stef22_gradual": -0.00446095
+    },
+    "what": "the same per protocol"
+   },
+   "total": {
+    "value": 13.7154,
+    "what": "change of chi2 over all retained values"
+   }
+  },
+  "flat COC at 4, 5 and 6 Pa": {
+   "direction": "from 1.4-4 (the best interval of this refit) to 5-6 Pa",
+   "silicone_sum": {
+    "value": -1.43552,
+    "what": "sum over the silicone protocols of the change of z^2 summed over each protocol's values, 'to' minus 'from'"
+   },
+   "by_protocol": {
+    "value": {
+     "stef22_1.4_to_8": -0.600818,
+     "stef22_1.4": -0.505843,
+     "stef22_8_to_1.4": -0.234328,
+     "wu21_fig5_flat": -0.0981014,
+     "stef22_8_to_1.4_pp1": 0.049491,
+     "stef22_8": -0.0432478,
+     "stef22_gradual": -0.00267528
+    },
+    "what": "the same per protocol"
+   },
+   "total": {
+    "value": 15.1933,
+    "what": "change of chi2 over all retained values"
+   }
+  },
+  "largest_abs_silicone_sum": {
+   "value": 1.95289,
+   "what": "largest |silicone sum| over the full fit and the two refits"
+  }
+ },
+ "interval_weights": {
+  "delta_chi2": {
+   "value": {
+    "1.4-4": 10.3567,
+    "4-5": 19.1687,
+    "5-6": 0.0,
+    "6-8": 23.0398
+   },
+   "what": "cost of each interval against the selected one (calibration.json)"
+  },
+  "birge_T": {
+   "value": 1.62487,
+   "what": "Birge ratio of the full fit"
+  },
+  "cases": {
+   "value": {
+    "uniform, T birge": {
+     "weights": {
+      "1.4-4": 0.0965802,
+      "4-5": 0.00246764,
+      "5-6": 0.899453,
+      "6-8": 0.00149962
+     },
+     "temperature": 1.62487,
+     "levels": {
+      "4.5": {
+       "sd_reduction": 0.623925,
+       "P_low_after_across": 0.987386,
+       "fraction_across": 0.0978141
+      },
+      "5.5": {
+       "sd_reduction": 0.327296,
+       "P_low_after_across": 0.191703,
+       "fraction_across": 0.503802
+      }
+     }
+    },
+    "uniform, T T1": {
+     "weights": {
+      "1.4-4": 0.014444,
+      "4-5": 6.77964e-05,
+      "5-6": 0.985469,
+      "6-8": 1.95722e-05
+     },
+     "temperature": 1.0,
+     "levels": {
+      "4.5": {
+       "sd_reduction": 0.344926,
+       "P_low_after_across": 0.997659,
+       "fraction_across": 0.0144779
+      },
+      "5.5": {
+       "sd_reduction": 0.340912,
+       "P_low_after_across": 0.0315389,
+       "fraction_across": 0.457973
+      }
+     }
+    },
+    "log_uniform, T birge": {
+     "weights": {
+      "1.4-4": 0.191393,
+      "4-5": 0.00270248,
+      "5-6": 0.804845,
+      "6-8": 0.00105867
+     },
+     "temperature": 1.62487,
+     "levels": {
+      "4.5": {
+       "sd_reduction": 0.695632,
+       "P_low_after_across": 0.992602,
+       "fraction_across": 0.19282
+      },
+      "5.5": {
+       "sd_reduction": 0.323111,
+       "P_low_after_across": 0.332933,
+       "fraction_across": 0.57487
+      }
+     }
+    },
+    "log_uniform, T T1": {
+     "weights": {
+      "1.4-4": 0.0314364,
+      "4-5": 8.15445e-05,
+      "5-6": 0.968467,
+      "6-8": 1.51749e-05
+     },
+     "temperature": 1.0,
+     "levels": {
+      "4.5": {
+       "sd_reduction": 0.505414,
+       "P_low_after_across": 0.998633,
+       "fraction_across": 0.0314795
+      },
+      "5.5": {
+       "sd_reduction": 0.313576,
+       "P_low_after_across": 0.064195,
+       "fraction_across": 0.489702
+      }
+     }
+    }
+   },
+   "what": "weights of the intervals and, at 4.5 and 5.5 Pa, the expected reduction of the SD of tau_x (all intervals weighted) and the probability left on 1.4-4 Pa after an across result"
+  },
+  "reproduces_stored": {
+   "value": true,
+   "what": "the uniform prior at the Birge ratio reproduces calibration.json ensemble.interval_weights"
+  }
+ },
+ "leave_out_chi2": {
+  "birge_T": {
+   "value": 1.62487,
+   "what": "Birge ratio of the full fit (calibration.json point.temperature)"
+  },
+  "switch_held": {
+   "value": {
+    "gradual drop (Fig. S5)": {
+     "n": 19,
+     "chi2": 44.5585,
+     "rms_z": 1.5314,
+     "p": 0.000789945,
+     "p_birge": 0.0951853
+    },
+    "abrupt drop (Fig. 4k,l)": {
+     "n": 8,
+     "chi2": 11.7365,
+     "rms_z": 1.21122,
+     "p": 0.163356,
+     "p_birge": 0.512776
+    },
+    "abrupt rise from aligned (Fig. 4g,h)": {
+     "n": 8,
+     "chi2": 16.6726,
+     "rms_z": 1.44363,
+     "p": 0.0337043,
+     "p_birge": 0.247192
+    },
+    "PP1 during the drop (Fig. 4l)": {
+     "n": 4,
+     "chi2": 4.70432,
+     "rms_z": 1.08447,
+     "p": 0.319003,
+     "p_birge": 0.575516
+    },
+    "drop after 8 Pa, flat (Wu Fig. 5)": {
+     "n": 4,
+     "chi2": 4.20835,
+     "rms_z": 1.02571,
+     "p": 0.378542,
+     "p_birge": 0.628604
+    },
+    "perpendicular gratings at 10 Pa": {
+     "n": 3,
+     "chi2": 0.421859,
+     "rms_z": 0.374993,
+     "p": 0.935691,
+     "p_birge": 0.967434
+    }
+   },
+   "what": "the six leave-out groups of the main text (switch held): n, chi2, rms z, p and p with chi2 / T"
+  },
+  "flat_coc": {
+   "value": {
+    "flat COC, every shear under flow (Robotti Figs. 6-8)": {
+     "1.4-4": {
+      "n": 15,
+      "chi2": 136.72,
+      "rms_z": 3.01906,
+      "p": 1.01931e-21,
+      "p_birge": 1.2115e-11
+     },
+     "5-6": {
+      "n": 15,
+      "chi2": 187.319,
+      "rms_z": 3.53383,
+      "p": 7.90687e-32,
+      "p_birge": 1.55006e-17
+     }
+    },
+    "flat COC at 4, 5 and 6 Pa": {
+     "1.4-4": {
+      "n": 9,
+      "chi2": 117.392,
+      "rms_z": 3.61159,
+      "p": 4.56375e-21,
+      "p_birge": 5.51217e-12
+     },
+     "5-6": {
+      "n": 9,
+      "chi2": 93.505,
+      "rms_z": 3.22327,
+      "p": 3.21615e-16,
+      "p_birge": 3.97186e-09
+     }
+    }
+   },
+   "what": "the two flat-COC groups (leaveout_switch.json) at their best interval and at 5-6 Pa"
+  },
+  "fail_at_5pct": {
+   "value": [
+    "abrupt rise from aligned (Fig. 4g,h)",
+    "gradual drop (Fig. S5)"
+   ],
+   "what": "groups of the main text with p < 0.05 under the stated uncertainties"
+  },
+  "fail_at_5pct_birge": {
+   "value": [],
+   "what": "the same with the uncertainties widened by the Birge ratio"
+  }
+ },
+ "smooth_switch": {
+  "tau_x": {
+   "value": 5.86109,
+   "what": "centre of the smooth switch (Pa), bill.json"
+  },
+  "w_x": {
+   "value": 0.137057,
+   "what": "width of the smooth switch (Pa), bill.json"
+  },
+  "dchi2": {
+   "value": -2.98361,
+   "what": "change of chi2 against the step (bill.json)"
+  },
+  "dBIC": {
+   "value": 1.60135,
+   "what": "change of BIC"
+  },
+  "drive": {
+   "value": {
+    "4.5": 1.0,
+    "5.5": 0.989757,
+    "6": -0.767226,
+    "8": -1.0
+   },
+   "what": "tanh((tau_x - tau) / w_x) at tau (Pa): +1 full drive along the flow, -1 full drive across"
+  },
+  "angle_8h": {
+   "value": {
+    "4.5": 22.0984,
+    "5.5": 22.0984
+   },
+   "what": "mean angle (deg) after 8 h at a constant shear (Pa) from static culture, flat silicone"
+  },
+  "q_8pa": {
+   "value": {
+    "design": 0.333295,
+    "step": 0.210542
+   },
+   "what": "readiness at 8 Pa of 6 Pa for 8 h and of the step, under the smooth switch (point fit)"
+  },
+  "q_8pa_step_switch_point": {
+   "value": {
+    "design": 0.346751,
+    "step": 0.210129
+   },
+   "what": "the same at the step-switch point fit (calibration.json point)"
+  }
+ },
+ "onset_timing": {
+  "onset": {
+   "value": {
+    "1.4 Pa, along (A)": {
+     "0.1": {
+      "point": 1.75,
+      "draws_p5_p50_p95": [
+       1.66667,
+       1.75,
+       1.83333
+      ]
+     },
+     "0.5": {
+      "point": 2.08333,
+      "draws_p5_p50_p95": [
+       2.0,
+       2.08333,
+       2.16667
+      ]
+     },
+     "0.9": {
+      "point": 2.41667,
+      "draws_p5_p50_p95": [
+       2.33333,
+       2.41667,
+       2.42083
+      ]
+     },
+     "rise_0.1_to_0.9_point_h": 0.666667
+    },
+    "8 Pa, across (C)": {
+     "0.1": {
+      "point": 3.5,
+      "draws_p5_p50_p95": [
+       3.33333,
+       3.5,
+       3.58333
+      ]
+     },
+     "0.5": {
+      "point": 3.91667,
+      "draws_p5_p50_p95": [
+       3.75,
+       3.91667,
+       4.0
+      ]
+     },
+     "0.9": {
+      "point": 4.25,
+      "draws_p5_p50_p95": [
+       4.08333,
+       4.25,
+       4.41667
+      ]
+     },
+     "rise_0.1_to_0.9_point_h": 0.75
+    }
+   },
+   "what": "time (h) from flow onset at which the ordered fraction first reaches 0.1, 0.5 and 0.9"
+  },
+  "record_h": {
+   "value": 0.0833333,
+   "what": "record step (h)"
+  },
+  "wu_flat": {
+   "protocol": {
+    "value": "1 h at 1.4 Pa, 12 h at 8 Pa, then 1.4 Pa for 6-8 h (7 h used: not reported in the source; assumption)",
+    "what": "protocol (observations.py)",
+    "segments": [
+     [
+      1,
+      1.4,
+      1.4
+     ],
+     [
+      12,
+      8,
+      8
+     ],
+     [
+      7.0,
+      1.4,
+      1.4
+     ]
+    ]
+   },
+   "drop_at_h": {
+    "value": 13.0,
+    "what": "time of the drop to 1.4 Pa (h)"
+   },
+   "ci_at_drop": {
+    "value": 0.571243,
+    "what": "connectivity at the drop, point fit"
+   },
+   "ci_end": {
+    "value": 0.571243,
+    "what": "connectivity at the end of the protocol, point fit"
+   },
+   "loss_after_drop": {
+    "value": 0.0,
+    "what": "connectivity lost after the drop"
+   },
+   "h_to_90pct_of_loss": {
+    "value": 4.41667,
+    "what": "time (h from the start) by which 90 % of the final loss of connectivity has occurred"
+   },
+   "R_at_drop": {
+    "value": 0.686873,
+    "what": "retention at the drop, point fit"
+   },
+   "R_end": {
+    "value": 0.611404,
+    "what": "retention at the end, point fit"
+   },
+   "R_lost_before_drop_share": {
+    "value": 0.80579,
+    "what": "share of the final loss of cells that has occurred by the drop, point fit"
+   }
+  }
+ },
+ "switch_value": {
+  "both_text_levels": {
+   "value": 0.030847,
+   "what": "gain when both levels are run (three branches), the design redone for the observed branch",
+   "q_after": 0.383595
+  },
+  "target": {
+   "value": 8.0,
+   "what": "target shear (Pa)"
+  },
+  "T_c": {
+   "value": 8.0,
+   "what": "conditioning window (h)"
+  },
+  "present": {
+   "value": 0.352748,
+   "what": "expected readiness of the present design under the mixture",
+   "label": "6 Pa for 8 h (whole window), then 8 Pa"
+  },
+  "perfect_information": {
+   "value": 0.400756,
+   "what": "expected readiness if each set got its own best path"
+  },
+  "rows": {
+   "value": [
+    {
+     "L": 1.4,
+     "q_after": 0.352748,
+     "value": -5.55112e-17,
+     "branches": {
+      "along": {
+       "probability": 1.0,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.352748,
+       "q_present_design": 0.352748
+      },
+      "across": null
+     }
+    },
+    {
+     "L": 1.5,
+     "q_after": 0.356698,
+     "value": 0.00394956,
+     "branches": {
+      "along": {
+       "probability": 0.967807,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353116,
+       "q_present_design": 0.353116
+      },
+      "across": {
+       "probability": 0.0321934,
+       "best": "1.5 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 1.75,
+     "q_after": 0.356698,
+     "value": 0.00394956,
+     "branches": {
+      "along": {
+       "probability": 0.967807,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353116,
+       "q_present_design": 0.353116
+      },
+      "across": {
+       "probability": 0.0321934,
+       "best": "1.5 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 2.0,
+     "q_after": 0.356698,
+     "value": 0.00394956,
+     "branches": {
+      "along": {
+       "probability": 0.967807,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353116,
+       "q_present_design": 0.353116
+      },
+      "across": {
+       "probability": 0.0321934,
+       "best": "1.5 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 2.25,
+     "q_after": 0.356698,
+     "value": 0.00394956,
+     "branches": {
+      "along": {
+       "probability": 0.967807,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353116,
+       "q_present_design": 0.353116
+      },
+      "across": {
+       "probability": 0.0321934,
+       "best": "1.5 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 2.5,
+     "q_after": 0.356698,
+     "value": 0.00394956,
+     "branches": {
+      "along": {
+       "probability": 0.967807,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353116,
+       "q_present_design": 0.353116
+      },
+      "across": {
+       "probability": 0.0321934,
+       "best": "1.5 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 2.75,
+     "q_after": 0.360647,
+     "value": 0.00789911,
+     "branches": {
+      "along": {
+       "probability": 0.935613,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353508,
+       "q_present_design": 0.353508
+      },
+      "across": {
+       "probability": 0.0643868,
+       "best": "2.8 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 3.0,
+     "q_after": 0.360647,
+     "value": 0.00789911,
+     "branches": {
+      "along": {
+       "probability": 0.935613,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353508,
+       "q_present_design": 0.353508
+      },
+      "across": {
+       "probability": 0.0643868,
+       "best": "2.8 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 3.25,
+     "q_after": 0.360647,
+     "value": 0.00789911,
+     "branches": {
+      "along": {
+       "probability": 0.935613,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353508,
+       "q_present_design": 0.353508
+      },
+      "across": {
+       "probability": 0.0643868,
+       "best": "2.8 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 3.5,
+     "q_after": 0.360647,
+     "value": 0.00789911,
+     "branches": {
+      "along": {
+       "probability": 0.935613,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353508,
+       "q_present_design": 0.353508
+      },
+      "across": {
+       "probability": 0.0643868,
+       "best": "2.8 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 3.75,
+     "q_after": 0.360647,
+     "value": 0.00789911,
+     "branches": {
+      "along": {
+       "probability": 0.935613,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353508,
+       "q_present_design": 0.353508
+      },
+      "across": {
+       "probability": 0.0643868,
+       "best": "2.8 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 4.0,
+     "q_after": 0.364597,
+     "value": 0.0118487,
+     "branches": {
+      "along": {
+       "probability": 0.90342,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353929,
+       "q_present_design": 0.353929
+      },
+      "across": {
+       "probability": 0.0965802,
+       "best": "4 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464385,
+       "q_present_design": 0.341703
+      }
+     }
+    },
+    {
+     "L": 4.25,
+     "q_after": 0.364699,
+     "value": 0.0119512,
+     "branches": {
+      "along": {
+       "probability": 0.902597,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353935,
+       "q_present_design": 0.353935
+      },
+      "across": {
+       "probability": 0.0974028,
+       "best": "4.1 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464449,
+       "q_present_design": 0.341751
+      }
+     }
+    },
+    {
+     "L": 4.5,
+     "q_after": 0.364699,
+     "value": 0.0119512,
+     "branches": {
+      "along": {
+       "probability": 0.902597,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353935,
+       "q_present_design": 0.353935
+      },
+      "across": {
+       "probability": 0.0974028,
+       "best": "4.1 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464449,
+       "q_present_design": 0.341751
+      }
+     }
+    },
+    {
+     "L": 4.75,
+     "q_after": 0.364802,
+     "value": 0.0120537,
+     "branches": {
+      "along": {
+       "probability": 0.901775,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353941,
+       "q_present_design": 0.353941
+      },
+      "across": {
+       "probability": 0.0982253,
+       "best": "4.6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.464512,
+       "q_present_design": 0.341797
+      }
+     }
+    },
+    {
+     "L": 5.0,
+     "q_after": 0.364516,
+     "value": 0.011768,
+     "branches": {
+      "along": {
+       "probability": 0.900952,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353947,
+       "q_present_design": 0.353947
+      },
+      "across": {
+       "probability": 0.0990479,
+       "best": "4.6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.460655,
+       "q_present_design": 0.341843
+      }
+     }
+    },
+    {
+     "L": 5.25,
+     "q_after": 0.372719,
+     "value": 0.0199711,
+     "branches": {
+      "along": {
+       "probability": 0.696327,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.355938,
+       "q_present_design": 0.355938
+      },
+      "across": {
+       "probability": 0.303673,
+       "best": "5.3 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.4112,
+       "q_present_design": 0.345435
+      }
+     }
+    },
+    {
+     "L": 5.5,
+     "q_after": 0.376094,
+     "value": 0.0233458,
+     "branches": {
+      "along": {
+       "probability": 0.496198,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.356082,
+       "q_present_design": 0.356082
+      },
+      "across": {
+       "probability": 0.503802,
+       "best": "5.5 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.395804,
+       "q_present_design": 0.349465
+      }
+     }
+    },
+    {
+     "L": 5.75,
+     "q_after": 0.365907,
+     "value": 0.0131587,
+     "branches": {
+      "along": {
+       "probability": 0.260092,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.355085,
+       "q_present_design": 0.355085
+      },
+      "across": {
+       "probability": 0.739908,
+       "best": "5.8 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.369711,
+       "q_present_design": 0.351927
+      }
+     }
+    },
+    {
+     "L": 6.0,
+     "q_after": 0.353082,
+     "value": 0.000333778,
+     "branches": {
+      "along": {
+       "probability": 0.00149962,
+       "best": "static for 4 h, then 8 Pa",
+       "q_best": 0.222575,
+       "q_present_design": 0.0
+      },
+      "across": {
+       "probability": 0.9985,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353278,
+       "q_present_design": 0.353278
+      }
+     }
+    },
+    {
+     "L": 6.25,
+     "q_after": 0.352971,
+     "value": 0.000222519,
+     "branches": {
+      "along": {
+       "probability": 0.000999747,
+       "best": "static for 4 h, then 8 Pa",
+       "q_best": 0.222575,
+       "q_present_design": 0.0
+      },
+      "across": {
+       "probability": 0.999,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353101,
+       "q_present_design": 0.353101
+      }
+     }
+    },
+    {
+     "L": 6.5,
+     "q_after": 0.352971,
+     "value": 0.000222519,
+     "branches": {
+      "along": {
+       "probability": 0.000999747,
+       "best": "static for 4 h, then 8 Pa",
+       "q_best": 0.222575,
+       "q_present_design": 0.0
+      },
+      "across": {
+       "probability": 0.999,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353101,
+       "q_present_design": 0.353101
+      }
+     }
+    },
+    {
+     "L": 6.75,
+     "q_after": 0.352971,
+     "value": 0.000222519,
+     "branches": {
+      "along": {
+       "probability": 0.000999747,
+       "best": "static for 4 h, then 8 Pa",
+       "q_best": 0.222575,
+       "q_present_design": 0.0
+      },
+      "across": {
+       "probability": 0.999,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353101,
+       "q_present_design": 0.353101
+      }
+     }
+    },
+    {
+     "L": 7.0,
+     "q_after": 0.352971,
+     "value": 0.000222519,
+     "branches": {
+      "along": {
+       "probability": 0.000999747,
+       "best": "static for 4 h, then 8 Pa",
+       "q_best": 0.222575,
+       "q_present_design": 0.0
+      },
+      "across": {
+       "probability": 0.999,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.353101,
+       "q_present_design": 0.353101
+      }
+     }
+    },
+    {
+     "L": 7.25,
+     "q_after": 0.35286,
+     "value": 0.000111259,
+     "branches": {
+      "along": {
+       "probability": 0.000499873,
+       "best": "static for 4 h, then 8 Pa",
+       "q_best": 0.222575,
+       "q_present_design": 0.0
+      },
+      "across": {
+       "probability": 0.9995,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.352925,
+       "q_present_design": 0.352925
+      }
+     }
+    },
+    {
+     "L": 7.5,
+     "q_after": 0.35286,
+     "value": 0.000111259,
+     "branches": {
+      "along": {
+       "probability": 0.000499873,
+       "best": "static for 4 h, then 8 Pa",
+       "q_best": 0.222575,
+       "q_present_design": 0.0
+      },
+      "across": {
+       "probability": 0.9995,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.352925,
+       "q_present_design": 0.352925
+      }
+     }
+    },
+    {
+     "L": 7.75,
+     "q_after": 0.35286,
+     "value": 0.000111259,
+     "branches": {
+      "along": {
+       "probability": 0.000499873,
+       "best": "static for 4 h, then 8 Pa",
+       "q_best": 0.222575,
+       "q_present_design": 0.0
+      },
+      "across": {
+       "probability": 0.9995,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.352925,
+       "q_present_design": 0.352925
+      }
+     }
+    },
+    {
+     "L": 8.0,
+     "q_after": 0.352748,
+     "value": -5.55112e-17,
+     "branches": {
+      "along": null,
+      "across": {
+       "probability": 1.0,
+       "best": "6 Pa for 8 h (whole window), then 8 Pa",
+       "q_best": 0.352748,
+       "q_present_design": 0.352748
+      }
+     }
+    }
+   ],
+   "what": "per level L of the switch experiment: expected readiness after redesign and its gain (value)"
+  },
+  "best_level": {
+   "value": 5.5,
+   "what": "level with the largest value",
+   "gain": 0.0233458
+  },
+  "at_text_levels": {
+   "value": {
+    "4.5": 0.0119512,
+    "5.5": 0.0233458
+   },
+   "what": "value at 4.5 and 5.5 Pa"
+  },
+  "sd_reduction_at_text_levels": {
+   "value": {
+    "4.5": 0.623925,
+    "5.5": 0.327296
+   },
+   "what": "expected reduction of the SD of tau_x, all intervals weighted (switch_experiment.json mixture_check)"
+  }
+ },
+ "literature_constants": {
+  "completion": {
+   "value": {
+    "0": 0.0,
+    "0.1": 0.225806,
+    "0.4": 0.258065,
+    "0.7": 0.806452,
+    "1.4": 0.967742,
+    "2": 1.0
+   },
+   "what": "completion of orientation at each shear (Pa)"
+  },
+  "two_point": {
+   "value": {
+    "tau50": 0.507482,
+    "n": 4.43727
+   },
+   "what": "Hill form solved through the completions at 0.4 and 0.7 Pa"
+  },
+  "least_squares": {
+   "value": {
+    "tau50": 0.507717,
+    "n": 4.31765
+   },
+   "what": "Hill form fitted by least squares to the completions at every shear above 0"
+  },
+  "row_e1": {
+   "value": {
+    "tau50": 0.51,
+    "n": 4.5
+   },
+   "what": "values row e1 holds (candidates/row_e.py)"
+  },
+  "healing_rate": {
+   "value": 0.0832148,
+   "what": "first-order healing rate (1/h) that reaches 95 % recovery at 36 h",
+   "one_over": 12.0171
+  }
+ }
+}

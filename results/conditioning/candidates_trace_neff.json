@@ -1,0 +1,19 @@
+{
+ "what": "r1 and n_eff of the live-trace residuals at the optima of candidates.json rows f and e1",
+ "rows": {
+  "f": {
+   "name": "Repository 35-parameter model without priors",
+   "n_points": 18,
+   "r1": 0.6330391617162636,
+   "n_eff": 4.044786704420079
+  },
+  "e1": {
+   "name": "Model L as delivered (10 hand-set constants)",
+   "n_points": 18,
+   "r1": 0.40490493140588535,
+   "n_eff": 7.624509669828603
+  }
+ },
+ "used": 3.18,
+ "alternative": 6.84
+}

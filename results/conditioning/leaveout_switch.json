@@ -1,0 +1,3973 @@
+{
+ "problem": {
+  "question": "Do the training data without each group still place the switch shear tau_x in 5-6 Pa?",
+  "groups": {
+   "gradual drop (Fig. S5)": {
+    "protocols": [
+     "stef22_gradual"
+    ],
+    "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')"
+   },
+   "abrupt drop (Fig. 4k,l)": {
+    "protocols": [
+     "stef22_8_to_1.4"
+    ],
+    "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')"
+   },
+   "abrupt rise from aligned (Fig. 4g,h)": {
+    "protocols": [
+     "stef22_1.4_to_8"
+    ],
+    "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')"
+   },
+   "PP1 during the drop (Fig. 4l)": {
+    "protocols": [
+     "stef22_8_to_1.4_pp1"
+    ],
+    "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')"
+   },
+   "drop after 8 Pa, flat (Wu Fig. 5)": {
+    "protocols": [
+     "wu21_fig5_flat"
+    ],
+    "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')"
+   },
+   "perpendicular gratings at 10 Pa": {
+    "protocols": [
+     "rob14_coc_perp_10"
+    ],
+    "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')"
+   },
+   "flat COC, every shear under flow (Robotti Figs. 6-8)": {
+    "protocols": [
+     "rob14_coc_flat_1.4",
+     "rob14_coc_flat_4",
+     "rob14_coc_flat_5",
+     "rob14_coc_flat_6",
+     "rob14_coc_flat_8"
+    ],
+    "reason": "the data that place the switch in the full fit: moving tau_x from 5-6 Pa to the next interval, 1.4-4 Pa, costs most on the flat COC at 5 and 4 Pa (the paper's bill of terms, Table 2; recomputed here in full_fit.per_protocol_cost). The COC gratings are kept. The static flat-COC reference rob14_static_flat is kept: see static_flat_reference"
+   },
+   "flat COC at 4, 5 and 6 Pa": {
+    "protocols": [
+     "rob14_coc_flat_4",
+     "rob14_coc_flat_5",
+     "rob14_coc_flat_6"
+    ],
+    "reason": "the flat-COC values at the shears that bound the intervals 4-5 and 5-6 Pa; separate protocols in observations.py, one per shear"
+   }
+  },
+  "intervals": {
+   "value": [
+    "1.4-4",
+    "4-5",
+    "5-6",
+    "6-8"
+   ],
+   "reason": "the four intervals between consecutive training shears of the full fit (model.TAU_X_INTERVALS); kept for every group so that the weights compare with the full fit. Intervals that a group's retained shears no longer separate have the same chi2 function (listed per group)"
+  },
+  "fit": {
+   "code": "calibrate.fit_point (the code path of calibrate.stage_point): per interval n_starts fresh Latin-hypercube starts (calibrate.Space.lhs), 300 evaluations each, the best 8 polished for 3000; cross-seeding from every other interval's best; calibrate.grid_polish (up to 3 rounds)",
+   "n_starts": 120,
+   "n_starts_reason": "120 as the full fit (calibrate.stage_point); the timing of one group and interval allowed it",
+   "seed": "41000 + 100 g (+ 10 lo inside fit_point)",
+   "seed_reason": "numerical setting: distinct from the seeds of the full fit (1000 + 10 lo), the leave-out refits (31000 + g), the sensitivity refits (5100 + i) and the bill (9100 + 17 i), so that no start repeats one of theirs; the fit is never seeded from the full fit",
+   "processes": 2,
+   "processes_reason": "worker processes only; every fit is an independent job and the results are collected in job order (calibrate.multistart)"
+  },
+  "weights": {
+   "rule": "w_i proportional to (interval width) exp(-delta chi2_i / (2 T)), uniform prior on [1.4, 8] Pa",
+   "source": "calibrate.stage_ensemble (calibration.json ensemble.interval_weights); interval_weights here reproduces those weights from calibration.json point.intervals (tests)",
+   "temperature": "T = max(1, chi2_min / (n - k)) of the refit, n the retained values, k = 22 as in the full fit (Birge ratio; calibrate.stage_point)"
+  },
+  "pass_rule": "left-out rms z <= 2 (calibrate.leave_out)",
+  "convergence_rule": "an interval's retained chi2 within 0.05 of the full fit's best point of that interval on the same data, or below (calibrate.leave_out applies it to 5-6 Pa)",
+  "static_flat_reference": {
+   "protocol": "rob14_static_flat",
+   "kept": true,
+   "reason": "static reference (Robotti Fig. 8a CTRL) read at t = 0.01 h: the initial state, 45 deg on flats for every parameter set (model: flats start with N = 1), so its chi2 term is a constant that cannot move a fit or the interval choice; intervals.*.static_flat_prediction records the check"
+  },
+  "f_coc_check": {
+   "rule": "retained chi2 and left-out rms z at each refit over the whole f_coc search range [0.001, 1000], 20 points per decade, the other parameters held; f_coc is unconstrained when the retained chi2 moves by less than 1e-09",
+   "reason": "f_coc multiplies only the ordering of native cells (model.py), and gratings start fully ordered, so without the flat COC no retained value may depend on it"
+  },
+  "equivalence_check": "intervals in one class get the lower of their own refit and the other's best point with their own tau_x (chi2_source names which)"
+ },
+ "full_fit": {
+  "chi2": 123.49,
+  "interval": "5-6",
+  "temperature": 1.62487,
+  "intervals": {
+   "1.4-4": 133.847,
+   "4-5": 142.659,
+   "5-6": 123.49,
+   "6-8": 146.53
+  },
+  "weights_recomputed": {
+   "1.4-4": 0.0965802,
+   "4-5": 0.00246764,
+   "5-6": 0.899453,
+   "6-8": 0.00149962
+  },
+  "weights_calibration_json": {
+   "1.4-4": 0.0965802,
+   "4-5": 0.00246764,
+   "5-6": 0.899453,
+   "6-8": 0.00149962
+  },
+  "retained_protocol_shears_Pa": [
+   1.4,
+   4.0,
+   5.0,
+   6.0,
+   8.0,
+   10.0
+  ],
+  "per_protocol_cost": {
+   "rule": "per-protocol sum of z^2 at the best point of each other interval minus that at the 5-6 Pa point (calibration.json point.multistart thetas)",
+   "costs": {
+    "1.4-4": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 16.3857
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 11.466
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 3.7509
+     },
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 1.10249
+     },
+     {
+      "protocol": "stef22_1.4",
+      "dchi2": 0.338883
+     }
+    ],
+    "4-5": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 20.2477
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 2.03295
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 0.119481
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.0868491
+     },
+     {
+      "protocol": "rob14_coc_par_10",
+      "dchi2": 0.00953423
+     }
+    ],
+    "6-8": [
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 21.5808
+     },
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 2.69845
+     },
+     {
+      "protocol": "rob14_coc_flat_6",
+      "dchi2": 1.30622
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 1.01744
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 0.363878
+     }
+    ]
+   }
+  },
+  "leave_out_tau_x_fixed": {
+   "gradual drop (Fig. S5)": {
+    "rms_z": 1.5314,
+    "passed": true
+   },
+   "abrupt drop (Fig. 4k,l)": {
+    "rms_z": 1.21122,
+    "passed": true
+   },
+   "abrupt rise from aligned (Fig. 4g,h)": {
+    "rms_z": 1.44363,
+    "passed": true
+   },
+   "PP1 during the drop (Fig. 4l)": {
+    "rms_z": 1.08447,
+    "passed": true
+   },
+   "drop after 8 Pa, flat (Wu Fig. 5)": {
+    "rms_z": 1.02571,
+    "passed": true
+   },
+   "perpendicular gratings at 10 Pa": {
+    "rms_z": 0.374993,
+    "passed": true
+   }
+  }
+ },
+ "groups": {
+  "gradual drop (Fig. S5)": {
+   "protocols": [
+    "stef22_gradual"
+   ],
+   "n_left_out": 19,
+   "n_retained": 79,
+   "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')",
+   "retained_protocol_shears_Pa": [
+    1.4,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "equivalent_intervals": [],
+   "intervals": {
+    "1.4-4": {
+     "chi2": 130.527,
+     "dchi2": 9.87594,
+     "weight": 0.19835,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 130.527,
+      "from_": "fresh start 8 + grid polish",
+      "fresh_best": 130.535,
+      "fresh_polished": [
+       130.535,
+       130.585,
+       130.734,
+       131.091,
+       131.121,
+       131.994,
+       132.14,
+       139.912
+      ],
+      "stage1_quantiles_5_25_50": [
+       132.133,
+       169.464,
+       171.809
+      ],
+      "cross_seeded": 130.602,
+      "grid_polish_history": [
+       130.535,
+       130.527
+      ]
+     },
+     "target_full_fit_point": 131.468,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 131.056
+     },
+     "left_out_rms_z": 1.48198,
+     "left_out_passed": true,
+     "left_out_z": [
+      -0.430106,
+      -1.07779,
+      0.203057,
+      0.665437,
+      0.446369,
+      0.413908,
+      0.219137,
+      -1.26742,
+      -2.15986,
+      -2.63425,
+      -2.79429,
+      -2.76095,
+      -2.46735,
+      -1.82058,
+      -1.11,
+      -0.381001,
+      0.0893691,
+      0.219145,
+      0.0538326
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 5.76281e-05,
+      "kappa": 97679.0,
+      "t_p": 2.16279,
+      "k_f": 0.363374,
+      "J_star": 3.53745,
+      "t_J": 4.5707,
+      "k_s": 0.363273,
+      "lg_eps": -14.0518,
+      "theta_A": 21.8243,
+      "theta_C": 80.8003,
+      "AR_0": 1.83577,
+      "gamma": 1.56847,
+      "k_l": 0.0450915,
+      "L": 4.77748,
+      "Delta_g": 2.80675,
+      "k_r": 0.106284,
+      "k_t": 0.00992684,
+      "f_coc": 0.001,
+      "D_c": 0.4,
+      "tau_x": 2.7
+     }
+    },
+    "4-5": {
+     "chi2": 139.818,
+     "dchi2": 19.1668,
+     "weight": 0.00849813,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 139.818,
+      "from_": "cross-seed seed 1 + grid polish",
+      "fresh_best": 139.932,
+      "fresh_polished": [
+       139.932,
+       140.005,
+       141.637,
+       146.572,
+       146.577,
+       146.642,
+       147.838,
+       148.146
+      ],
+      "stage1_quantiles_5_25_50": [
+       147.879,
+       183.317,
+       316.177
+      ],
+      "cross_seeded": 139.85,
+      "grid_polish_history": [
+       139.85,
+       139.818,
+       139.818
+      ]
+     },
+     "target_full_fit_point": 140.299,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 140.275
+     },
+     "left_out_rms_z": 1.48201,
+     "left_out_passed": true,
+     "left_out_z": [
+      -0.430117,
+      -1.07905,
+      0.15262,
+      0.662804,
+      0.443694,
+      0.411233,
+      0.216462,
+      -1.27651,
+      -2.16339,
+      -2.63403,
+      -2.79339,
+      -2.76034,
+      -2.46704,
+      -1.82044,
+      -1.10994,
+      -0.380983,
+      0.089374,
+      0.219146,
+      0.0468675
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81262e-06,
+      "kappa": 999884.0,
+      "t_p": 2.25718,
+      "k_f": 0.360744,
+      "J_star": 3.52244,
+      "t_J": 4.55223,
+      "k_s": 0.361205,
+      "lg_eps": -11.9698,
+      "theta_A": 22.0937,
+      "theta_C": 80.7673,
+      "AR_0": 1.83502,
+      "gamma": 1.57141,
+      "k_l": 0.0451392,
+      "L": 4.77651,
+      "Delta_g": 2.81113,
+      "k_r": 0.13141,
+      "k_t": 0.00970287,
+      "f_coc": 0.114839,
+      "D_c": 0.4,
+      "tau_x": 4.5
+     }
+    },
+    "5-6": {
+     "chi2": 120.651,
+     "dchi2": 0.0,
+     "weight": 0.786341,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 120.651,
+      "from_": "cross-seed seed 0 + grid polish",
+      "fresh_best": 120.678,
+      "fresh_polished": [
+       120.678,
+       120.686,
+       120.736,
+       120.745,
+       120.748,
+       120.781,
+       121.172,
+       121.276
+      ],
+      "stage1_quantiles_5_25_50": [
+       121.152,
+       157.736,
+       207.05
+      ],
+      "cross_seeded": 120.669,
+      "grid_polish_history": [
+       120.669,
+       120.651,
+       120.651
+      ]
+     },
+     "target_full_fit_point": 121.132,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 121.096
+     },
+     "left_out_rms_z": 1.48155,
+     "left_out_passed": true,
+     "left_out_z": [
+      -0.430117,
+      -1.07905,
+      0.148198,
+      0.663114,
+      0.444005,
+      0.411543,
+      0.216773,
+      -1.27387,
+      -2.16124,
+      -2.63293,
+      -2.79296,
+      -2.76018,
+      -2.46699,
+      -1.82042,
+      -1.10993,
+      -0.380982,
+      0.0893743,
+      0.219146,
+      0.0470838
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81203e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.25932,
+      "k_f": 0.361452,
+      "J_star": 3.52604,
+      "t_J": 4.55671,
+      "k_s": 0.361231,
+      "lg_eps": -12.9037,
+      "theta_A": 22.0647,
+      "theta_C": 80.7711,
+      "AR_0": 1.83504,
+      "gamma": 1.57105,
+      "k_l": 0.0450765,
+      "L": 4.7699,
+      "Delta_g": 2.81624,
+      "k_r": 0.131364,
+      "k_t": 0.0096868,
+      "f_coc": 0.122218,
+      "D_c": 0.4,
+      "tau_x": 5.5
+     }
+    },
+    "6-8": {
+     "chi2": 143.689,
+     "dchi2": 23.0377,
+     "weight": 0.00681157,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 143.689,
+      "from_": "cross-seed seed 0 + grid polish",
+      "fresh_best": 143.711,
+      "fresh_polished": [
+       143.711,
+       143.865,
+       143.888,
+       143.958,
+       143.964,
+       144.134,
+       145.343,
+       149.396
+      ],
+      "stage1_quantiles_5_25_50": [
+       145.283,
+       180.235,
+       185.71
+      ],
+      "cross_seeded": 143.689,
+      "grid_polish_history": [
+       143.689,
+       143.689
+      ]
+     },
+     "target_full_fit_point": 144.151,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 144.134
+     },
+     "left_out_rms_z": 1.49407,
+     "left_out_passed": true,
+     "left_out_z": [
+      -0.430117,
+      -1.07904,
+      0.185637,
+      0.664694,
+      0.445585,
+      0.413123,
+      0.218352,
+      -1.34905,
+      -2.21983,
+      -2.66127,
+      -2.80346,
+      -2.76365,
+      -2.46807,
+      -1.82076,
+      -1.11003,
+      -0.381001,
+      0.0893707,
+      0.219145,
+      0.0548584
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.8144e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.24454,
+      "k_f": 0.353369,
+      "J_star": 3.46293,
+      "t_J": 4.77489,
+      "k_s": 0.358803,
+      "lg_eps": -15.3255,
+      "theta_A": 22.3864,
+      "theta_C": 80.7906,
+      "AR_0": 1.83588,
+      "gamma": 1.57164,
+      "k_l": 0.0451278,
+      "L": 4.76993,
+      "Delta_g": 2.80798,
+      "k_r": 0.0512271,
+      "k_t": 0.0104373,
+      "f_coc": 0.119301,
+      "D_c": 0.435617,
+      "tau_x": 7.0
+     }
+    }
+   },
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "chi2_best": 120.651,
+   "temperature": 2.11669,
+   "weights": {
+    "1.4-4": 0.19835,
+    "4-5": 0.00849813,
+    "5-6": 0.786341,
+    "6-8": 0.00681157
+   },
+   "weight_switch_interval": 0.786341,
+   "best_is_5_6": true,
+   "rms_z_best": 1.48155,
+   "rms_z_5_6": 1.48155,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "per_protocol_cost_vs_best": {
+    "1.4-4": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 16.3767
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 11.4664
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 3.75267
+     },
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 1.20676
+     }
+    ],
+    "4-5": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 20.2384
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 2.04203
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 0.12386
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.0929408
+     }
+    ],
+    "6-8": [
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 21.4773
+     },
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 2.69313
+     },
+     {
+      "protocol": "rob14_coc_flat_6",
+      "dchi2": 1.29382
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 1.04465
+     }
+    ]
+   },
+   "f_coc": {
+    "best": {
+     "f_coc_at_refit": 0.122218,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 721.525,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.48155,
+     "left_out_rms_z_max": 1.48155,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.48155,
+      1.48155
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    },
+    "switch_interval": {
+     "f_coc_at_refit": 0.122218,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 721.525,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.48155,
+     "left_out_rms_z_max": 1.48155,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.48155,
+      1.48155
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    }
+   },
+   "retained_coc_protocols_under_flow": [
+    "rob14_coc_flat_1.4",
+    "rob14_coc_flat_4",
+    "rob14_coc_flat_5",
+    "rob14_coc_flat_6",
+    "rob14_coc_flat_8",
+    "rob14_coc_par_1.4",
+    "rob14_coc_par_10",
+    "rob14_coc_par_4",
+    "rob14_coc_par_6",
+    "rob14_coc_par_8",
+    "rob14_coc_perp_10"
+   ],
+   "n_starts": 120,
+   "seed": 41000,
+   "seconds": 455.102
+  },
+  "abrupt drop (Fig. 4k,l)": {
+   "protocols": [
+    "stef22_8_to_1.4"
+   ],
+   "n_left_out": 8,
+   "n_retained": 90,
+   "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')",
+   "retained_protocol_shears_Pa": [
+    1.4,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "equivalent_intervals": [],
+   "intervals": {
+    "1.4-4": {
+     "chi2": 127.046,
+     "dchi2": 9.90795,
+     "weight": 0.127135,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 127.046,
+      "from_": "fresh start 109 + grid polish",
+      "fresh_best": 127.157,
+      "fresh_polished": [
+       127.157,
+       127.561,
+       127.575,
+       127.618,
+       130.611,
+       130.933,
+       134.264,
+       134.296
+      ],
+      "stage1_quantiles_5_25_50": [
+       134.097,
+       164.637,
+       173.75
+      ],
+      "cross_seeded": 127.17,
+      "grid_polish_history": [
+       127.157,
+       127.046,
+       127.046
+      ]
+     },
+     "target_full_fit_point": 128.44,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 127.216
+     },
+     "left_out_rms_z": 1.2264,
+     "left_out_passed": true,
+     "left_out_z": [
+      0.259833,
+      -0.870046,
+      -2.17728,
+      -1.9152,
+      -0.056916,
+      0.459431,
+      -1.13804,
+      -1.13575
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 0.000126635,
+      "kappa": 40988.5,
+      "t_p": 2.13519,
+      "k_f": 0.89288,
+      "J_star": 2.7,
+      "t_J": 0.657522,
+      "k_s": 0.501058,
+      "lg_eps": -12.3042,
+      "theta_A": 21.8467,
+      "theta_C": 80.775,
+      "AR_0": 1.84358,
+      "gamma": 1.56408,
+      "k_l": 0.0450757,
+      "L": 4.77757,
+      "Delta_g": 2.80597,
+      "k_r": 0.106995,
+      "k_t": 0.0099325,
+      "f_coc": 0.00100562,
+      "D_c": 0.278663,
+      "tau_x": 2.7
+     }
+    },
+    "4-5": {
+     "chi2": 136.3,
+     "dchi2": 19.1615,
+     "weight": 0.00333291,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 136.3,
+      "from_": "cross-seed seed 1 + grid polish",
+      "fresh_best": 141.933,
+      "fresh_polished": [
+       141.933,
+       143.632,
+       143.742,
+       144.209,
+       144.708,
+       145.365,
+       147.755,
+       148.776
+      ],
+      "stage1_quantiles_5_25_50": [
+       147.65,
+       178.99,
+       188.889
+      ],
+      "cross_seeded": 136.463,
+      "grid_polish_history": [
+       136.463,
+       136.3,
+       136.3
+      ]
+     },
+     "target_full_fit_point": 137.575,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 136.497
+     },
+     "left_out_rms_z": 1.20881,
+     "left_out_passed": true,
+     "left_out_z": [
+      0.237248,
+      -0.661987,
+      -2.16048,
+      -1.92095,
+      0.0393625,
+      0.567586,
+      -1.10041,
+      -1.14149
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.80677e-06,
+      "kappa": 999972.0,
+      "t_p": 2.25725,
+      "k_f": 0.858096,
+      "J_star": 2.7,
+      "t_J": 0.657325,
+      "k_s": 0.511189,
+      "lg_eps": -5.39488,
+      "theta_A": 22.1249,
+      "theta_C": 80.7424,
+      "AR_0": 1.84352,
+      "gamma": 1.56962,
+      "k_l": 0.0451096,
+      "L": 4.77697,
+      "Delta_g": 2.80895,
+      "k_r": 0.133555,
+      "k_t": 0.00970042,
+      "f_coc": 0.114937,
+      "D_c": 0.268519,
+      "tau_x": 4.5
+     }
+    },
+    "5-6": {
+     "chi2": 117.138,
+     "dchi2": 0.0,
+     "weight": 0.867463,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 117.138,
+      "from_": "fresh start 46 + grid polish",
+      "fresh_best": 117.329,
+      "fresh_polished": [
+       117.329,
+       118.409,
+       118.71,
+       120.38,
+       123.025,
+       123.079,
+       123.561,
+       125.942
+      ],
+      "stage1_quantiles_5_25_50": [
+       123.537,
+       156.331,
+       198.257
+      ],
+      "cross_seeded": 117.41,
+      "grid_polish_history": [
+       117.329,
+       117.138,
+       117.138
+      ]
+     },
+     "target_full_fit_point": 118.41,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 117.452
+     },
+     "left_out_rms_z": 1.20948,
+     "left_out_passed": true,
+     "left_out_z": [
+      0.235448,
+      -0.680454,
+      -2.16128,
+      -1.91957,
+      0.0254536,
+      0.557557,
+      -1.10317,
+      -1.14012
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.80706e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.25959,
+      "k_f": 2.63312,
+      "J_star": 2.6,
+      "t_J": 0.19196,
+      "k_s": 0.510055,
+      "lg_eps": -15.5739,
+      "theta_A": 22.0962,
+      "theta_C": 80.7398,
+      "AR_0": 1.84346,
+      "gamma": 1.56903,
+      "k_l": 0.0450544,
+      "L": 4.77008,
+      "Delta_g": 2.815,
+      "k_r": 0.133458,
+      "k_t": 0.00968364,
+      "f_coc": 0.122323,
+      "D_c": 0.268519,
+      "tau_x": 5.5
+     }
+    },
+    "6-8": {
+     "chi2": 140.33,
+     "dchi2": 23.1914,
+     "weight": 0.00206945,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 140.33,
+      "from_": "fresh start 76 + grid polish",
+      "fresh_best": 140.999,
+      "fresh_polished": [
+       140.999,
+       141.193,
+       141.395,
+       141.647,
+       142.262,
+       142.375,
+       142.64,
+       143.129
+      ],
+      "stage1_quantiles_5_25_50": [
+       142.627,
+       177.748,
+       186.827
+      ],
+      "cross_seeded": 141.007,
+      "grid_polish_history": [
+       140.999,
+       140.331,
+       140.33
+      ]
+     },
+     "target_full_fit_point": 141.523,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 140.444
+     },
+     "left_out_rms_z": 1.22776,
+     "left_out_passed": true,
+     "left_out_z": [
+      0.251441,
+      -0.719674,
+      -2.18048,
+      -1.93956,
+      0.194744,
+      0.565429,
+      -1.11736,
+      -1.16426
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.80788e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.24568,
+      "k_f": 2.65376,
+      "J_star": 2.6,
+      "t_J": 0.190267,
+      "k_s": 0.514414,
+      "lg_eps": -8.85625,
+      "theta_A": 22.4298,
+      "theta_C": 80.7629,
+      "AR_0": 1.84414,
+      "gamma": 1.57648,
+      "k_l": 0.0451199,
+      "L": 4.77001,
+      "Delta_g": 2.8077,
+      "k_r": 0.0538567,
+      "k_t": 0.0104149,
+      "f_coc": 0.119439,
+      "D_c": 0.3,
+      "tau_x": 7.0
+     }
+    }
+   },
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "chi2_best": 117.138,
+   "temperature": 1.72262,
+   "weights": {
+    "1.4-4": 0.127135,
+    "4-5": 0.00333291,
+    "5-6": 0.867463,
+    "6-8": 0.00206945
+   },
+   "weight_switch_interval": 0.867463,
+   "best_is_5_6": true,
+   "rms_z_best": 1.20948,
+   "rms_z_5_6": 1.20948,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "per_protocol_cost_vs_best": {
+    "1.4-4": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 16.3715
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 11.4667
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 3.75343
+     },
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 1.26408
+     }
+    ],
+    "4-5": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 20.2381
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 2.04547
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 0.125621
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.0922603
+     }
+    ],
+    "6-8": [
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 21.5619
+     },
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 2.68573
+     },
+     {
+      "protocol": "rob14_coc_flat_6",
+      "dchi2": 1.29332
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 1.08714
+     }
+    ]
+   },
+   "f_coc": {
+    "best": {
+     "f_coc_at_refit": 0.122323,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 720.773,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.20948,
+     "left_out_rms_z_max": 1.20948,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.20948,
+      1.20948
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    },
+    "switch_interval": {
+     "f_coc_at_refit": 0.122323,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 720.773,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.20948,
+     "left_out_rms_z_max": 1.20948,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.20948,
+      1.20948
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    }
+   },
+   "retained_coc_protocols_under_flow": [
+    "rob14_coc_flat_1.4",
+    "rob14_coc_flat_4",
+    "rob14_coc_flat_5",
+    "rob14_coc_flat_6",
+    "rob14_coc_flat_8",
+    "rob14_coc_par_1.4",
+    "rob14_coc_par_10",
+    "rob14_coc_par_4",
+    "rob14_coc_par_6",
+    "rob14_coc_par_8",
+    "rob14_coc_perp_10"
+   ],
+   "n_starts": 120,
+   "seed": 41100,
+   "seconds": 371.763
+  },
+  "abrupt rise from aligned (Fig. 4g,h)": {
+   "protocols": [
+    "stef22_1.4_to_8"
+   ],
+   "n_left_out": 8,
+   "n_retained": 90,
+   "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')",
+   "retained_protocol_shears_Pa": [
+    1.4,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "equivalent_intervals": [],
+   "intervals": {
+    "1.4-4": {
+     "chi2": 123.71,
+     "dchi2": 10.6991,
+     "weight": 0.0938034,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 123.71,
+      "from_": "fresh start 99 + grid polish",
+      "fresh_best": 124.097,
+      "fresh_polished": [
+       124.097,
+       124.099,
+       134.018,
+       134.236,
+       142.303,
+       159.938,
+       161.802,
+       163.336
+      ],
+      "stage1_quantiles_5_25_50": [
+       161.75,
+       164.531,
+       220.326
+      ],
+      "cross_seeded": 133.926,
+      "grid_polish_history": [
+       124.097,
+       123.71,
+       123.71
+      ]
+     },
+     "target_full_fit_point": 124.667,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 123.722
+     },
+     "left_out_rms_z": 1.187,
+     "left_out_passed": true,
+     "left_out_z": [
+      -2.3443,
+      0.0791864,
+      -1.2046,
+      -1.30685,
+      1.0022,
+      0.00819895,
+      -0.2015,
+      -1.25128
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 0.000127134,
+      "kappa": 40641.0,
+      "t_p": 2.11891,
+      "k_f": 0.475679,
+      "J_star": 3.9,
+      "t_J": 2.66229,
+      "k_s": 0.38807,
+      "lg_eps": -15.6103,
+      "theta_A": 21.0833,
+      "theta_C": 80.7302,
+      "AR_0": 1.82976,
+      "gamma": 1.58171,
+      "k_l": 0.0451102,
+      "L": 4.77768,
+      "Delta_g": 2.80725,
+      "k_r": 0.108615,
+      "k_t": 0.00992902,
+      "f_coc": 0.001,
+      "D_c": 0.3,
+      "tau_x": 2.7
+     }
+    },
+    "4-5": {
+     "chi2": 132.243,
+     "dchi2": 19.2324,
+     "weight": 0.00276871,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 132.243,
+      "from_": "cross-seed seed 2 + grid polish",
+      "fresh_best": 132.993,
+      "fresh_polished": [
+       132.993,
+       133.155,
+       134.055,
+       139.182,
+       140.727,
+       141.256,
+       141.427,
+       170.647
+      ],
+      "stage1_quantiles_5_25_50": [
+       141.419,
+       179.191,
+       220.84
+      ],
+      "cross_seeded": 132.245,
+      "grid_polish_history": [
+       132.245,
+       132.243
+      ]
+     },
+     "target_full_fit_point": 133.857,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 133.06
+     },
+     "left_out_rms_z": 1.44614,
+     "left_out_passed": true,
+     "left_out_z": [
+      -2.19867,
+      1.14981,
+      -0.535325,
+      -0.755106,
+      0.90345,
+      -1.86356,
+      -1.58876,
+      -1.70423
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.7894e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.24577,
+      "k_f": 0.756717,
+      "J_star": 4.32454,
+      "t_J": 4.77164,
+      "k_s": 0.339825,
+      "lg_eps": -3.61615,
+      "theta_A": 21.4074,
+      "theta_C": 80.7378,
+      "AR_0": 1.82961,
+      "gamma": 1.58064,
+      "k_l": 0.0451271,
+      "L": 4.77667,
+      "Delta_g": 2.81034,
+      "k_r": 0.127019,
+      "k_t": 0.00970011,
+      "f_coc": 0.115063,
+      "D_c": 0.35,
+      "tau_x": 4.5
+     }
+    },
+    "5-6": {
+     "chi2": 113.01,
+     "dchi2": 0.0,
+     "weight": 0.901966,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 113.01,
+      "from_": "cross-seed seed 2 + grid polish",
+      "fresh_best": 113.061,
+      "fresh_polished": [
+       113.061,
+       113.501,
+       114.011,
+       114.102,
+       114.149,
+       114.524,
+       151.406,
+       152.403
+      ],
+      "stage1_quantiles_5_25_50": [
+       149.562,
+       154.26,
+       195.124
+      ],
+      "cross_seeded": 113.025,
+      "grid_polish_history": [
+       113.025,
+       113.01,
+       113.01
+      ]
+     },
+     "target_full_fit_point": 114.631,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 113.827
+     },
+     "left_out_rms_z": 1.44365,
+     "left_out_passed": true,
+     "left_out_z": [
+      -2.21149,
+      1.13422,
+      -0.534779,
+      -0.754646,
+      0.910995,
+      -1.83692,
+      -1.59045,
+      -1.70489
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.78946e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.24755,
+      "k_f": 0.747917,
+      "J_star": 4.30747,
+      "t_J": 4.79833,
+      "k_s": 0.339778,
+      "lg_eps": -3.61573,
+      "theta_A": 21.3788,
+      "theta_C": 80.7363,
+      "AR_0": 1.82957,
+      "gamma": 1.5806,
+      "k_l": 0.0450732,
+      "L": 4.76995,
+      "Delta_g": 2.81624,
+      "k_r": 0.126965,
+      "k_t": 0.00968366,
+      "f_coc": 0.122336,
+      "D_c": 0.35,
+      "tau_x": 5.5
+     }
+    },
+    "6-8": {
+     "chi2": 136.669,
+     "dchi2": 23.6588,
+     "weight": 0.00146198,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 136.669,
+      "from_": "fresh start 111 + grid polish",
+      "fresh_best": 136.67,
+      "fresh_polished": [
+       136.67,
+       136.67,
+       136.695,
+       136.71,
+       138.034,
+       138.216,
+       138.482,
+       147.579
+      ],
+      "stage1_quantiles_5_25_50": [
+       139.828,
+       176.697,
+       216.958
+      ],
+      "cross_seeded": 136.675,
+      "grid_polish_history": [
+       136.67,
+       136.669
+      ]
+     },
+     "target_full_fit_point": 138.206,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 136.678
+     },
+     "left_out_rms_z": 1.44968,
+     "left_out_passed": true,
+     "left_out_z": [
+      -2.04036,
+      1.22988,
+      -0.498877,
+      -0.724642,
+      0.808392,
+      -1.99582,
+      -1.65775,
+      -1.7257
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.79408e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.23521,
+      "k_f": 0.802525,
+      "J_star": 4.35408,
+      "t_J": 4.81024,
+      "k_s": 0.338202,
+      "lg_eps": -3.88656,
+      "theta_A": 21.7597,
+      "theta_C": 80.7531,
+      "AR_0": 1.83018,
+      "gamma": 1.58092,
+      "k_l": 0.0451085,
+      "L": 4.77001,
+      "Delta_g": 2.80759,
+      "k_r": 0.0490666,
+      "k_t": 0.0104419,
+      "f_coc": 0.119329,
+      "D_c": 0.35,
+      "tau_x": 7.0
+     }
+    }
+   },
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "chi2_best": 113.01,
+   "temperature": 1.66192,
+   "weights": {
+    "1.4-4": 0.0938034,
+    "4-5": 0.00276871,
+    "5-6": 0.901966,
+    "6-8": 0.00146198
+   },
+   "weight_switch_interval": 0.901966,
+   "best_is_5_6": true,
+   "rms_z_best": 1.44365,
+   "rms_z_5_6": 1.44365,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "per_protocol_cost_vs_best": {
+    "1.4-4": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 16.5059
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 11.4602
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 3.72835
+     },
+     {
+      "protocol": "stef22_1.4",
+      "dchi2": 0.918819
+     }
+    ],
+    "4-5": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 20.3437
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 1.94549
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.0851158
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 0.0728896
+     }
+    ],
+    "6-8": [
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 21.9425
+     },
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 2.79299
+     },
+     {
+      "protocol": "rob14_coc_flat_6",
+      "dchi2": 1.39902
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 1.15723
+     }
+    ]
+   },
+   "f_coc": {
+    "best": {
+     "f_coc_at_refit": 0.122336,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 726.198,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.44365,
+     "left_out_rms_z_max": 1.44365,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.44365,
+      1.44365
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    },
+    "switch_interval": {
+     "f_coc_at_refit": 0.122336,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 726.198,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.44365,
+     "left_out_rms_z_max": 1.44365,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.44365,
+      1.44365
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    }
+   },
+   "retained_coc_protocols_under_flow": [
+    "rob14_coc_flat_1.4",
+    "rob14_coc_flat_4",
+    "rob14_coc_flat_5",
+    "rob14_coc_flat_6",
+    "rob14_coc_flat_8",
+    "rob14_coc_par_1.4",
+    "rob14_coc_par_10",
+    "rob14_coc_par_4",
+    "rob14_coc_par_6",
+    "rob14_coc_par_8",
+    "rob14_coc_perp_10"
+   ],
+   "n_starts": 120,
+   "seed": 41200,
+   "seconds": 334.884
+  },
+  "PP1 during the drop (Fig. 4l)": {
+   "protocols": [
+    "stef22_8_to_1.4_pp1"
+   ],
+   "n_left_out": 4,
+   "n_retained": 94,
+   "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')",
+   "retained_protocol_shears_Pa": [
+    1.4,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "equivalent_intervals": [],
+   "intervals": {
+    "1.4-4": {
+     "chi2": 130.149,
+     "dchi2": 10.4884,
+     "weight": 0.0993049,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 130.149,
+      "from_": "fresh start 111 + grid polish",
+      "fresh_best": 130.753,
+      "fresh_polished": [
+       130.753,
+       131.026,
+       131.088,
+       141.286,
+       141.334,
+       167.922,
+       167.976,
+       168.198
+      ],
+      "stage1_quantiles_5_25_50": [
+       167.973,
+       169.221,
+       214.28
+      ],
+      "cross_seeded": 141.266,
+      "grid_polish_history": [
+       130.753,
+       130.15,
+       130.149
+      ]
+     },
+     "target_full_fit_point": 130.638,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 130.253
+     },
+     "left_out_rms_z": 1.05821,
+     "left_out_passed": true,
+     "left_out_z": [
+      -0.159774,
+      -1.13498,
+      -1.7764,
+      -0.0996575
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 9.31433e-05,
+      "kappa": 57593.7,
+      "t_p": 2.13454,
+      "k_f": 0.464162,
+      "J_star": 3.9,
+      "t_J": 2.66198,
+      "k_s": 0.398872,
+      "lg_eps": -10.3246,
+      "theta_A": 21.8811,
+      "theta_C": 80.1694,
+      "AR_0": 1.8341,
+      "gamma": 1.58145,
+      "k_l": 0.0451315,
+      "L": 4.77781,
+      "Delta_g": 2.80706,
+      "k_r": 0.110424,
+      "k_t": 0.00992385,
+      "f_coc": 0.001,
+      "D_c": 0.3,
+      "tau_x": 2.7
+     }
+    },
+    "4-5": {
+     "chi2": 138.834,
+     "dchi2": 19.1729,
+     "weight": 0.00280093,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 138.834,
+      "from_": "fresh start 91 + grid polish",
+      "fresh_best": 138.926,
+      "fresh_polished": [
+       138.926,
+       139.885,
+       140.294,
+       140.646,
+       141.852,
+       145.777,
+       145.827,
+       145.843
+      ],
+      "stage1_quantiles_5_25_50": [
+       145.843,
+       183.232,
+       230.584
+      ],
+      "cross_seeded": 142.008,
+      "grid_polish_history": [
+       138.926,
+       138.834,
+       138.834
+      ]
+     },
+     "target_full_fit_point": 139.367,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 138.834
+     },
+     "left_out_rms_z": 1.08366,
+     "left_out_passed": true,
+     "left_out_z": [
+      -0.208886,
+      -1.16363,
+      -1.81194,
+      -0.128284
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.80934e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.24588,
+      "k_f": 0.470574,
+      "J_star": 4.06882,
+      "t_J": 3.26588,
+      "k_s": 0.385696,
+      "lg_eps": -4.11426,
+      "theta_A": 22.1077,
+      "theta_C": 80.0985,
+      "AR_0": 1.83392,
+      "gamma": 1.58408,
+      "k_l": 0.0451639,
+      "L": 4.77702,
+      "Delta_g": 2.81043,
+      "k_r": 0.134035,
+      "k_t": 0.00970904,
+      "f_coc": 0.114954,
+      "D_c": 0.3,
+      "tau_x": 4.5
+     }
+    },
+    "5-6": {
+     "chi2": 119.661,
+     "dchi2": 0.0,
+     "weight": 0.89617,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 119.661,
+      "from_": "fresh start 12 + grid polish",
+      "fresh_best": 119.71,
+      "fresh_polished": [
+       119.71,
+       119.746,
+       119.782,
+       119.822,
+       119.85,
+       119.916,
+       120.559,
+       122.412
+      ],
+      "stage1_quantiles_5_25_50": [
+       120.548,
+       162.005,
+       228.265
+      ],
+      "cross_seeded": 119.762,
+      "grid_polish_history": [
+       119.71,
+       119.661,
+       119.661
+      ]
+     },
+     "target_full_fit_point": 120.195,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 119.661
+     },
+     "left_out_rms_z": 1.0845,
+     "left_out_passed": true,
+     "left_out_z": [
+      -0.210636,
+      -1.16461,
+      -1.81306,
+      -0.129054
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.8096e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.24812,
+      "k_f": 0.47067,
+      "J_star": 4.06992,
+      "t_J": 3.27153,
+      "k_s": 0.385605,
+      "lg_eps": -4.11346,
+      "theta_A": 22.0807,
+      "theta_C": 80.096,
+      "AR_0": 1.83387,
+      "gamma": 1.58399,
+      "k_l": 0.0451085,
+      "L": 4.77012,
+      "Delta_g": 2.81649,
+      "k_r": 0.133979,
+      "k_t": 0.00969204,
+      "f_coc": 0.12231,
+      "D_c": 0.3,
+      "tau_x": 5.5
+     }
+    },
+    "6-8": {
+     "chi2": 142.751,
+     "dchi2": 23.0901,
+     "weight": 0.00172395,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 142.751,
+      "from_": "fresh start 3 + grid polish",
+      "fresh_best": 142.751,
+      "fresh_polished": [
+       142.751,
+       142.751,
+       142.751,
+       142.988,
+       143.391,
+       143.533,
+       143.72,
+       148.817
+      ],
+      "stage1_quantiles_5_25_50": [
+       143.723,
+       180.762,
+       247.133
+      ],
+      "cross_seeded": 142.751,
+      "grid_polish_history": [
+       142.751,
+       142.751
+      ]
+     },
+     "target_full_fit_point": 143.268,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 142.751
+     },
+     "left_out_rms_z": 1.07547,
+     "left_out_passed": true,
+     "left_out_z": [
+      -0.193986,
+      -1.15474,
+      -1.8004,
+      -0.118305
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81171e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.23343,
+      "k_f": 24.0,
+      "J_star": 6.47632,
+      "t_J": 1.41626,
+      "k_s": 0.380372,
+      "lg_eps": -4.38484,
+      "theta_A": 22.3938,
+      "theta_C": 80.12,
+      "AR_0": 1.83476,
+      "gamma": 1.58466,
+      "k_l": 0.0451493,
+      "L": 4.76999,
+      "Delta_g": 2.8082,
+      "k_r": 0.0499838,
+      "k_t": 0.0104481,
+      "f_coc": 0.119363,
+      "D_c": 0.8,
+      "tau_x": 7.0
+     }
+    }
+   },
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "chi2_best": 119.661,
+   "temperature": 1.66195,
+   "weights": {
+    "1.4-4": 0.0993049,
+    "4-5": 0.00280093,
+    "5-6": 0.89617,
+    "6-8": 0.00172395
+   },
+   "weight_switch_interval": 0.89617,
+   "best_is_5_6": true,
+   "rms_z_best": 1.0845,
+   "rms_z_5_6": 1.0845,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "per_protocol_cost_vs_best": {
+    "1.4-4": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 16.4083
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 11.4651
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 3.74656
+     },
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 1.11029
+     }
+    ],
+    "4-5": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 20.2582
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 2.00958
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 0.108523
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.0865157
+     }
+    ],
+    "6-8": [
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 21.5862
+     },
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 2.71467
+     },
+     {
+      "protocol": "rob14_coc_flat_6",
+      "dchi2": 1.3326
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 1.0179
+     }
+    ]
+   },
+   "f_coc": {
+    "best": {
+     "f_coc_at_refit": 0.12231,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 710.143,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.0845,
+     "left_out_rms_z_max": 1.0845,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.0845,
+      1.0845
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    },
+    "switch_interval": {
+     "f_coc_at_refit": 0.12231,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 710.143,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.0845,
+     "left_out_rms_z_max": 1.0845,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.0845,
+      1.0845
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    }
+   },
+   "retained_coc_protocols_under_flow": [
+    "rob14_coc_flat_1.4",
+    "rob14_coc_flat_4",
+    "rob14_coc_flat_5",
+    "rob14_coc_flat_6",
+    "rob14_coc_flat_8",
+    "rob14_coc_par_1.4",
+    "rob14_coc_par_10",
+    "rob14_coc_par_4",
+    "rob14_coc_par_6",
+    "rob14_coc_par_8",
+    "rob14_coc_perp_10"
+   ],
+   "n_starts": 120,
+   "seed": 41300,
+   "seconds": 424.239
+  },
+  "drop after 8 Pa, flat (Wu Fig. 5)": {
+   "protocols": [
+    "wu21_fig5_flat"
+   ],
+   "n_left_out": 4,
+   "n_retained": 94,
+   "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')",
+   "retained_protocol_shears_Pa": [
+    1.4,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "equivalent_intervals": [],
+   "intervals": {
+    "1.4-4": {
+     "chi2": 131.511,
+     "dchi2": 10.8227,
+     "weight": 0.0929955,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 131.511,
+      "from_": "cross-seed seed 2 + grid polish",
+      "fresh_best": 131.633,
+      "fresh_polished": [
+       131.633,
+       132.178,
+       132.288,
+       132.427,
+       132.627,
+       133.951,
+       135.498,
+       158.122
+      ],
+      "stage1_quantiles_5_25_50": [
+       135.421,
+       169.09,
+       204.494
+      ],
+      "cross_seeded": 131.58,
+      "grid_polish_history": [
+       131.58,
+       131.511,
+       131.511
+      ]
+     },
+     "target_full_fit_point": 132.092,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 131.62
+     },
+     "left_out_rms_z": 0.897259,
+     "left_out_passed": true,
+     "left_out_z": [
+      -0.627429,
+      -0.503307,
+      1.43081,
+      0.725322
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 7.48328e-06,
+      "kappa": 901187.0,
+      "t_p": 2.23025,
+      "k_f": 0.5029,
+      "J_star": 3.79996,
+      "t_J": 2.41781,
+      "k_s": 0.355588,
+      "lg_eps": -15.92,
+      "theta_A": 21.8871,
+      "theta_C": 80.7833,
+      "AR_0": 1.83221,
+      "gamma": 1.57312,
+      "k_l": 0.0463476,
+      "L": 4.78341,
+      "Delta_g": 2.81998,
+      "k_r": 0.120374,
+      "k_t": 0.0101633,
+      "f_coc": 0.00100002,
+      "D_c": 0.3,
+      "tau_x": 2.7
+     }
+    },
+    "4-5": {
+     "chi2": 139.892,
+     "dchi2": 19.2037,
+     "weight": 0.00293604,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 139.892,
+      "from_": "cross-seed seed 2 + grid polish",
+      "fresh_best": 147.695,
+      "fresh_polished": [
+       147.695,
+       147.816,
+       151.191,
+       172.036,
+       172.069,
+       172.781,
+       172.789,
+       174.481
+      ],
+      "stage1_quantiles_5_25_50": [
+       172.788,
+       185.01,
+       358.21
+      ],
+      "cross_seeded": 140.188,
+      "grid_polish_history": [
+       140.188,
+       139.892,
+       139.892
+      ]
+     },
+     "target_full_fit_point": 140.775,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 140.115
+     },
+     "left_out_rms_z": 1.02807,
+     "left_out_passed": true,
+     "left_out_z": [
+      -1.18277,
+      -0.58278,
+      1.41585,
+      0.696046
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81716e-06,
+      "kappa": 999998.0,
+      "t_p": 2.26698,
+      "k_f": 0.498401,
+      "J_star": 3.91363,
+      "t_J": 2.69704,
+      "k_s": 0.351019,
+      "lg_eps": -3.7326,
+      "theta_A": 22.1787,
+      "theta_C": 80.7449,
+      "AR_0": 1.8314,
+      "gamma": 1.57661,
+      "k_l": 0.0467522,
+      "L": 4.78395,
+      "Delta_g": 2.83046,
+      "k_r": 0.16519,
+      "k_t": 0.0100429,
+      "f_coc": 0.114826,
+      "D_c": 0.25,
+      "tau_x": 4.5
+     }
+    },
+    "5-6": {
+     "chi2": 120.688,
+     "dchi2": 0.0,
+     "weight": 0.902634,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 120.688,
+      "from_": "cross-seed seed 2 + grid polish",
+      "fresh_best": 121.031,
+      "fresh_polished": [
+       121.031,
+       121.314,
+       124.045,
+       124.958,
+       129.562,
+       155.345,
+       155.352,
+       155.381
+      ],
+      "stage1_quantiles_5_25_50": [
+       155.352,
+       160.204,
+       324.138
+      ],
+      "cross_seeded": 120.996,
+      "grid_polish_history": [
+       120.996,
+       120.689,
+       120.688
+      ]
+     },
+     "target_full_fit_point": 121.598,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 120.934
+     },
+     "left_out_rms_z": 1.04902,
+     "left_out_passed": true,
+     "left_out_z": [
+      -1.20548,
+      -0.603055,
+      1.43637,
+      0.72235
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81781e-06,
+      "kappa": 999947.0,
+      "t_p": 2.26922,
+      "k_f": 0.500811,
+      "J_star": 3.89566,
+      "t_J": 2.65237,
+      "k_s": 0.348682,
+      "lg_eps": -15.9599,
+      "theta_A": 22.148,
+      "theta_C": 80.7466,
+      "AR_0": 1.83111,
+      "gamma": 1.57642,
+      "k_l": 0.0467922,
+      "L": 4.77766,
+      "Delta_g": 2.83772,
+      "k_r": 0.166802,
+      "k_t": 0.0100295,
+      "f_coc": 0.122191,
+      "D_c": 0.25,
+      "tau_x": 5.5
+     }
+    },
+    "6-8": {
+     "chi2": 144.617,
+     "dchi2": 23.9286,
+     "weight": 0.00143453,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 144.617,
+      "from_": "fresh start 58 + grid polish",
+      "fresh_best": 144.707,
+      "fresh_polished": [
+       144.707,
+       144.754,
+       144.969,
+       146.628,
+       165.326,
+       176.921,
+       177.723,
+       177.741
+      ],
+      "stage1_quantiles_5_25_50": [
+       177.683,
+       183.296,
+       278.332
+      ],
+      "cross_seeded": 144.752,
+      "grid_polish_history": [
+       144.707,
+       144.624,
+       144.617
+      ]
+     },
+     "target_full_fit_point": 145.138,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 144.684
+     },
+     "left_out_rms_z": 0.832206,
+     "left_out_passed": true,
+     "left_out_z": [
+      0.255309,
+      -0.511809,
+      1.4036,
+      0.687783
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81662e-06,
+      "kappa": 999999.0,
+      "t_p": 2.25164,
+      "k_f": 0.500676,
+      "J_star": 3.95568,
+      "t_J": 2.82283,
+      "k_s": 0.348156,
+      "lg_eps": -3.99874,
+      "theta_A": 22.4043,
+      "theta_C": 80.7588,
+      "AR_0": 1.83214,
+      "gamma": 1.57674,
+      "k_l": 0.0462359,
+      "L": 4.77584,
+      "Delta_g": 2.81335,
+      "k_r": 0.0480243,
+      "k_t": 0.0104097,
+      "f_coc": 0.119296,
+      "D_c": 0.271237,
+      "tau_x": 7.0
+     }
+    }
+   },
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "chi2_best": 120.688,
+   "temperature": 1.67623,
+   "weights": {
+    "1.4-4": 0.0929955,
+    "4-5": 0.00293604,
+    "5-6": 0.902634,
+    "6-8": 0.00143453
+   },
+   "weight_switch_interval": 0.902634,
+   "best_is_5_6": true,
+   "rms_z_best": 1.04902,
+   "rms_z_5_6": 1.04902,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "per_protocol_cost_vs_best": {
+    "1.4-4": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 16.3961
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 11.4658
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 3.74997
+     },
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 1.89984
+     }
+    ],
+    "4-5": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 20.2543
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 2.02612
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 0.116581
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.0990981
+     }
+    ],
+    "6-8": [
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 22.8449
+     },
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 2.67393
+     },
+     {
+      "protocol": "rob14_coc_flat_6",
+      "dchi2": 1.21786
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.836301
+     }
+    ]
+   },
+   "f_coc": {
+    "best": {
+     "f_coc_at_refit": 0.122191,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 719.116,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.04902,
+     "left_out_rms_z_max": 1.04902,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.04902,
+      1.04902
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    },
+    "switch_interval": {
+     "f_coc_at_refit": 0.122191,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 719.116,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 1.04902,
+     "left_out_rms_z_max": 1.04902,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      1.04902,
+      1.04902
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    }
+   },
+   "retained_coc_protocols_under_flow": [
+    "rob14_coc_flat_1.4",
+    "rob14_coc_flat_4",
+    "rob14_coc_flat_5",
+    "rob14_coc_flat_6",
+    "rob14_coc_flat_8",
+    "rob14_coc_par_1.4",
+    "rob14_coc_par_10",
+    "rob14_coc_par_4",
+    "rob14_coc_par_6",
+    "rob14_coc_par_8",
+    "rob14_coc_perp_10"
+   ],
+   "n_starts": 120,
+   "seed": 41400,
+   "seconds": 433.859
+  },
+  "perpendicular gratings at 10 Pa": {
+   "protocols": [
+    "rob14_coc_perp_10"
+   ],
+   "n_left_out": 3,
+   "n_retained": 95,
+   "reason": "calibrate.LEAVE_OUT, the six leave-out groups of the paper (Methods, 'Leave-out tests')",
+   "retained_protocol_shears_Pa": [
+    1.4,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "equivalent_intervals": [],
+   "intervals": {
+    "1.4-4": {
+     "chi2": 133.648,
+     "dchi2": 10.4671,
+     "weight": 0.104203,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 133.648,
+      "from_": "fresh start 23 + grid polish",
+      "fresh_best": 134.317,
+      "fresh_polished": [
+       134.317,
+       134.656,
+       139.095,
+       144.88,
+       144.896,
+       145.066,
+       145.713,
+       171.63
+      ],
+      "stage1_quantiles_5_25_50": [
+       154.992,
+       172.402,
+       206.242
+      ],
+      "cross_seeded": 144.759,
+      "grid_polish_history": [
+       134.317,
+       133.648,
+       133.648
+      ]
+     },
+     "target_full_fit_point": 133.695,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 133.662
+     },
+     "left_out_rms_z": 0.28671,
+     "left_out_passed": true,
+     "left_out_z": [
+      0.0,
+      0.431887,
+      0.245115
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 8.02182e-05,
+      "kappa": 67896.2,
+      "t_p": 2.15388,
+      "k_f": 0.473419,
+      "J_star": 3.9,
+      "t_J": 2.66211,
+      "k_s": 0.394958,
+      "lg_eps": -15.2048,
+      "theta_A": 21.8111,
+      "theta_C": 80.7492,
+      "AR_0": 1.83483,
+      "gamma": 1.57181,
+      "k_l": 0.045167,
+      "L": 4.77695,
+      "Delta_g": 2.81154,
+      "k_r": 0.113744,
+      "k_t": 0.00973228,
+      "f_coc": 0.001,
+      "D_c": 0.3,
+      "tau_x": 2.7
+     }
+    },
+    "4-5": {
+     "chi2": 142.361,
+     "dchi2": 19.1806,
+     "weight": 0.00303097,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 142.361,
+      "from_": "cross-seed seed 1 + grid polish",
+      "fresh_best": 142.502,
+      "fresh_polished": [
+       142.502,
+       149.087,
+       149.427,
+       149.502,
+       149.772,
+       150.044,
+       178.992,
+       178.996
+      ],
+      "stage1_quantiles_5_25_50": [
+       177.545,
+       186.622,
+       228.464
+      ],
+      "cross_seeded": 142.373,
+      "grid_polish_history": [
+       142.373,
+       142.361,
+       142.361
+      ]
+     },
+     "target_full_fit_point": 142.441,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 142.362
+     },
+     "left_out_rms_z": 0.36851,
+     "left_out_passed": true,
+     "left_out_z": [
+      0.0,
+      0.618685,
+      0.156933
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81051e-06,
+      "kappa": 999926.0,
+      "t_p": 2.25746,
+      "k_f": 0.479747,
+      "J_star": 4.05991,
+      "t_J": 3.22168,
+      "k_s": 0.382076,
+      "lg_eps": -4.07169,
+      "theta_A": 22.0589,
+      "theta_C": 80.7096,
+      "AR_0": 1.83462,
+      "gamma": 1.57397,
+      "k_l": 0.0452344,
+      "L": 4.77591,
+      "Delta_g": 2.81693,
+      "k_r": 0.140713,
+      "k_t": 0.00942059,
+      "f_coc": 0.114879,
+      "D_c": 0.3,
+      "tau_x": 4.5
+     }
+    },
+    "5-6": {
+     "chi2": 123.181,
+     "dchi2": 0.0,
+     "weight": 0.891003,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 123.181,
+      "from_": "fresh start 80 + grid polish",
+      "fresh_best": 123.192,
+      "fresh_polished": [
+       123.192,
+       123.267,
+       123.347,
+       123.35,
+       123.453,
+       123.75,
+       126.046,
+       160.107
+      ],
+      "stage1_quantiles_5_25_50": [
+       130.595,
+       162.987,
+       218.911
+      ],
+      "cross_seeded": 123.32,
+      "grid_polish_history": [
+       123.192,
+       123.181,
+       123.181
+      ]
+     },
+     "target_full_fit_point": 123.263,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 123.18
+     },
+     "left_out_rms_z": 0.375777,
+     "left_out_passed": true,
+     "left_out_z": [
+      0.0,
+      0.629006,
+      0.167257
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81073e-06,
+      "kappa": 999927.0,
+      "t_p": 2.2597,
+      "k_f": 0.479585,
+      "J_star": 4.06081,
+      "t_J": 3.22594,
+      "k_s": 0.382311,
+      "lg_eps": -4.06046,
+      "theta_A": 22.0299,
+      "theta_C": 80.708,
+      "AR_0": 1.83461,
+      "gamma": 1.57382,
+      "k_l": 0.0451776,
+      "L": 4.76891,
+      "Delta_g": 2.82316,
+      "k_r": 0.140741,
+      "k_t": 0.0093995,
+      "f_coc": 0.122248,
+      "D_c": 0.3,
+      "tau_x": 5.5
+     }
+    },
+    "6-8": {
+     "chi2": 146.528,
+     "dchi2": 23.3473,
+     "weight": 0.00176365,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 146.528,
+      "from_": "fresh start 104 + grid polish",
+      "fresh_best": 146.528,
+      "fresh_polished": [
+       146.528,
+       146.528,
+       146.528,
+       146.537,
+       146.962,
+       147.356,
+       152.515,
+       158.559
+      ],
+      "stage1_quantiles_5_25_50": [
+       152.259,
+       184.432,
+       228.154
+      ],
+      "cross_seeded": 146.537,
+      "grid_polish_history": [
+       146.528,
+       146.528
+      ]
+     },
+     "target_full_fit_point": 146.528,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 146.528
+     },
+     "left_out_rms_z": 0.0285914,
+     "left_out_passed": true,
+     "left_out_z": [
+      0.0,
+      0.0132163,
+      0.0477255
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81305e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.246,
+      "k_f": 24.0,
+      "J_star": 6.47424,
+      "t_J": 1.41271,
+      "k_s": 0.376937,
+      "lg_eps": -4.32508,
+      "theta_A": 22.3659,
+      "theta_C": 80.7213,
+      "AR_0": 1.83544,
+      "gamma": 1.57486,
+      "k_l": 0.0451221,
+      "L": 4.76983,
+      "Delta_g": 2.80812,
+      "k_r": 0.0500896,
+      "k_t": 0.0104388,
+      "f_coc": 0.119317,
+      "D_c": 0.8,
+      "tau_x": 7.0
+     }
+    }
+   },
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "chi2_best": 123.181,
+   "temperature": 1.68741,
+   "weights": {
+    "1.4-4": 0.104203,
+    "4-5": 0.00303097,
+    "5-6": 0.891003,
+    "6-8": 0.00176365
+   },
+   "weight_switch_interval": 0.891003,
+   "best_is_5_6": true,
+   "rms_z_best": 0.375777,
+   "rms_z_5_6": 0.375777,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "per_protocol_cost_vs_best": {
+    "1.4-4": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 16.4116
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 11.4657
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 3.7493
+     },
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 1.23092
+     }
+    ],
+    "4-5": [
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 20.2591
+     },
+     {
+      "protocol": "rob14_coc_flat_4",
+      "dchi2": 2.02857
+     },
+     {
+      "protocol": "rob14_coc_flat_1.4",
+      "dchi2": 0.116716
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.0925529
+     }
+    ],
+    "6-8": [
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 21.9161
+     },
+     {
+      "protocol": "rob14_coc_flat_5",
+      "dchi2": 2.75339
+     },
+     {
+      "protocol": "rob14_coc_flat_6",
+      "dchi2": 1.26381
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 1.08799
+     }
+    ]
+   },
+   "f_coc": {
+    "best": {
+     "f_coc_at_refit": 0.122248,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 720.648,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 0.375777,
+     "left_out_rms_z_max": 0.375777,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      0.375777,
+      0.375777
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    },
+    "switch_interval": {
+     "f_coc_at_refit": 0.122248,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 720.648,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 0.375777,
+     "left_out_rms_z_max": 0.375777,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      0.375777,
+      0.375777
+     ],
+     "passes_for_some_f_coc": true,
+     "passes_for_every_f_coc": true
+    }
+   },
+   "retained_coc_protocols_under_flow": [
+    "rob14_coc_flat_1.4",
+    "rob14_coc_flat_4",
+    "rob14_coc_flat_5",
+    "rob14_coc_flat_6",
+    "rob14_coc_flat_8",
+    "rob14_coc_par_1.4",
+    "rob14_coc_par_10",
+    "rob14_coc_par_4",
+    "rob14_coc_par_6",
+    "rob14_coc_par_8"
+   ],
+   "n_starts": 120,
+   "seed": 41500,
+   "seconds": 560.748
+  },
+  "flat COC, every shear under flow (Robotti Figs. 6-8)": {
+   "protocols": [
+    "rob14_coc_flat_1.4",
+    "rob14_coc_flat_4",
+    "rob14_coc_flat_5",
+    "rob14_coc_flat_6",
+    "rob14_coc_flat_8"
+   ],
+   "n_left_out": 15,
+   "n_retained": 83,
+   "reason": "the data that place the switch in the full fit: moving tau_x from 5-6 Pa to the next interval, 1.4-4 Pa, costs most on the flat COC at 5 and 4 Pa (the paper's bill of terms, Table 2; recomputed here in full_fit.per_protocol_cost). The COC gratings are kept. The static flat-COC reference rob14_static_flat is kept: see static_flat_reference",
+   "retained_protocol_shears_Pa": [
+    1.4,
+    4.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "equivalent_intervals": [
+    [
+     "4-5",
+     "5-6"
+    ]
+   ],
+   "intervals": {
+    "1.4-4": {
+     "chi2": 66.4834,
+     "dchi2": 0.0,
+     "weight": 0.998578,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 66.4834,
+      "from_": "fresh start 30 + grid polish",
+      "fresh_best": 66.4985,
+      "fresh_polished": [
+       66.4985,
+       66.7932,
+       67.2422,
+       76.4188,
+       76.4304,
+       98.759,
+       103.2,
+       103.668
+      ],
+      "stage1_quantiles_5_25_50": [
+       102.978,
+       110.189,
+       444.895
+      ],
+      "cross_seeded": 75.9563,
+      "grid_polish_history": [
+       66.4985,
+       66.4834,
+       66.4834
+      ]
+     },
+     "target_full_fit_point": 72.8532,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 66.435
+     },
+     "left_out_rms_z": 3.01906,
+     "left_out_passed": false,
+     "left_out_z": [
+      0.332945,
+      0.401534,
+      1.99607,
+      0.0,
+      -1.80097,
+      3.38707,
+      5.30859,
+      -0.678307,
+      5.21607,
+      6.11731,
+      2.03836,
+      0.597753,
+      -3.39564,
+      2.55941,
+      1.37297
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.19208e-05,
+      "kappa": 90318.2,
+      "t_p": 2.16311,
+      "k_f": 0.478332,
+      "J_star": 3.8,
+      "t_J": 2.41652,
+      "k_s": 0.396101,
+      "lg_eps": -13.6288,
+      "theta_A": 21.9094,
+      "theta_C": 80.7599,
+      "AR_0": 1.83447,
+      "gamma": 1.57243,
+      "k_l": 0.065709,
+      "L": 5.70893,
+      "Delta_g": 2.033,
+      "k_r": 0.149948,
+      "k_t": 0.0105789,
+      "f_coc": 0.00305706,
+      "D_c": 0.285342,
+      "tau_x": 2.7
+     }
+    },
+    "4-5": {
+     "chi2": 80.1987,
+     "dchi2": 13.7154,
+     "weight": 0.000710871,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 80.1987,
+      "from_": "cross-seed seed 2 + grid polish",
+      "fresh_best": 80.444,
+      "fresh_polished": [
+       80.444,
+       80.4945,
+       80.5199,
+       80.6521,
+       81.495,
+       114.904,
+       115.109,
+       115.475
+      ],
+      "stage1_quantiles_5_25_50": [
+       115.099,
+       119.633,
+       416.471
+      ],
+      "cross_seeded": 80.2332,
+      "grid_polish_history": [
+       80.2332,
+       80.2038,
+       80.1987
+      ]
+     },
+     "target_full_fit_point": 88.2159,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 80.2505
+     },
+     "left_out_rms_z": 3.53541,
+     "left_out_passed": false,
+     "left_out_z": [
+      0.332945,
+      0.401534,
+      1.98498,
+      0.0,
+      -1.80097,
+      3.37149,
+      5.30859,
+      -0.678307,
+      5.2235,
+      9.07189,
+      2.48883,
+      0.611082,
+      -3.26826,
+      3.35883,
+      1.38132
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 0.000108479,
+      "kappa": 48803.4,
+      "t_p": 2.15202,
+      "k_f": 0.596921,
+      "J_star": 4.4,
+      "t_J": 2.89278,
+      "k_s": 0.388015,
+      "lg_eps": -4.11876,
+      "theta_A": 22.2061,
+      "theta_C": 80.738,
+      "AR_0": 1.83526,
+      "gamma": 1.57408,
+      "k_l": 0.0693032,
+      "L": 5.88915,
+      "Delta_g": 1.86882,
+      "k_r": 0.203968,
+      "k_t": 0.00998014,
+      "f_coc": 0.0523933,
+      "D_c": 0.3,
+      "tau_x": 4.5
+     }
+    },
+    "5-6": {
+     "chi2": 80.1987,
+     "dchi2": 13.7154,
+     "weight": 0.000710871,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 80.1987,
+      "from_": "cross-seed seed 2 + grid polish",
+      "fresh_best": 80.2538,
+      "fresh_polished": [
+       80.2538,
+       80.9444,
+       81.1215,
+       81.5476,
+       83.3334,
+       85.8954,
+       114.8,
+       115.091
+      ],
+      "stage1_quantiles_5_25_50": [
+       113.355,
+       117.415,
+       465.167
+      ],
+      "cross_seeded": 80.2332,
+      "grid_polish_history": [
+       80.2332,
+       80.2038,
+       80.1987
+      ]
+     },
+     "target_full_fit_point": 88.28,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 80.2078
+     },
+     "left_out_rms_z": 3.53383,
+     "left_out_passed": false,
+     "left_out_z": [
+      0.332945,
+      0.401534,
+      1.98498,
+      0.0,
+      -1.80097,
+      3.37149,
+      5.30859,
+      -0.678307,
+      5.2074,
+      9.07189,
+      2.48883,
+      0.611082,
+      -3.26826,
+      3.35883,
+      1.38132
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 0.000108479,
+      "kappa": 48803.4,
+      "t_p": 2.15202,
+      "k_f": 0.596921,
+      "J_star": 4.4,
+      "t_J": 2.89278,
+      "k_s": 0.388015,
+      "lg_eps": -4.11876,
+      "theta_A": 22.2061,
+      "theta_C": 80.738,
+      "AR_0": 1.83526,
+      "gamma": 1.57408,
+      "k_l": 0.0693032,
+      "L": 5.88915,
+      "Delta_g": 1.86882,
+      "k_r": 0.203968,
+      "k_t": 0.00998014,
+      "f_coc": 0.0523933,
+      "D_c": 0.3,
+      "tau_x": 5.5
+     }
+    },
+    "6-8": {
+     "chi2": 103.398,
+     "dchi2": 36.9151,
+     "weight": 3.39283e-08,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 103.398,
+      "from_": "fresh start 64 + grid polish",
+      "fresh_best": 103.398,
+      "fresh_polished": [
+       103.398,
+       103.582,
+       103.583,
+       104.334,
+       139.197,
+       139.255,
+       139.369,
+       139.425
+      ],
+      "stage1_quantiles_5_25_50": [
+       139.364,
+       142.348,
+       441.355
+      ],
+      "cross_seeded": 103.439,
+      "grid_polish_history": [
+       103.398,
+       103.398
+      ]
+     },
+     "target_full_fit_point": 108.481,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 103.589
+     },
+     "left_out_rms_z": 2.90502,
+     "left_out_passed": false,
+     "left_out_z": [
+      0.332945,
+      0.401534,
+      1.98502,
+      0.0,
+      -1.80097,
+      3.37155,
+      5.30859,
+      -0.678307,
+      5.20743,
+      5.36509,
+      1.90032,
+      0.582235,
+      -3.43002,
+      2.36603,
+      1.38136
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 0.000108612,
+      "kappa": 48812.6,
+      "t_p": 2.15409,
+      "k_f": 0.723983,
+      "J_star": 4.67643,
+      "t_J": 2.7957,
+      "k_s": 0.38535,
+      "lg_eps": -4.41975,
+      "theta_A": 22.4312,
+      "theta_C": 80.7279,
+      "AR_0": 1.83542,
+      "gamma": 1.57525,
+      "k_l": 0.0646827,
+      "L": 5.65344,
+      "Delta_g": 2.08319,
+      "k_r": 0.13582,
+      "k_t": 0.0106661,
+      "f_coc": 0.0523933,
+      "D_c": 0.262044,
+      "tau_x": 7.0
+     }
+    }
+   },
+   "best_interval": "1.4-4",
+   "best_interval_class": [
+    "1.4-4"
+   ],
+   "chi2_best": 66.4834,
+   "temperature": 1.08989,
+   "weights": {
+    "1.4-4": 0.998578,
+    "4-5": 0.000710871,
+    "5-6": 0.000710871,
+    "6-8": 3.39283e-08
+   },
+   "weight_switch_interval": 0.000710871,
+   "best_is_5_6": false,
+   "rms_z_best": 3.01906,
+   "rms_z_5_6": 3.53383,
+   "passed_best": false,
+   "passed_5_6": false,
+   "converged_5_6": true,
+   "all_converged": true,
+   "per_protocol_cost_vs_best": {
+    "4-5": [
+     {
+      "protocol": "rob14_coc_par_4",
+      "dchi2": 14.7281
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.947942
+     },
+     {
+      "protocol": "rob14_coc_par_8",
+      "dchi2": 0.734928
+     },
+     {
+      "protocol": "rob14_coc_par_10",
+      "dchi2": 0.548662
+     }
+    ],
+    "5-6": [
+     {
+      "protocol": "rob14_coc_par_4",
+      "dchi2": 14.7281
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.947942
+     },
+     {
+      "protocol": "rob14_coc_par_8",
+      "dchi2": 0.734928
+     },
+     {
+      "protocol": "rob14_coc_par_10",
+      "dchi2": 0.548662
+     }
+    ],
+    "6-8": [
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 22.2708
+     },
+     {
+      "protocol": "rob14_coc_par_4",
+      "dchi2": 14.4649
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 1.6855
+     },
+     {
+      "protocol": "rob14_coc_par_10",
+      "dchi2": 0.795779
+     }
+    ]
+   },
+   "f_coc": {
+    "best": {
+     "f_coc_at_refit": 0.00305706,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 1.42109e-14,
+     "f_coc_constrained_by_retained_data": false,
+     "left_out_rms_z_min": 3.01905,
+     "left_out_rms_z_max": 9.01012,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      3.01905,
+      9.01012
+     ],
+     "passes_for_some_f_coc": false,
+     "passes_for_every_f_coc": false
+    },
+    "switch_interval": {
+     "f_coc_at_refit": 0.0523933,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 0.0,
+     "f_coc_constrained_by_retained_data": false,
+     "left_out_rms_z_min": 3.35454,
+     "left_out_rms_z_max": 7.17463,
+     "f_coc_at_min_rms_z": 0.112202,
+     "left_out_rms_z_min_max_half_grid": [
+      3.37528,
+      7.17463
+     ],
+     "passes_for_some_f_coc": false,
+     "passes_for_every_f_coc": false
+    }
+   },
+   "retained_coc_protocols_under_flow": [
+    "rob14_coc_par_1.4",
+    "rob14_coc_par_10",
+    "rob14_coc_par_4",
+    "rob14_coc_par_6",
+    "rob14_coc_par_8",
+    "rob14_coc_perp_10"
+   ],
+   "n_starts": 120,
+   "seed": 41600,
+   "seconds": 213.868
+  },
+  "flat COC at 4, 5 and 6 Pa": {
+   "protocols": [
+    "rob14_coc_flat_4",
+    "rob14_coc_flat_5",
+    "rob14_coc_flat_6"
+   ],
+   "n_left_out": 9,
+   "n_retained": 89,
+   "reason": "the flat-COC values at the shears that bound the intervals 4-5 and 5-6 Pa; separate protocols in observations.py, one per shear",
+   "retained_protocol_shears_Pa": [
+    1.4,
+    4.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "equivalent_intervals": [
+    [
+     "4-5",
+     "5-6"
+    ]
+   ],
+   "intervals": {
+    "1.4-4": {
+     "chi2": 83.2561,
+     "dchi2": 0.0,
+     "weight": 0.9983,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 83.2561,
+      "from_": "fresh start 118 + grid polish",
+      "fresh_best": 83.4362,
+      "fresh_polished": [
+       83.4362,
+       83.646,
+       83.7281,
+       83.7489,
+       85.6473,
+       90.8803,
+       94.7298,
+       99.9809
+      ],
+      "stage1_quantiles_5_25_50": [
+       96.4643,
+       123.019,
+       169.025
+      ],
+      "cross_seeded": 94.5476,
+      "grid_polish_history": [
+       83.4362,
+       83.2579,
+       83.2561
+      ]
+     },
+     "target_full_fit_point": 90.0723,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 83.2846
+     },
+     "left_out_rms_z": 3.61159,
+     "left_out_passed": false,
+     "left_out_z": [
+      0.0,
+      -1.80097,
+      4.07336,
+      5.30859,
+      -0.678307,
+      5.59835,
+      5.74694,
+      1.70223,
+      1.28404
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.79548e-06,
+      "kappa": 999993.0,
+      "t_p": 2.23949,
+      "k_f": 0.472114,
+      "J_star": 3.9,
+      "t_J": 2.66209,
+      "k_s": 0.396034,
+      "lg_eps": -15.032,
+      "theta_A": 21.8661,
+      "theta_C": 80.7524,
+      "AR_0": 1.83502,
+      "gamma": 1.57206,
+      "k_l": 0.0539611,
+      "L": 5.61448,
+      "Delta_g": 2.07184,
+      "k_r": 0.121756,
+      "k_t": 0.0119134,
+      "f_coc": 0.11565,
+      "D_c": 0.3,
+      "tau_x": 2.7
+     }
+    },
+    "4-5": {
+     "chi2": 98.4494,
+     "dchi2": 15.1933,
+     "weight": 0.000849719,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 98.4494,
+      "from_": "cross-seed seed 0 + grid polish",
+      "fresh_best": 98.9511,
+      "fresh_polished": [
+       98.9511,
+       99.6471,
+       99.7829,
+       100.537,
+       100.879,
+       102.723,
+       103.384,
+       134.908
+      ],
+      "stage1_quantiles_5_25_50": [
+       103.592,
+       137.611,
+       225.802
+      ],
+      "cross_seeded": 98.8369,
+      "grid_polish_history": [
+       98.8369,
+       98.4967,
+       98.4525,
+       98.4494
+      ]
+     },
+     "target_full_fit_point": 103.259,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 98.4808
+     },
+     "left_out_rms_z": 3.46906,
+     "left_out_passed": false,
+     "left_out_z": [
+      0.0,
+      -1.80097,
+      1.32758,
+      5.30859,
+      -0.678307,
+      5.60002,
+      6.19101,
+      1.82126,
+      1.28703
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.82602e-06,
+      "kappa": 996834.0,
+      "t_p": 2.24681,
+      "k_f": 0.600733,
+      "J_star": 4.4,
+      "t_J": 2.84202,
+      "k_s": 0.38721,
+      "lg_eps": -4.11036,
+      "theta_A": 22.1659,
+      "theta_C": 80.7318,
+      "AR_0": 1.83506,
+      "gamma": 1.57378,
+      "k_l": 0.0545866,
+      "L": 5.65396,
+      "Delta_g": 2.03892,
+      "k_r": 0.150785,
+      "k_t": 0.0117116,
+      "f_coc": 0.11558,
+      "D_c": 0.25,
+      "tau_x": 4.5
+     }
+    },
+    "5-6": {
+     "chi2": 98.4494,
+     "dchi2": 15.1933,
+     "weight": 0.000849719,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 98.4494,
+      "from_": "cross-seed seed 0 + grid polish",
+      "fresh_best": 99.0789,
+      "fresh_polished": [
+       99.0789,
+       99.3086,
+       99.6305,
+       100.254,
+       100.636,
+       102.339,
+       117.958,
+       133.364
+      ],
+      "stage1_quantiles_5_25_50": [
+       117.177,
+       136.811,
+       184.319
+      ],
+      "cross_seeded": 98.8369,
+      "grid_polish_history": [
+       98.8369,
+       98.4967,
+       98.4525,
+       98.4494
+      ]
+     },
+     "target_full_fit_point": 104.571,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 98.4858
+     },
+     "left_out_rms_z": 3.22327,
+     "left_out_passed": false,
+     "left_out_z": [
+      0.0,
+      -1.80097,
+      1.32758,
+      5.30859,
+      -0.678307,
+      4.06888,
+      6.19101,
+      1.82126,
+      1.28703
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.82602e-06,
+      "kappa": 996834.0,
+      "t_p": 2.24681,
+      "k_f": 0.600733,
+      "J_star": 4.4,
+      "t_J": 2.84202,
+      "k_s": 0.38721,
+      "lg_eps": -4.11036,
+      "theta_A": 22.1659,
+      "theta_C": 80.7318,
+      "AR_0": 1.83506,
+      "gamma": 1.57378,
+      "k_l": 0.0545866,
+      "L": 5.65396,
+      "Delta_g": 2.03892,
+      "k_r": 0.150785,
+      "k_t": 0.0117116,
+      "f_coc": 0.11558,
+      "D_c": 0.25,
+      "tau_x": 5.5
+     }
+    },
+    "6-8": {
+     "chi2": 119.389,
+     "dchi2": 36.1329,
+     "weight": 3.72521e-07,
+     "chi2_source": "own refit",
+     "own_refit": {
+      "chi2": 119.389,
+      "from_": "cross-seed seed 1 + grid polish",
+      "fresh_best": 119.389,
+      "fresh_polished": [
+       119.389,
+       119.398,
+       119.462,
+       119.58,
+       120.415,
+       121.763,
+       122.537,
+       126.321
+      ],
+      "stage1_quantiles_5_25_50": [
+       122.502,
+       157.772,
+       238.766
+      ],
+      "cross_seeded": 119.389,
+      "grid_polish_history": [
+       119.389,
+       119.389
+      ]
+     },
+     "target_full_fit_point": 123.242,
+     "converged": true,
+     "seeded_check": {
+      "label": "refit seeded from the full fit's best point of this interval (convergence check only; not used in the interval choice or the weights)",
+      "chi2": 119.389
+     },
+     "left_out_rms_z": 2.96607,
+     "left_out_passed": false,
+     "left_out_z": [
+      0.0,
+      -1.80097,
+      1.33544,
+      5.30859,
+      -0.678307,
+      4.07326,
+      4.96911,
+      1.45358,
+      -1.45388
+     ],
+     "static_flat_prediction": 45.0,
+     "theta": {
+      "k_a": 6.81284e-06,
+      "kappa": 1000000.0,
+      "t_p": 2.24946,
+      "k_f": 24.0,
+      "J_star": 6.47429,
+      "t_J": 1.41355,
+      "k_s": 0.377577,
+      "lg_eps": -4.33188,
+      "theta_A": 22.3961,
+      "theta_C": 80.7313,
+      "AR_0": 1.83564,
+      "gamma": 1.5749,
+      "k_l": 0.0526408,
+      "L": 5.53036,
+      "Delta_g": 2.141,
+      "k_r": 0.070313,
+      "k_t": 0.0122152,
+      "f_coc": 0.115541,
+      "D_c": 0.85,
+      "tau_x": 7.0
+     }
+    }
+   },
+   "best_interval": "1.4-4",
+   "best_interval_class": [
+    "1.4-4"
+   ],
+   "chi2_best": 83.2561,
+   "temperature": 1.24263,
+   "weights": {
+    "1.4-4": 0.9983,
+    "4-5": 0.000849719,
+    "5-6": 0.000849719,
+    "6-8": 3.72521e-07
+   },
+   "weight_switch_interval": 0.000849719,
+   "best_is_5_6": false,
+   "rms_z_best": 3.61159,
+   "rms_z_5_6": 3.22327,
+   "passed_best": false,
+   "passed_5_6": false,
+   "converged_5_6": true,
+   "all_converged": true,
+   "per_protocol_cost_vs_best": {
+    "4-5": [
+     {
+      "protocol": "rob14_coc_par_4",
+      "dchi2": 15.5655
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.953578
+     },
+     {
+      "protocol": "rob14_coc_flat_8",
+      "dchi2": 0.595993
+     },
+     {
+      "protocol": "rob14_coc_par_10",
+      "dchi2": 0.525088
+     }
+    ],
+    "5-6": [
+     {
+      "protocol": "rob14_coc_par_4",
+      "dchi2": 15.5655
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 0.953578
+     },
+     {
+      "protocol": "rob14_coc_flat_8",
+      "dchi2": 0.595993
+     },
+     {
+      "protocol": "rob14_coc_par_10",
+      "dchi2": 0.525088
+     }
+    ],
+    "6-8": [
+     {
+      "protocol": "rob14_coc_par_6",
+      "dchi2": 21.0539
+     },
+     {
+      "protocol": "rob14_coc_par_4",
+      "dchi2": 15.296
+     },
+     {
+      "protocol": "rob14_coc_par_1.4",
+      "dchi2": 1.70497
+     },
+     {
+      "protocol": "rob14_coc_par_10",
+      "dchi2": 0.757245
+     }
+    ]
+   },
+   "f_coc": {
+    "best": {
+     "f_coc_at_refit": 0.11565,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 331.501,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 3.44202,
+     "left_out_rms_z_max": 9.82122,
+     "f_coc_at_min_rms_z": 0.001,
+     "left_out_rms_z_min_max_half_grid": [
+      3.44202,
+      9.82122
+     ],
+     "passes_for_some_f_coc": false,
+     "passes_for_every_f_coc": false
+    },
+    "switch_interval": {
+     "f_coc_at_refit": 0.11558,
+     "grid": [
+      0.001,
+      1000.0,
+      121
+     ],
+     "max_abs_dchi2_retained": 330.754,
+     "f_coc_constrained_by_retained_data": true,
+     "left_out_rms_z_min": 3.12326,
+     "left_out_rms_z_max": 6.80739,
+     "f_coc_at_min_rms_z": 0.125893,
+     "left_out_rms_z_min_max_half_grid": [
+      3.12326,
+      6.80739
+     ],
+     "passes_for_some_f_coc": false,
+     "passes_for_every_f_coc": false
+    }
+   },
+   "retained_coc_protocols_under_flow": [
+    "rob14_coc_flat_1.4",
+    "rob14_coc_flat_8",
+    "rob14_coc_par_1.4",
+    "rob14_coc_par_10",
+    "rob14_coc_par_4",
+    "rob14_coc_par_6",
+    "rob14_coc_par_8",
+    "rob14_coc_perp_10"
+   ],
+   "n_starts": 120,
+   "seed": 41700,
+   "seconds": 404.946
+  }
+ },
+ "complete": true,
+ "summary": [
+  {
+   "group": "gradual drop (Fig. S5)",
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "best_is_5_6": true,
+   "weight_5_6": 0.786341,
+   "dchi2": {
+    "1.4-4": 9.87594,
+    "4-5": 19.1668,
+    "5-6": 0.0,
+    "6-8": 23.0377
+   },
+   "rms_z_best": 1.48155,
+   "rms_z_5_6": 1.48155,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "f_coc_constrained": true
+  },
+  {
+   "group": "abrupt drop (Fig. 4k,l)",
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "best_is_5_6": true,
+   "weight_5_6": 0.867463,
+   "dchi2": {
+    "1.4-4": 9.90795,
+    "4-5": 19.1615,
+    "5-6": 0.0,
+    "6-8": 23.1914
+   },
+   "rms_z_best": 1.20948,
+   "rms_z_5_6": 1.20948,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "f_coc_constrained": true
+  },
+  {
+   "group": "abrupt rise from aligned (Fig. 4g,h)",
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "best_is_5_6": true,
+   "weight_5_6": 0.901966,
+   "dchi2": {
+    "1.4-4": 10.6991,
+    "4-5": 19.2324,
+    "5-6": 0.0,
+    "6-8": 23.6588
+   },
+   "rms_z_best": 1.44365,
+   "rms_z_5_6": 1.44365,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "f_coc_constrained": true
+  },
+  {
+   "group": "PP1 during the drop (Fig. 4l)",
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "best_is_5_6": true,
+   "weight_5_6": 0.89617,
+   "dchi2": {
+    "1.4-4": 10.4884,
+    "4-5": 19.1729,
+    "5-6": 0.0,
+    "6-8": 23.0901
+   },
+   "rms_z_best": 1.0845,
+   "rms_z_5_6": 1.0845,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "f_coc_constrained": true
+  },
+  {
+   "group": "drop after 8 Pa, flat (Wu Fig. 5)",
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "best_is_5_6": true,
+   "weight_5_6": 0.902634,
+   "dchi2": {
+    "1.4-4": 10.8227,
+    "4-5": 19.2037,
+    "5-6": 0.0,
+    "6-8": 23.9286
+   },
+   "rms_z_best": 1.04902,
+   "rms_z_5_6": 1.04902,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "f_coc_constrained": true
+  },
+  {
+   "group": "perpendicular gratings at 10 Pa",
+   "best_interval": "5-6",
+   "best_interval_class": [
+    "5-6"
+   ],
+   "best_is_5_6": true,
+   "weight_5_6": 0.891003,
+   "dchi2": {
+    "1.4-4": 10.4671,
+    "4-5": 19.1806,
+    "5-6": 0.0,
+    "6-8": 23.3473
+   },
+   "rms_z_best": 0.375777,
+   "rms_z_5_6": 0.375777,
+   "passed_best": true,
+   "passed_5_6": true,
+   "converged_5_6": true,
+   "all_converged": true,
+   "f_coc_constrained": true
+  },
+  {
+   "group": "flat COC, every shear under flow (Robotti Figs. 6-8)",
+   "best_interval": "1.4-4",
+   "best_interval_class": [
+    "1.4-4"
+   ],
+   "best_is_5_6": false,
+   "weight_5_6": 0.000710871,
+   "dchi2": {
+    "1.4-4": 0.0,
+    "4-5": 13.7154,
+    "5-6": 13.7154,
+    "6-8": 36.9151
+   },
+   "rms_z_best": 3.01906,
+   "rms_z_5_6": 3.53383,
+   "passed_best": false,
+   "passed_5_6": false,
+   "converged_5_6": true,
+   "all_converged": true,
+   "f_coc_constrained": false
+  },
+  {
+   "group": "flat COC at 4, 5 and 6 Pa",
+   "best_interval": "1.4-4",
+   "best_interval_class": [
+    "1.4-4"
+   ],
+   "best_is_5_6": false,
+   "weight_5_6": 0.000849719,
+   "dchi2": {
+    "1.4-4": 0.0,
+    "4-5": 15.1933,
+    "5-6": 15.1933,
+    "6-8": 36.1329
+   },
+   "rms_z_best": 3.61159,
+   "rms_z_5_6": 3.22327,
+   "passed_best": false,
+   "passed_5_6": false,
+   "converged_5_6": true,
+   "all_converged": true,
+   "f_coc_constrained": true
+  }
+ ],
+ "seconds": 3199.44
+}

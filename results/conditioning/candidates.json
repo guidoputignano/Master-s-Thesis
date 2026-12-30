@@ -1,0 +1,2641 @@
+{
+ "about": "Supplementary Table S3 (candidate model structures). 'footing' and 'rows' are the table as computed, unchanged, except that rows a, b and c also carry their stored optimum 'x' and its source 'x_source' (the other rows already held 'x'). 'refit_seeds' are the earlier optima from which candidates/fit_row.py starts its seeded polish; 'footing_sigma' the sigmas of the footing as stored with the table. Code: candidates/ (README.md); forward check: python -m candidates.check.",
+ "footing": {
+  "data": "98 training values, clean sigmas (wf3/obs-audit/obs_clean.py, via the frozen package copy pkg/ of commit 8406586)",
+  "priors": "none",
+  "reading": "state at the observation time",
+  "numerics": "m sub-steps per 5-min record (fine.py), m stated per row, chi2 change on doubling < 0.5 required",
+  "BIC": "chi2 + k ln 98 (ln 98 = 4.5850)",
+  "AIC": "chi2 + 2k",
+  "heldout": "Wu 2021 Fig. 5 breath figures, 4 values, never fitted, rms z",
+  "leave_out": "rms z of the left-out values <= 2 counts as a pass (selection.md section 1)"
+ },
+ "rows": [
+  {
+   "id": "a",
+   "name": "Selected model (backward, fixes F1-F6)",
+   "short": "selected",
+   "states": "7 (A, C, X, pi, tau_h, D, R; N = 1-A-C-X)",
+   "n_states": 7,
+   "chi2": 123.48280635848111,
+   "k": 22,
+   "AIC": 167.48280635848113,
+   "BIC": 224.3520908892337,
+   "heldout_rms_z": 3.670829679205581,
+   "heldout_z": [
+    -6.128610868781017,
+    -3.8358557330252903,
+    -0.14466922438335444,
+    1.2670329770525786
+   ],
+   "leave_out": "6/6",
+   "leave_out_detail": {
+    "gradual drop (Fig. S5)": {
+     "rms": 1.45454549718959,
+     "converged": true
+    },
+    "abrupt drop (Fig. 4k,l)": {
+     "rms": 1.1081689673376365,
+     "converged": true
+    },
+    "abrupt rise from aligned (Fig. 4g,h)": {
+     "rms": 1.398051196689965,
+     "converged": true
+    },
+    "PP1 during the drop (Fig. 4l)": {
+     "rms": 1.0834466239566396,
+     "converged": true
+    },
+    "drop after 8 Pa, flat (Wu Fig. 5)": {
+     "rms": 0.940045919204019,
+     "converged": true
+    },
+    "perpendicular gratings at 10 Pa": {
+     "rms": 0.37175862577141805,
+     "converged": true,
+     "note": "seeded refit (out_s6b.json)"
+    }
+   },
+   "hand_set": 0,
+   "hand_set_detail": "none (selection.md section 6; f_o 0.58 is measured and used on the test only)",
+   "numerics": {
+    "m": 2,
+    "chi2_by_m": {
+     "1": 123.54044842107969,
+     "2": 123.48280635848111,
+     "4": 123.57071153807203,
+     "8": 123.64551938423845,
+     "32": 123.71537841868631
+    },
+    "delta_doubling": 0.08790517959091915,
+    "converged": true,
+    "reading": "state at the observation time"
+   },
+   "starts": {
+    "n_fresh": 60,
+    "note": "fresh-start check out_s9.json, best 123.50 against 123.39 at m = 1, 2 of 8 polished within 1; the reported optimum is the seeded refit of out_s8.json"
+   },
+   "structure": "Step switch along/across between 5 and 6 Pa; cooperative ordering N to A or C with a first-order lag of the across drive; fast collapse of opposed order while the junction transient J = |tau - tau_h| exceeds J* (PP1 holds J = 0) and slow autocatalytic collapse k_s (eps + X) into a separate disordered state X; excess-shear damage of cells not ordered as demanded, limit raised on gratings; threshold contact guidance of X on gratings; stripping above the limit and cell loss per collapse",
+   "basis": "Four domain types and switching memory from Stefopoulos 2022 (doi 10.1002/advs.202102148, Figs. 4, S5); cooperative ordering of a nematic in an aligning field (Ruider 2025, doi 10.1038/s41567-025-03014-4); set-point turnover (Kaunas and Hsu 2009, doi 10.1016/j.jtbi.2008.11.024); autocatalytic two-step collapse (Watzky and Finke 1997, doi 10.1021/ja9705102); threshold-linear excess shear (Partheniades 1965, doi 10.1061/JYCEAJ.0001165); gratings and damage limits (Robotti 2014, doi 10.1016/j.biomaterials.2014.06.046)",
+   "sources": {
+    "numbers": "wf3/select/out_s8.json ['final'] (chi2, k, AIC, BIC, chi2_by_m, heldout)",
+    "leave_out": "wf3/select/out_s6.json (rms per group), out_s6b.json ['left_out_rms']",
+    "starts": "wf3/select/out_s9.json",
+    "basis": "wf3/select/selection.md sections 3-6; wf2/rooted-model/results/provenance.json"
+   },
+   "flags": [
+    "leave-out of the perpendicular-grating group converged only from a seeded refit (out_s6b.json)"
+   ],
+   "run_here": false,
+   "knife_1pct": {
+    "max_abs_dchi2": 1.717533098968616,
+    "source": "wf3/select/out_s8.json ['final']['max_abs_dchi2_1pct']"
+   },
+   "thresholds": {
+    "note": "P7 enforced in the fit by a penalty residual (selection.md F3); J* of row a sits on the 1.00 % margin",
+    "source": "wf3/select/selection.md"
+   },
+   "dBIC_vs_a": 0.0,
+   "x": {
+    "k_a": 6.811691539142973e-06,
+    "kappa": 999954.208191456,
+    "t_p": 2.2605389081596097,
+    "k_f": 0.4904059871924245,
+    "J_s": 4.096418022423668,
+    "t_J": 3.2001356054963885,
+    "k_s": 0.38213092869538834,
+    "lg_eps": -4.057163429570577,
+    "th_a": 22.06284428924671,
+    "th_c": 80.70751833807196,
+    "ar_n": 1.8345960259786729,
+    "g": 1.5740624806005472,
+    "k_l": 0.3607300247516007,
+    "lim_coc": 4.76997570436951,
+    "d_grat": 2.8168205814337823,
+    "k_r": 0.13396650446976838,
+    "k_t": 0.07762469148833716,
+    "f_coc": 0.12223942684424423,
+    "D_c": 0.3497470680248849
+   },
+   "x_source": "selection step S8 (out_s8.json ['final']['x']): names of the selection step (row_ab.SELECT_TO_PACKAGE); k_l and k_t per 8 Pa of excess shear; tau_x held at 5.5 Pa (the 5-6 Pa interval)"
+  },
+  {
+   "id": "b",
+   "name": "Selected model with a tanh switch (S3)",
+   "short": "selected, tanh switch",
+   "states": "7 (as a)",
+   "n_states": 7,
+   "chi2": 121.42770986572994,
+   "k": 23,
+   "AIC": 167.42770986572992,
+   "BIC": 226.88196187515308,
+   "heldout_rms_z": 3.6673756147824945,
+   "heldout_z": [
+    -6.128822024660001,
+    -3.823527486656395,
+    -0.15574410211963807,
+    1.2619419650227912
+   ],
+   "leave_out": "not run",
+   "leave_out_detail": null,
+   "hand_set": 0,
+   "hand_set_detail": "none; the width w_x is fitted but fails P1 (Delta chi2 2.95 < 4.585, selection.md F6)",
+   "numerics": {
+    "m": 2,
+    "chi2_by_m": {
+     "1": 121.48368883118225,
+     "2": 121.42770986572994,
+     "4": 121.49147810321402,
+     "8": 121.5482651146178,
+     "32": 121.6023020316423
+    },
+    "delta_doubling": 0.06376823748408356,
+    "converged": true,
+    "reading": "state at the observation time"
+   },
+   "starts": {
+    "n_fresh": 60,
+    "n_seeds": 5,
+    "best_from_fresh": false,
+    "best_fresh_polished": 137.59154871963236,
+    "n_fresh_within_1": 0
+   },
+   "structure": "As (a) with the step switch replaced by tanh((tau_x - tau)/w_x), one more fitted parameter",
+   "basis": "As (a); the smooth switch spreads the switch shear over the population",
+   "sources": {
+    "numbers": "wf3/select/out_s3.json ['final']",
+    "starts": "wf3/select/out_s3.json (n_fresh, n_seeds, polished_from_fresh, best_from_fresh)"
+   },
+   "flags": [
+    "optimum reached only from seeds; best of 60 fresh starts after polish is 137.59 (out_s3.json ['polished_from_fresh'])",
+    "leave-out not run"
+   ],
+   "run_here": false,
+   "knife_1pct": {
+    "max_abs_dchi2": 1.7176568136796533,
+    "source": "wf3/select/out_s3.json ['final']['max_abs_dchi2_1pct']"
+   },
+   "thresholds": {
+    "note": "P7 enforced in the fit by a penalty residual (selection.md F3); J* of row a sits on the 1.00 % margin",
+    "source": "wf3/select/selection.md"
+   },
+   "dBIC_vs_a": 2.5298709859193877,
+   "x": {
+    "k_a": 2.5907628477789892e-05,
+    "kappa": 234805.37594038545,
+    "t_p": 2.2173275486069013,
+    "tau_x": 5.86125618956092,
+    "w_x": 0.1441309094469464,
+    "k_f": 0.4869847040704068,
+    "J_s": 4.092029275353749,
+    "t_J": 3.1800970844446734,
+    "k_s": 0.3864718261570275,
+    "lg_eps": -4.102122523299394,
+    "th_a": 22.091542871966485,
+    "th_c": 80.71132484921868,
+    "ar_n": 1.8352297268839646,
+    "g": 1.5736510061060578,
+    "k_l": 0.3601966193305178,
+    "lim_coc": 4.768337650774736,
+    "d_grat": 2.8175793500230943,
+    "k_r": 0.13388842542472498,
+    "k_t": 0.07758536363778727,
+    "f_coc": 0.12335298872153293,
+    "D_c": 0.35
+   },
+   "x_source": "selection step S3 (out_s3.json ['final']['x']): names of the selection step (row_ab.SELECT_TO_PACKAGE); k_l and k_t per 8 Pa of excess shear"
+  },
+  {
+   "id": "c",
+   "name": "Forward-selection candidate (converged-step refit)",
+   "short": "forward",
+   "states": "7 (A, C, X, pi, J, D, R; N = 1-A-C-X)",
+   "n_states": 7,
+   "chi2": 159.42198002544114,
+   "k": 24,
+   "AIC": 207.42198002544114,
+   "BIC": 269.4611995135349,
+   "heldout_rms_z": 3.1645443756936955,
+   "heldout_z": [
+    -4.767070798589253,
+    -3.972827642028253,
+    -0.20006292241345558,
+    1.2284200332083637
+   ],
+   "leave_out": "4/6 at the 5-min step; at converged numerics 2 of the 3 groups rerun fail",
+   "leave_out_detail": {
+    "coarse_builder": {
+     "gradual drop (Fig. S5)": {
+      "rms": 3.618051523199214,
+      "converged": false,
+      "passed": false
+     },
+     "abrupt drop (Fig. 4k,l)": {
+      "rms": 1.920973627599641,
+      "converged": true,
+      "passed": true
+     },
+     "abrupt rise from aligned (Fig. 4g,h)": {
+      "rms": 0.8358074433436398,
+      "converged": true,
+      "passed": true
+     },
+     "PP1 during the drop (Fig. 4l)": {
+      "rms": 1.1915767776764175,
+      "converged": true,
+      "passed": true
+     },
+     "drop after 8 Pa, flat (Wu Fig. 5)": {
+      "rms": 1.3846521322853649,
+      "converged": true,
+      "passed": true
+     },
+     "perpendicular gratings at 10 Pa": {
+      "rms": 3.8211431568482688,
+      "converged": true,
+      "passed": false
+     }
+    },
+    "converged_numerics": {
+     "abrupt drop (Fig. 4k,l)": {
+      "rms": 1.4313908124779922,
+      "converged": false
+     },
+     "perpendicular gratings at 10 Pa": {
+      "rms": 3.841516691658087,
+      "converged": true
+     },
+     "gradual drop (Fig. S5)": {
+      "rms": 3.4496070045928477,
+      "converged": true
+     }
+    }
+   },
+   "hand_set": 0,
+   "hand_set_detail": "none (selection.md table); J* sits on the 1 % P7 margin",
+   "numerics": {
+    "m": 16,
+    "chi2_by_m": {
+     "8": 159.53847466904946,
+     "16": 159.42198002544114,
+     "32": 159.4430118698782,
+     "64": 159.47387359226292
+    },
+    "delta_doubling": 0.02103184443706141,
+    "converged": true,
+    "reading": "state at the observation time (verifier timing 'nominal')",
+    "ode_check": 159.51848906832592
+   },
+   "starts": {
+    "n_fresh": 41,
+    "n_polished": 6,
+    "fresh_polished": [
+     159.42198002544114,
+     159.4219807651849,
+     159.42198196433998,
+     159.42198683180294,
+     159.42198877096106,
+     159.42212093470593
+    ],
+    "note": "default start plus 40 LHS screened at m = 4, best 6 polished at m = 16 (v8_fine.py); all 6 within 0.001 of the best; seeded polish from the builder optimum gives the same value"
+   },
+   "structure": "14 terms chosen by forward selection (BIC); switch in 1.4-4 Pa; ordering with recruitment and a lag of the across drive, slower on COC; fast collapse by the junction transient (PP1 blocks it); autocatalytic slow collapse into a separate disordered state; excess-shear damage with a higher limit on gratings; contact guidance at rate k_cg D; stripping above tau_t; loss from damaged junctions; own elongation of across domains and own angle on gratings",
+   "basis": "Same menu of literature forms as model L (wf2/rooted-model/results/provenance.json); each term entered only by a BIC gain on the clean data",
+   "sources": {
+    "numbers": "wf3/verify-forward/results/v8_fine.json (chi2_fine_refit, k, heldout_fine, fresh_fine_polished, chi2_fine_x_ode_nominal)",
+    "convergence": "out/fwd_check.json (m8 to m64, run here)",
+    "leave_out": "wf3/verify-forward/results/summary.json ['leaveout_m1'], ['leaveout_fine']",
+    "structure": "wf3/build-forward/report.txt"
+   },
+   "flags": [
+    "leave-out 4/6 only at the unconverged 5-min step; at converged numerics gradual (3.45) and perpendicular (3.84) fail and abrupt (1.43) passes without converging; the other 3 groups not rerun"
+   ],
+   "run_here": false,
+   "knife_1pct": {
+    "max_abs_dchi2": 1.7458972303982705,
+    "argmax": "lim",
+    "chi2_at_scan": 159.42198002544114,
+    "source": "wf4/alt-models/out/p7_scan.json ['forward'] (run here)"
+   },
+   "thresholds": {
+    "hard": [
+     {
+      "threshold": "lim (limit)",
+      "value": 4.787350476010664,
+      "nearest": 5.0,
+      "rel_distance": 0.042529904797867245,
+      "below_1pct": false
+     },
+     {
+      "threshold": "lim + d_grat (grating limit)",
+      "value": 7.673610088224631,
+      "nearest": 8.0,
+      "rel_distance": 0.0407987389719211,
+      "below_1pct": false
+     },
+     {
+      "threshold": "tau_t (stripping)",
+      "value": 4.130419244763877,
+      "nearest": 4.0,
+      "rel_distance": 0.03260481119096914,
+      "below_1pct": false
+     }
+    ],
+    "smooth": "step switch placed in the interval 1.4-4 Pa",
+    "any_below_1pct": false,
+    "source": "wf4/alt-models/out/thresholds.json ['forward'] (run here)"
+   },
+   "dBIC_vs_a": 45.1091086243012,
+   "x": {
+    "k_o": 0.0034311946851888894,
+    "th_a": 23.651932879319368,
+    "th_c": 80.08883331519976,
+    "ar_n": 1.8329949310143452,
+    "g": 1.0685404783262162,
+    "a_g": 0.9223825187737676,
+    "k_l": 0.04601566814205054,
+    "lim": 4.787350476010664,
+    "f_coc": 0.01729846754517056,
+    "t_J": 0.5531426296134605,
+    "k_f": 0.5987568251336187,
+    "k_t": 0.00318194232354781,
+    "tau_t": 4.130419244763877,
+    "d_grat": 2.886259612213968,
+    "kappa": 999.9999314271721,
+    "k_cg": 0.5833984970685687,
+    "t_p": 1.9937244828801508,
+    "k_d": 0.03175533753041024,
+    "k_s": 0.4164324049832169,
+    "lg_eps": -4.111475205638146,
+    "g_c": 1.5033726065445292,
+    "th_ag": 14.569896001582222,
+    "u_J": 5.418032400570669e-13
+   },
+   "x_source": "forward verification step V8 (v8_fine.json ['x_fine']): names of row_c.SUPER"
+  },
+  {
+   "id": "d",
+   "name": "Merged candidate, no separate disordered state",
+   "short": "merged",
+   "states": "6 (A, C, pi, tau_h, D, R; U = 1-A-C)",
+   "n_states": 6,
+   "chi2": 183.98242989623554,
+   "k": 25,
+   "AIC": 233.98242989623554,
+   "BIC": 298.6066168629999,
+   "heldout_rms_z": 10.240538747178524,
+   "heldout_z": [
+    -18.747056021321253,
+    -8.13862081730153,
+    -0.03320874629855571,
+    1.335729850926771
+   ],
+   "leave_out": "3/6 at the 5-min step",
+   "leave_out_detail": {
+    "gradual drop (Fig. S5)": {
+     "rms": 1.6358998054995066,
+     "converged": true,
+     "passed": true
+    },
+    "abrupt drop (Fig. 4k,l)": {
+     "rms": 3.7040609086913356,
+     "converged": true,
+     "passed": false
+    },
+    "abrupt rise from aligned (Fig. 4g,h)": {
+     "rms": 1.0209524810415973,
+     "converged": false,
+     "passed": true
+    },
+    "PP1 during the drop (Fig. 4l)": {
+     "rms": 0.8441581644154901,
+     "converged": true,
+     "passed": true
+    },
+    "drop after 8 Pa, flat (Wu Fig. 5)": {
+     "rms": 2.269136653510499,
+     "converged": true,
+     "passed": false
+    },
+    "perpendicular gratings at 10 Pa": {
+     "rms": 2.231287422870892,
+     "converged": true,
+     "passed": false
+    }
+   },
+   "hand_set": 0,
+   "hand_set_detail": "none (merged_model.py header, every parameter fitted or switched off)",
+   "numerics": {
+    "m": 16,
+    "m_screen": 4,
+    "m_polish": 8,
+    "chi2_by_m": {
+     "8": 184.02178337192152,
+     "16": 183.98242989623554,
+     "32": 183.98126211772734
+    },
+    "delta_doubling": -0.0011677785082042647,
+    "converged": true,
+    "reading": "state at the observation time"
+   },
+   "starts": {
+    "n_fresh": 41,
+    "n_polished_per_run": [
+     6
+    ],
+    "screen_nfev": [
+     300
+    ],
+    "fresh_polished": [
+     184.2096912632824,
+     184.30168796496537,
+     184.31328681456552,
+     184.56700909657005,
+     193.57147489187085,
+     200.51968637893594
+    ],
+    "best_fresh": 184.2096912632824,
+    "best_origin": "seed: build-merged m_full_fit.json final optimum (5-min step, end reading)",
+    "n_fresh_polished_within_1": 4,
+    "seed": {
+     "label": "build-merged m_full_fit.json final optimum (5-min step, end reading)",
+     "chi2_at_seed_on_this_footing": 188.30955033424698,
+     "chi2_seed_polished": 183.98242989623554
+    }
+   },
+   "at_bounds": [
+    "pi_grat"
+   ],
+   "x": {
+    "tau_x": 5.833112297111156,
+    "k_a": 0.028157425463590662,
+    "kappa": 72.65088233509073,
+    "t_p": 1.7753340073199806,
+    "D_c": 0.49003637631055785,
+    "t_J": 3.5584992026629125,
+    "k_f": 0.10119420980622455,
+    "delta": 17.4713303595477,
+    "k_h": 0.02950401119262177,
+    "k_l": 1.0703104151462994,
+    "lim_coc": 5.55321986989034,
+    "d_grat": 2.8000600812307326,
+    "w_l": 0.4078595080576278,
+    "pi_grat": 8.286307897181011e-11,
+    "a_grat": 0.9893042387591376,
+    "k_cg": 0.33926762107580466,
+    "f_coc": 0.12906413204804185,
+    "k_r": 3.109671200745145,
+    "k_d": 0.016892677051679874,
+    "k_t": 0.027633103840266706,
+    "tau_t": 3.9986253022101415,
+    "th_a": 22.103365364590946,
+    "th_c": 80.92288157759464,
+    "g": 1.5856166581188915,
+    "ar_n": 1.8159788555053966
+   },
+   "structure": "Native and disordered cells pooled in one unordered fraction U; switch 5-6 Pa; ordering U to A or C with recruitment and the across lag, gated by connectivity (threshold D_c); fast collapse at k_f (J - J*)+; damage per order lost, healing, smooth excess-shear damage (spread w_l) with a grating rise; contact guidance; loss per collapse, from damaged junctions and by stripping above tau_t",
+   "basis": "Ordering needs intact cell-cell junctions (X et al. 2024, J Cell Sci 137 jcs262348, doi 10.1242/jcs.262348); limits spread over the population (Decave 2002, doi 10.1016/s0006-3495(02)75583-5); other terms as model L",
+   "sources": {
+    "numbers": "wf4/alt-models/out/merged.json (run here)",
+    "leave_out": "wf3/build-merged/results/m_leaveout.json (5-min step, end-of-step reading; not rerun here)"
+   },
+   "flags": [
+    "failed P7 as built (Delta chi2 14.06 for a 1 % change; tau_t 0.005 % from 4 Pa, wf3/build-merged/report.txt)",
+    "leave-out only at the old numerics, one passing group not converged",
+    "hard threshold within 1 % of a protocol shear (P7 asks for 1 %), tau_t (stripping) 3.9986 Pa, 0.034 % from 4 Pa"
+   ],
+   "run_here": true,
+   "knife_1pct": {
+    "max_abs_dchi2": 1.6907228391499132,
+    "argmax": "th_c",
+    "chi2_at_scan": 183.98242989623554,
+    "source": "wf4/alt-models/out/p7_scan.json ['merged'] (run here)"
+   },
+   "thresholds": {
+    "hard": [
+     {
+      "threshold": "tau_x (step switch)",
+      "value": 5.833112297111156,
+      "nearest": 6.0,
+      "rel_distance": 0.02781461714814067,
+      "below_1pct": false
+     },
+     {
+      "threshold": "tau_t (stripping)",
+      "value": 3.9986253022101415,
+      "nearest": 4.0,
+      "rel_distance": 0.00034367444746463693,
+      "below_1pct": true
+     }
+    ],
+    "smooth": "damage limits spread by w_l",
+    "any_below_1pct": true,
+    "source": "wf4/alt-models/out/thresholds.json ['merged'] (run here)"
+   },
+   "dBIC_vs_a": 74.25452597376619
+  },
+  {
+   "id": "e1",
+   "name": "Model L as delivered (10 hand-set constants)",
+   "short": "model L",
+   "states": "7 (A, C, X, pi, tau_h, D, R; N = 1-A-C-X)",
+   "n_states": 7,
+   "chi2": 145.84444521154794,
+   "k": 17,
+   "AIC": 179.84444521154794,
+   "BIC": 223.78889234894768,
+   "heldout_rms_z": 2.81545934737017,
+   "heldout_z": [
+    -4.479923745325671,
+    -2.983930348540804,
+    -0.328542165568064,
+    1.6204160895722057
+   ],
+   "leave_out": "not run",
+   "leave_out_detail": null,
+   "hand_set": 10,
+   "hand_set_detail": "t_pc 1.86 h, t_J 1 h, J* 3.45 Pa, w_J 0.03, tau50 0.51 Pa, n_act 4.5, k_h 1/12 per h, z 6, b_topo 0, lim_si 14 Pa (wf2/rooted-model report); also held at published or rule values, the Debye switch of Stefopoulos Eq. 2, tau_t 4 Pa, ar_n 1.85, f_coc 0, a_grat 1, pi_grat 0 (refs.json ['L'] spec)",
+   "numerics": {
+    "m": 16,
+    "m_screen": 4,
+    "m_polish": 8,
+    "chi2_by_m": {
+     "8": 145.97212726387605,
+     "16": 145.84444521154794,
+     "32": 145.81066344382577
+    },
+    "delta_doubling": -0.033781767722160794,
+    "converged": true,
+    "reading": "state at the observation time"
+   },
+   "starts": {
+    "n_fresh": 41,
+    "n_polished_per_run": [
+     6
+    ],
+    "screen_nfev": [
+     300
+    ],
+    "fresh_polished": [
+     145.84444521154794,
+     145.88551515699965,
+     145.88584175092495,
+     145.88655077144512,
+     145.8872363354619,
+     145.88901972122378
+    ],
+    "best_fresh": 145.84444521154794,
+    "best_origin": "fresh start 40",
+    "n_fresh_polished_within_1": 6,
+    "seed": {
+     "label": "build-backward refs.json ['L'] optimum (5-min step, end reading)",
+     "chi2_at_seed_on_this_footing": 150.77332050094898,
+     "chi2_seed_polished": 145.88552737047937
+    }
+   },
+   "at_bounds": [],
+   "x": {
+    "k_a": 0.010416406315209605,
+    "kappa": 269.27952138613745,
+    "k_f": 0.8234778719999095,
+    "k_s": 0.4686191701798301,
+    "lg_eps": -4.338117918401286,
+    "th_a": 21.78953034359788,
+    "th_c": 80.71128564869825,
+    "g": 1.554888007467121,
+    "delta": 3.506323222301322,
+    "k_l": 2.3354387892716626,
+    "lim_coc": 5.7494417807482066,
+    "d_grat": 2.717880237196662,
+    "w_l": 0.41525375499276673,
+    "k_r": 0.7612816377303017,
+    "k_t": 0.028066163704463937,
+    "k_d": 0.014698079833202487,
+    "k_cg": 4.069560909497061
+   },
+   "structure": "Four domain types N, A, C, X; Debye switch (zero at 2.66 Pa) with Kadohama Hill activation; cooperative ordering; lag of the across drive; logistic fast collapse in J; Finke-Watzky slow collapse; contact guidance k_cg D^z; first-order healing; damage per collapse and smooth excess-shear damage on unordered domains; three loss routes",
+   "basis": "Stefopoulos 2022 (doi 10.1002/advs.202102148, Eq. 2, Figs. 1i, 4, S5); Kadohama 2006 (doi 10.1080/10623320600660219); Ruider 2025 (doi 10.1038/s41567-025-03014-4); Kaunas and Hsu 2009 (doi 10.1016/j.jtbi.2008.11.024); Pang 2005 (doi 10.1007/s10439-005-7786-0); Watzky and Finke 1997 (doi 10.1021/ja9705102); Noria 1999 (doi 10.1161/01.RES.85.6.504); Robotti 2014 (doi 10.1016/j.biomaterials.2014.06.046); Partheniades 1965 (doi 10.1061/JYCEAJ.0001165); Wu 2021 (doi 10.1016/j.biomaterials.2021.120816)",
+   "sources": {
+    "numbers": "wf4/alt-models/out/L.json (run here)",
+    "leave_out": "selection.md table (not run)"
+   },
+   "flags": [
+    "10 hand-set constants (fails P3)"
+   ],
+   "run_here": true,
+   "knife_1pct": {
+    "max_abs_dchi2": 1.7231073434548705,
+    "argmax": "th_c",
+    "chi2_at_scan": 145.84444521154794,
+    "source": "wf4/alt-models/out/p7_scan.json ['L'] (run here)"
+   },
+   "thresholds": {
+    "hard": [],
+    "smooth": "damage limits spread by w_l; tau_t 4 Pa and lim_si 14 Pa hand-set",
+    "any_below_1pct": false,
+    "source": "wf4/alt-models/out/thresholds.json ['L'] (run here)"
+   },
+   "dBIC_vs_a": -0.5631985402860096
+  },
+  {
+   "id": "e2",
+   "name": "Model L with its hand-set constants fitted (B0)",
+   "short": "model L, constants fitted",
+   "states": "7 (as e1)",
+   "n_states": 7,
+   "chi2": 137.00961021901142,
+   "k": 33,
+   "AIC": 203.00961021901142,
+   "BIC": 288.3135370151403,
+   "heldout_rms_z": 2.7319286580548954,
+   "heldout_z": [
+    -4.4628224360669835,
+    -2.8639983715270283,
+    -0.27597635268891696,
+    1.2877511621391349
+   ],
+   "leave_out": "not run",
+   "leave_out_detail": null,
+   "hand_set": 0,
+   "hand_set_detail": "none; tanh switch fitted (tau_x, w_x), activation off (a = 1 for tau > 0; thresholds 0.05-1.3 Pa change chi2 by 0.00, b0.json ['activation_dchi2'])",
+   "numerics": {
+    "m": 16,
+    "m_screen": 4,
+    "m_polish": 8,
+    "chi2_by_m": {
+     "8": 137.0137837572533,
+     "16": 137.00961021901142,
+     "32": 137.0386682584539
+    },
+    "delta_doubling": 0.029058039442475092,
+    "converged": true,
+    "reading": "state at the observation time"
+   },
+   "starts": {
+    "n_fresh": 41,
+    "n_polished_per_run": [
+     6
+    ],
+    "screen_nfev": [
+     300
+    ],
+    "fresh_polished": [
+     137.50237869418615,
+     141.2312261910195,
+     144.45058801674153,
+     144.6033825535094,
+     144.6278736417075,
+     147.36170780737166
+    ],
+    "best_fresh": 137.50237869418615,
+    "best_origin": "seed: build-backward b0.json optimum (5-min step, end reading)",
+    "n_fresh_polished_within_1": 1,
+    "seed": {
+     "label": "build-backward b0.json optimum (5-min step, end reading)",
+     "chi2_at_seed_on_this_footing": 141.17651808591046,
+     "chi2_seed_polished": 137.00961021901142
+    }
+   },
+   "at_bounds": [
+    "a_grat",
+    "pi_grat"
+   ],
+   "x": {
+    "k_a": 0.01151713882259324,
+    "kappa": 228.92735182270545,
+    "t_p": 1.9070951021091387,
+    "tau_x": 5.863736150516542,
+    "w_x": 0.2201298747650933,
+    "k_f": 0.4859587592871409,
+    "J_s": 4.109663264033202,
+    "w_J": 0.011238776234076547,
+    "t_J": 3.2929848542635622,
+    "k_s": 0.3814524550933645,
+    "lg_eps": -8.992719941665182,
+    "th_a": 22.03539825283071,
+    "th_c": 80.69683166791897,
+    "ar_n": 1.8294474740225846,
+    "g": 1.5802657538158107,
+    "delta": 1.97834031603241,
+    "k_h": 0.05629158808171307,
+    "k_l": 1.6034525103461534,
+    "lim_coc": 5.667215780171621,
+    "lim_si": 14.011137538216753,
+    "d_grat": 2.754935186686497,
+    "w_l": 0.4345183858134214,
+    "k_r": 0.6143739900568288,
+    "k_t": 0.028001942999709973,
+    "tau_t": 3.999837655864257,
+    "k_d": 0.015465231114039059,
+    "f_coc": 0.1123552417463422,
+    "a_grat": 0.99999999991956,
+    "pi_grat": 5.856627486981653e-11,
+    "k_cg": 28.37467174772939,
+    "z_nb": 10.591664498695152
+   },
+   "structure": "Model L with the switch, the junction constants, healing, contact-guidance exponent, silicone limit, tau_t, f_coc, a_grat, pi_grat and ar_n fitted (31 continuous + 2 rules)",
+   "basis": "As model L",
+   "sources": {
+    "numbers": "wf4/alt-models/out/B0.json (run here)",
+    "leave_out": "selection.md table (not run)"
+   },
+   "flags": [
+    "knife edge, a 1 % change of J_s moves chi2 by 18.08 (> 10, the P7 limit of wf3/build-backward/backward.py)",
+    "hard threshold within 1 % of a protocol shear (P7 asks for 1 %), tau_t (stripping) 3.9998 Pa, 0.004 % from 4 Pa"
+   ],
+   "run_here": true,
+   "knife_1pct": {
+    "max_abs_dchi2": 18.077684189365584,
+    "argmax": "J_s",
+    "chi2_at_scan": 137.00961021901142,
+    "source": "wf4/alt-models/out/p7_scan.json ['B0'] (run here)"
+   },
+   "thresholds": {
+    "hard": [
+     {
+      "threshold": "tau_t (stripping)",
+      "value": 3.999837655864257,
+      "nearest": 4.0,
+      "rel_distance": 4.058603393575222e-05,
+      "below_1pct": true
+     }
+    ],
+    "smooth": "tanh switch (tau_x 5.864, w_x 0.220); damage limits spread by w_l",
+    "any_below_1pct": true,
+    "source": "wf4/alt-models/out/thresholds.json ['B0'] (run here)"
+   },
+   "dBIC_vs_a": 63.961446125906605
+  },
+  {
+   "id": "f",
+   "name": "Repository 35-parameter model without priors",
+   "short": "repository",
+   "states": "7 (A, C, X, J, pi, D, R; N = 1-A-C-X)",
+   "n_states": 7,
+   "chi2": 178.0090256644214,
+   "k": 35,
+   "AIC": 248.0090256644214,
+   "BIC": 338.48288741789145,
+   "heldout_rms_z": 2.6987682396404473,
+   "heldout_z": [
+    -4.388989771444498,
+    -2.839790926575995,
+    -0.46288391054788897,
+    1.2615446127728185
+   ],
+   "leave_out": "3/6 (repository sigmas, with priors)",
+   "leave_out_detail": {
+    "gradual drop (Fig. S5)": 4.841687560491169,
+    "abrupt drop (Fig. 4k,l)": 1.2170885059723853,
+    "abrupt rise from aligned (Fig. 4g,h)": 1.1174602466111705,
+    "PP1 during the drop (Fig. 4l)": 0.8234188682654539,
+    "drop after 8 Pa, flat (Wu Fig. 5)": 4.158244930306799,
+    "perpendicular gratings at 10 Pa": 4.443928747292111
+   },
+   "hand_set": 3,
+   "hand_set_detail": "TAU_ACT 0.5 Pa, N_SINGLE 4 (damage^4 reversion), K_RELAX_STATIC 0.02 per h (conditioning/model.py at 8406586)",
+   "numerics": {
+    "m": 32,
+    "m_screen": 4,
+    "m_polish": 16,
+    "chi2_by_m": {
+     "16": 178.02930307116438,
+     "32": 178.0090256644214,
+     "64": 178.01120627765712
+    },
+    "delta_doubling": 0.002180613235736928,
+    "converged": true,
+    "reading": "state at the observation time"
+   },
+   "starts": {
+    "n_fresh": 41,
+    "n_polished_per_run": [
+     6
+    ],
+    "screen_nfev": [
+     300
+    ],
+    "fresh_polished": [
+     178.0090256644214,
+     178.1052365980052,
+     187.33310238281166,
+     187.4649582492881,
+     198.06737452671706,
+     206.79938993604355
+    ],
+    "best_fresh": 178.0090256644214,
+    "best_origin": "fresh start 0",
+    "n_fresh_polished_within_1": 2,
+    "seed": {
+     "label": "clean polish of the calibration best (build-backward refs.json 'full' theta)",
+     "chi2_at_seed_on_this_footing": 222.4851845835813,
+     "chi2_seed_polished": 203.58831910506723
+    }
+   },
+   "at_bounds": [
+    "w_x",
+    "beta_j",
+    "k_x",
+    "a_grat"
+   ],
+   "x": {
+    "tau_x": 5.58437600248632,
+    "w_x": 0.30000005395602264,
+    "k_ord": 0.1547266331116108,
+    "rho_c": 1.4841268085286277,
+    "kappa": 5.950799253863837,
+    "beta_j": 1.5394884210389613e-06,
+    "k_x": 2.997885333722303e-07,
+    "k_col": 3.546148861637202,
+    "j50": 0.3445307947942778,
+    "q_hill": 15.999253892392954,
+    "t_p": 3.9967547356888105,
+    "k_sp": 0.42236338693163916,
+    "lg_seed": -4.988841108157074,
+    "tau_j": 9.691120502829897,
+    "t_j": 0.46092773233504347,
+    "theta_a": 21.362211057065736,
+    "theta_c": 81.25709837418876,
+    "ar_n": 1.814369336349161,
+    "ar_a": 2.9473123469428155,
+    "ar_c": 3.3432022485151327,
+    "ar_x": 1.8002871581044144,
+    "delta_x": 2.865091035757851,
+    "k_heal": 0.18867492647128337,
+    "k_lim": 2.8983278012246867,
+    "lim": 8.000000000000103,
+    "lim_coc": 4.877552303322456,
+    "d_grat": 3.0679139255015087,
+    "pi_grat": 0.030018839909430366,
+    "b_topo": 0.40250929539910424,
+    "a_grat": 0.9999999975585581,
+    "f_coc": 0.11135457243667772,
+    "k_rx": 0.7251089082172062,
+    "k_rd": 0.014237031419638597,
+    "k_rt": 0.027967796095225837,
+    "tau_r": 4.000000518098914
+   },
+   "structure": "Four domain types with tanh switch, recruitment, junction speed-up of ordering, re-ordering of X, Hill collapse in J, spontaneous spreading of disorder, across lag, damage by collapse and excess shear (material and grating limits), healing, damage^4 reversion of single cells, grating protection, three loss routes",
+   "basis": "Written for the project from standard pieces (model.py header); forms matched afterwards to structural kinetics, Finke-Watzky/Bass spreading and excess-shear erosion; Stefopoulos 2022, Robotti 2014, Wu 2021 as data sources",
+   "sources": {
+    "numbers": "wf4/alt-models/out/repo.json (run here)",
+    "leave_out": "wf3/select/out_s10.json ['full_model_leave_out_repo_sigmas'] (repository sigmas, priors on, old calibration)"
+   },
+   "flags": [
+    "leave-out only under repository sigmas with priors at the old calibration (out_s10.json)",
+    "parameter bounds are the repository's own (model.py PARAMS)",
+    "knife edge, a 1 % change of lim_coc moves chi2 by 27.76 (> 10, the P7 limit of wf3/build-backward/backward.py)",
+    "hard threshold within 1 % of a protocol shear (P7 asks for 1 %), lim (silicone limit) 8.0000 Pa, 0.000 % from 8 Pa, lim_coc + d_grat (grating limit) 7.9455 Pa, 0.682 % from 8 Pa, tau_r (stripping) 4.0000 Pa, 0.000 % from 4 Pa"
+   ],
+   "run_here": true,
+   "knife_1pct": {
+    "max_abs_dchi2": 27.755086233408917,
+    "argmax": "lim_coc",
+    "chi2_at_scan": 178.0090256644214,
+    "source": "wf4/alt-models/out/p7_scan.json ['repo'] (run here)"
+   },
+   "thresholds": {
+    "hard": [
+     {
+      "threshold": "lim (silicone limit)",
+      "value": 8.000000000000103,
+      "nearest": 8.0,
+      "rel_distance": 1.2878587085651816e-14,
+      "below_1pct": true
+     },
+     {
+      "threshold": "lim_coc (COC limit)",
+      "value": 4.877552303322456,
+      "nearest": 5.0,
+      "rel_distance": 0.024489539335508858,
+      "below_1pct": false
+     },
+     {
+      "threshold": "lim_coc + d_grat (grating limit)",
+      "value": 7.945466228823964,
+      "nearest": 8.0,
+      "rel_distance": 0.00681672139700451,
+      "below_1pct": true
+     },
+     {
+      "threshold": "tau_r (stripping)",
+      "value": 4.000000518098914,
+      "nearest": 4.0,
+      "rel_distance": 1.295247284982537e-07,
+      "below_1pct": true
+     }
+    ],
+    "smooth": "tanh switch (tau_x 5.584, w_x 0.300)",
+    "any_below_1pct": true,
+    "source": "wf4/alt-models/out/thresholds.json ['repo'] (run here)"
+   },
+   "dBIC_vs_a": 114.13079652865775
+  },
+  {
+   "id": "g1",
+   "name": "Landau-de Gennes order tensors (wf2 LdG-rooted)",
+   "short": "Landau-de Gennes",
+   "states": "12 patch tensors Q_i (24) + F_i (12) + J, D, R",
+   "n_states": 39,
+   "chi2": 266.75456949527256,
+   "k": 21,
+   "AIC": 308.75456949527256,
+   "BIC": 363.0388865473546,
+   "heldout_rms_z": 3.658977274158406,
+   "heldout_z": [
+    -6.2099930726957435,
+    -3.738899081450459,
+    -0.7789846011740682,
+    0.6342408518569137
+   ],
+   "leave_out": "not run",
+   "leave_out_detail": {
+    "earlier": "none found",
+    "source": "no leave-out file found for this model"
+   },
+   "hand_set": 12,
+   "hand_set_detail": "eps0 0.5, eps_inf 0.01, tau_D 0.6 s, kappa_omega 0.787 per s per Pa, A -1 (Stefopoulos); tau50 0.51 Pa, n 4.32 and tau50 0.78 Pa, n 3.45 (Kadohama fits); t_j 1 h; n_J 4; L_si 8 Pa (ldgq.py PAR, ACT_O, ACT_S); plus M = 12 patches",
+   "numerics": {
+    "m": 4,
+    "m_screen": 1,
+    "m_polish": 4,
+    "chi2_by_m": {
+     "2": 266.9500788581623,
+     "4": 266.75456949527256,
+     "8": 266.73427872484996
+    },
+    "delta_doubling": -0.020290770422604965,
+    "converged": true,
+    "reading": "state at the observation time",
+    "note": "the original kernel's own 2 internal sub-steps per step are kept, so the 5-min record is integrated with 2 m steps"
+   },
+   "starts": {
+    "n_fresh": 41,
+    "n_polished_per_run": [
+     6
+    ],
+    "screen_nfev": [
+     300
+    ],
+    "fresh_polished": [
+     266.75456949527256,
+     266.75461455794186,
+     266.75465023525794,
+     266.754677105099,
+     266.75475773359614,
+     266.7547813622276
+    ],
+    "best_fresh": 266.75456949527256,
+    "best_origin": "fresh start 2",
+    "n_fresh_polished_within_1": 6,
+    "seed": {
+     "label": "wf2/ldg-rooted/stage_fit.json ['x'] (chi2 287.77 at repository sigmas)",
+     "chi2_at_seed_on_this_footing": 295.9353540662664,
+     "chi2_seed_polished": 266.7633886133975
+    }
+   },
+   "at_bounds": [
+    "delta",
+    "f_coc"
+   ],
+   "x": {
+    "Gam": 0.511367362374783,
+    "lg_eps": -3.7356484805458003,
+    "tau_J": 14.67758585499412,
+    "J_star": 0.17709336956582042,
+    "lam": 2.0323447632400216,
+    "delta": 14.999994928277195,
+    "k_lim": 1.982993569735158,
+    "L_coc": 4.827221485141828,
+    "d_grat": 3.0347847822432343,
+    "k_h": 0.09242074445862528,
+    "k_rx": 4.040815739351025,
+    "k_rd": 0.015352147628294531,
+    "k_rt": 0.03427705601776704,
+    "h_g": 0.0009697702620908953,
+    "f_coc": 1.3622137596485146e-08,
+    "S_g0": 0.6094011088720016,
+    "ar_0": 1.7151339559545684,
+    "beta": 1.6443291830885933,
+    "E2": 0.2838353348011607,
+    "C_L": 2.1034581213633805,
+    "eps_perp": 0.20036063802116305
+   },
+   "structure": "Twelve patches, each a 2D Landau-de Gennes order tensor relaxing in the field of the Debye dielectric analogy, Kadohama activation, a junction switch h_J that removes the nematic tendency, frustration memory F_i, damage with repair, three loss routes; observation by von Mises mean acute angle",
+   "basis": "2D Landau-de Gennes relaxation of Stefopoulos 2022 (doi 10.1002/advs.202102148, SI S1-S3, Eq. 2) and de Oliveira 2010 (doi 10.1103/PhysRevE.82.041707, eq. 12); Ruider 2025 (doi 10.1038/s41567-025-03014-4); Kadohama 2006 (doi 10.1080/10623320600660219); barrier recovery t_j (Pang 2005)",
+   "sources": {
+    "numbers": "wf4/alt-models/out/ldg.json (run here)",
+    "leave_out": "no leave-out file found for this model"
+   },
+   "flags": [],
+   "run_here": true,
+   "knife_1pct": {
+    "max_abs_dchi2": 5.0668756591331885,
+    "argmax": "L_coc",
+    "chi2_at_scan": 266.75456949527256,
+    "source": "wf4/alt-models/out/p7_scan.json ['ldg'] (run here)"
+   },
+   "thresholds": {
+    "hard": [
+     {
+      "threshold": "L_coc (COC limit)",
+      "value": 4.827221485141828,
+      "nearest": 5.0,
+      "rel_distance": 0.03455570297163444,
+      "below_1pct": false
+     },
+     {
+      "threshold": "L_coc + d_grat (grating limit)",
+      "value": 7.862006267385063,
+      "nearest": 8.0,
+      "rel_distance": 0.017249216576867177,
+      "below_1pct": false
+     }
+    ],
+    "smooth": "Debye switch, no fitted switch shear",
+    "any_below_1pct": false,
+    "source": "wf4/alt-models/out/thresholds.json ['ldg'] (run here)"
+   },
+   "dBIC_vs_a": 138.6867956581209
+  },
+  {
+   "id": "g2",
+   "name": "Two-well order parameter (Q15)",
+   "short": "two-well",
+   "states": "5 (q, J, F, D, R)",
+   "n_states": 5,
+   "chi2": 238.23786572386155,
+   "k": 15,
+   "AIC": 268.23786572386155,
+   "BIC": 307.01237790392014,
+   "heldout_rms_z": 2.4075020526521214,
+   "heldout_z": [
+    -0.6997122023671685,
+    -4.655222035342695,
+    -0.36616648422140263,
+    0.9431316320895761
+   ],
+   "leave_out": "not run",
+   "leave_out_detail": {
+    "earlier": "1/6 under repository sigmas by its own criterion ('predicted_ok')",
+    "source": "wf/bistable_q/results.json ['leave_out']"
+   },
+   "hand_set": 7,
+   "hand_set_detail": "w 1 Pa, tau_act 0.5 Pa, tau_j 6 Pa, ar_n 1.85, c_ar 2, aF 2, L_si 8 Pa (bistable_model.py FIXED); terms fixed off, f_coc 0 and no healing",
+   "numerics": {
+    "m": 8,
+    "m_screen": 2,
+    "m_polish": 8,
+    "chi2_by_m": {
+     "4": 237.95046022819372,
+     "8": 238.23786572386155,
+     "16": 238.42452284538527
+    },
+    "delta_doubling": 0.18665712152372294,
+    "converged": true,
+    "reading": "state at the observation time",
+    "note": "the original kernel's own 2 internal sub-steps per step are kept, so the 5-min record is integrated with 2 m steps"
+   },
+   "starts": {
+    "n_fresh": 202,
+    "n_polished_per_run": [
+     6,
+     10
+    ],
+    "screen_nfev": [
+     300,
+     1000
+    ],
+    "fresh_polished": [
+     238.23786572386155,
+     238.82436406022356,
+     240.91165472881264,
+     241.44177434129054,
+     257.96727860089607,
+     258.22357464296806,
+     259.7148100239873,
+     264.9120939316197,
+     264.91683878401756,
+     264.91683878401756,
+     265.8070534636148,
+     268.8145601056701,
+     274.7099914782384,
+     327.0201464185126,
+     329.4253997914032,
+     334.1870377869566
+    ],
+    "best_fresh": 238.23786572386155,
+    "best_origin": "fresh start 83",
+    "n_fresh_polished_within_1": 2,
+    "seed": {
+     "label": "wf/bistable_q/results.json ['main']['x'] (chi2 183.44 at repository sigmas)",
+     "chi2_at_seed_on_this_footing": 266.3759121004153,
+     "chi2_seed_polished": 238.4174136638387
+    }
+   },
+   "at_bounds": [],
+   "x": {
+    "tau_x": 3.996060544482829,
+    "k": 1.4179024172001522,
+    "eta": 0.030871451513742907,
+    "t_j": 3.872688730443657,
+    "lg_g0": -9.414899053694588,
+    "gF": 1.2387610621429623,
+    "Da": 23.48056678255059,
+    "Dc": 35.83490284163846,
+    "h_g": 0.3704184499134665,
+    "delta": 1.624443995248405,
+    "k_lim": 0.5063108976344235,
+    "L_coc": 4.6494332693389415,
+    "d_grat": 3.3538344440765724,
+    "k_R": 0.27611033917640276,
+    "k_rt": 0.020743718578371238
+   },
+   "structure": "One signed order parameter q in a tilted Landau double well, tilt eta s(tau) plus groove field, barrier lowered by the junction transient J (PP1 holds J = 0); frustration F with nucleation and spreading; damage by order lost and excess shear; stripping",
+   "basis": "Continuous order parameter, as in every published model of endothelial ordering (Stefopoulos 2022, doi 10.1002/advs.202102148; Ruider 2025, doi 10.1038/s41567-025-03014-4); double well from Landau theory (wf2/results/answers_dump.txt item 9)",
+   "sources": {
+    "numbers": "wf4/alt-models/out/twowell.json (run here), out/twowell_more.json",
+    "leave_out": "wf/bistable_q/results.json ['leave_out'] (5-min step, end reading, old sigmas; not comparable)"
+   },
+   "flags": [
+    "the first 41 fresh starts (300-evaluation screen) stayed at 259.71 or above; 161 further fresh starts with a 1000-evaluation screen (out/twowell_more.json) reached the optimum, 2 of their 10 polished within 1",
+    "knife edge, a 1 % change of tau_x moves chi2 by 23.53 (> 10, the P7 limit of wf3/build-backward/backward.py)",
+    "hard threshold within 1 % of a protocol shear (P7 asks for 1 %), L_coc + d_grat (grating limit) 8.0033 Pa, 0.041 % from 8 Pa"
+   ],
+   "run_here": true,
+   "knife_1pct": {
+    "max_abs_dchi2": 23.53051164065488,
+    "argmax": "tau_x",
+    "chi2_at_scan": 238.23786572386155,
+    "source": "wf4/alt-models/out/p7_scan.json ['twowell'] (run here)"
+   },
+   "thresholds": {
+    "hard": [
+     {
+      "threshold": "L_coc (COC limit)",
+      "value": 4.6494332693389415,
+      "nearest": 5.0,
+      "rel_distance": 0.07011334613221169,
+      "below_1pct": false
+     },
+     {
+      "threshold": "L_coc + d_grat (grating limit)",
+      "value": 8.003267713415514,
+      "nearest": 8.0,
+      "rel_distance": 0.0004084641769392938,
+      "below_1pct": true
+     }
+    ],
+    "smooth": "tanh switch (tau_x 3.9961, w 1 Pa hand-set)",
+    "any_below_1pct": true,
+    "source": "wf4/alt-models/out/thresholds.json ['twowell'] (run here)"
+   },
+   "dBIC_vs_a": 82.66028701468645
+  },
+  {
+   "id": "g3",
+   "name": "Plain first-order compartments (S18)",
+   "short": "first-order compartments",
+   "states": "7 (A, C, X, J, pi, D, R; N = 1-A-C-X)",
+   "n_states": 7,
+   "chi2": 234.6177035343607,
+   "k": 18,
+   "AIC": 270.61770353436066,
+   "BIC": 317.14711815043097,
+   "heldout_rms_z": 2.224581101949105,
+   "heldout_z": [
+    -1.6751115543900943,
+    -3.859218339302125,
+    -0.34181702096827987,
+    1.406641578624666
+   ],
+   "leave_out": "not run",
+   "leave_out_detail": {
+    "earlier": "4/6 under repository sigmas by its own criterion ('predicted_ok')",
+    "source": "wf/stripped_model/results.json ['leave_out']"
+   },
+   "hand_set": 6,
+   "hand_set_detail": "w_x 1 Pa, t_J 1 h, ar_n 1.85, lim_si 8 Pa, tau_t 4 Pa, tau_a 0.5 Pa (stripped_model.py S_FIXED, TAU_A); terms fixed off, kappa, k_r, f_coc, pi_grat; rule a_grat 1",
+   "numerics": {
+    "m": 16,
+    "m_screen": 4,
+    "m_polish": 16,
+    "chi2_by_m": {
+     "8": 234.43202830690024,
+     "16": 234.6177035343607,
+     "32": 234.74652872369734
+    },
+    "delta_doubling": 0.1288251893366521,
+    "converged": true,
+    "reading": "state at the observation time"
+   },
+   "starts": {
+    "n_fresh": 41,
+    "n_polished_per_run": [
+     6
+    ],
+    "screen_nfev": [
+     300
+    ],
+    "fresh_polished": [
+     234.6177035343607,
+     234.64651582876567,
+     234.83530214939495,
+     234.85850513138075,
+     235.09540708757226,
+     235.2051715060941
+    ],
+    "best_fresh": 234.6177035343607,
+    "best_origin": "fresh start 27",
+    "n_fresh_polished_within_1": 6,
+    "seed": {
+     "label": "wf/stripped_model/results.json ['fit']['x'] (chi2 198.94 at repository sigmas)",
+     "chi2_at_seed_on_this_footing": 284.08878165986516,
+     "chi2_seed_polished": 246.42961326477615
+    }
+   },
+   "at_bounds": [
+    "t_p",
+    "lg_eps"
+   ],
+   "x": {
+    "tau_x": 2.0071681472478917,
+    "k_a": 0.5079113567806558,
+    "t_p": 3.9999999996,
+    "k_f": 3.39924567243739,
+    "dc": 2.907351142481787,
+    "k_s": 1.4223790885597165,
+    "lg_eps": -5.9999999994,
+    "th_a": 17.921717528622175,
+    "th_c": 85.47172481708344,
+    "g": 1.6243683672595972,
+    "delta": 4.970218843091608,
+    "k_h": 0.4576698359383452,
+    "k_l": 5.973657109621856,
+    "lim_coc": 4.888893828110595,
+    "d_grat": 3.08785460991863,
+    "b_topo": 0.702797912598452,
+    "k_t": 0.037422964075757174,
+    "k_rd": 0.010777576743873923
+   },
+   "structure": "Four domain types with first-order transfers only (no recruitment, no collapse loss, no COC ordering), tanh switch, lag, collapse by J, slow spreading of disorder, damage and healing, excess-shear damage, stripping",
+   "basis": "First-order compartment kinetics over the domain types of Stefopoulos 2022 (doi 10.1002/advs.202102148); repository mechanisms without the terms the wf2 refits found not needed (wf2/results/answers_dump.txt item 10)",
+   "sources": {
+    "numbers": "wf4/alt-models/out/s18.json (run here)",
+    "leave_out": "wf/stripped_model/results.json ['leave_out'] (5-min step, end reading, old sigmas; not comparable)"
+   },
+   "flags": [
+    "knife edge, a 1 % change of lim_coc moves chi2 by 48.34 (> 10, the P7 limit of wf3/build-backward/backward.py)",
+    "hard threshold within 1 % of a protocol shear (P7 asks for 1 %), lim_coc + d_grat (grating limit) 7.9767 Pa, 0.291 % from 8 Pa"
+   ],
+   "run_here": true,
+   "knife_1pct": {
+    "max_abs_dchi2": 48.33581140288922,
+    "argmax": "lim_coc",
+    "chi2_at_scan": 234.6177035343607,
+    "source": "wf4/alt-models/out/p7_scan.json ['s18'] (run here)"
+   },
+   "thresholds": {
+    "hard": [
+     {
+      "threshold": "lim_coc (COC limit)",
+      "value": 4.888893828110595,
+      "nearest": 5.0,
+      "rel_distance": 0.02222123437788106,
+      "below_1pct": false
+     },
+     {
+      "threshold": "lim_coc + d_grat (grating limit)",
+      "value": 7.976748438029224,
+      "nearest": 8.0,
+      "rel_distance": 0.002906445246346978,
+      "below_1pct": true
+     }
+    ],
+    "smooth": "tanh switch (tau_x 2.007, w_x 1 Pa hand-set)",
+    "any_below_1pct": true,
+    "source": "wf4/alt-models/out/thresholds.json ['s18'] (run here)"
+   },
+   "dBIC_vs_a": 92.79502726119728
+  },
+  {
+   "id": "g4",
+   "name": "Memoryless relaxation (10 parameters)",
+   "short": "memoryless, 10",
+   "states": "3 (s, D, R)",
+   "n_states": 3,
+   "chi2": 573.334199428907,
+   "k": 10,
+   "AIC": 593.334199428907,
+   "BIC": 619.1838742156127,
+   "heldout_rms_z": 5.192977207624714,
+   "heldout_z": [
+    -5.324525455733896,
+    -8.884855249430382,
+    -0.5876387654946785,
+    0.4811503557497129
+   ],
+   "leave_out": "not run",
+   "leave_out_detail": {
+    "earlier": "0/6 under repository sigmas by its own criterion ('predicted_ok')",
+    "source": "wf/null_memoryless/results.json ['leave_out_summary']"
+   },
+   "hand_set": 5,
+   "hand_set_detail": "w 0.3 Pa, n_d 1, theta_c 90 deg, tau_act 0.5 Pa, ar_n 1.85 (null_model.py FIXED, TAU_ACT, AR_N); terms off, c_coc, k_heal, pi_grat, k_rd",
+   "numerics": {
+    "m": 8,
+    "m_screen": 2,
+    "m_polish": 8,
+    "chi2_by_m": {
+     "4": 573.1459465453722,
+     "8": 573.334199428907,
+     "16": 573.4299914529564
+    },
+    "delta_doubling": 0.09579202404938769,
+    "converged": true,
+    "reading": "state at the observation time"
+   },
+   "starts": {
+    "n_fresh": 41,
+    "n_polished_per_run": [
+     6
+    ],
+    "screen_nfev": [
+     300
+    ],
+    "fresh_polished": [
+     573.334199428907,
+     573.3342031440193,
+     573.334207572183,
+     573.3342231564601,
+     573.3342258974144,
+     573.3342379951966
+    ],
+    "best_fresh": 573.334199428907,
+    "best_origin": "fresh start 27",
+    "n_fresh_polished_within_1": 6,
+    "seed": {
+     "label": "wf/null_memoryless/results.json ['theta'] (chi2 836.65 at repository sigmas)",
+     "chi2_at_seed_on_this_footing": 637.3478610998516,
+     "chi2_seed_polished": 573.3342298276697
+    }
+   },
+   "at_bounds": [],
+   "x": {
+    "tau_x": 1.809156748842367,
+    "k_o": 0.2874481023041605,
+    "b_topo": 1.225077714084559,
+    "a_ar": 1.731479681777719,
+    "delta": 3.740367575303638,
+    "k_lim": 0.319671890742003,
+    "lim": 4.494563182100183,
+    "d_grat": 2.7876391744585987,
+    "k_rt": 0.07903976536503085,
+    "theta_a": 15.350137549561765
+   },
+   "structure": "One net order s relaxing first-order to a target set by the present shear, damage and surface; damage from order forced to turn and excess shear; stripping; no hidden state",
+   "basis": "Single mean orientation relaxing to the shear's target (the simpler description rejected in wf2/results/answers_dump.txt item 9); no published endothelial rate law (wf2 literature-forms, item e)",
+   "sources": {
+    "numbers": "wf4/alt-models/out/null10.json (run here)",
+    "leave_out": "wf/null_memoryless/results.json ['leave_out_summary'] (5-min step, end reading, old sigmas; not comparable)"
+   },
+   "flags": [],
+   "run_here": true,
+   "knife_1pct": {
+    "max_abs_dchi2": 0.49862322619958377,
+    "argmax": "lim",
+    "chi2_at_scan": 573.334199428907,
+    "source": "wf4/alt-models/out/p7_scan.json ['null10'] (run here)"
+   },
+   "thresholds": {
+    "hard": [
+     {
+      "threshold": "lim (limit)",
+      "value": 4.494563182100183,
+      "nearest": 4.0,
+      "rel_distance": 0.12364079552504581,
+      "below_1pct": false
+     },
+     {
+      "threshold": "lim + d_grat (grating limit)",
+      "value": 7.282202356558782,
+      "nearest": 8.0,
+      "rel_distance": 0.08972470543015221,
+      "below_1pct": false
+     }
+    ],
+    "smooth": "tanh switch (tau_x 1.809, w 0.3 Pa hand-set)",
+    "any_below_1pct": false,
+    "source": "wf4/alt-models/out/thresholds.json ['null10'] (run here)"
+   },
+   "dBIC_vs_a": 394.831783326379
+  },
+  {
+   "id": "g5",
+   "name": "Memoryless relaxation (17 parameters, maximal)",
+   "short": "memoryless, 17",
+   "states": "3 (s, D, R)",
+   "n_states": 3,
+   "chi2": 488.63217481879406,
+   "k": 17,
+   "AIC": 522.632174818794,
+   "BIC": 566.5766219561938,
+   "heldout_rms_z": 5.360190323234283,
+   "heldout_z": [
+    -5.862080482605218,
+    -8.944223280635262,
+    -0.6409100804564085,
+    0.39074006135580736
+   ],
+   "leave_out": "not run",
+   "leave_out_detail": {
+    "earlier": "none for the 17-parameter variant",
+    "source": "wf/null_memoryless/results.json ['leave_out_summary']"
+   },
+   "hand_set": 2,
+   "hand_set_detail": "tau_act 0.5 Pa, ar_n 1.85",
+   "numerics": {
+    "m": 8,
+    "m_screen": 2,
+    "m_polish": 8,
+    "chi2_by_m": {
+     "4": 488.5847994486212,
+     "8": 488.63217481879406,
+     "16": 488.6591773703985
+    },
+    "delta_doubling": 0.027002551604425662,
+    "converged": true,
+    "reading": "state at the observation time"
+   },
+   "starts": {
+    "n_fresh": 41,
+    "n_polished_per_run": [
+     6
+    ],
+    "screen_nfev": [
+     300
+    ],
+    "fresh_polished": [
+     488.63217481879406,
+     488.6383258612156,
+     488.6596454963267,
+     642.7041401074079,
+     642.7284506231223,
+     657.7044009175182
+    ],
+    "best_fresh": 488.63217481879406,
+    "best_origin": "fresh start 21",
+    "n_fresh_polished_within_1": 3,
+    "seed": {
+     "label": "wf/null_memoryless/results.json ['maximal_robust']['theta'] (chi2 756.19 at repository sigmas)",
+     "chi2_at_seed_on_this_footing": 560.1432006049602,
+     "chi2_seed_polished": 488.6651747118043
+    }
+   },
+   "at_bounds": [
+    "c_coc",
+    "k_heal",
+    "n_d",
+    "theta_c"
+   ],
+   "x": {
+    "tau_x": 2.0220909190783094,
+    "w": 0.2890385253129703,
+    "k_o": 0.23330571698912658,
+    "b_topo": 1.3019032643726347,
+    "c_coc": 5.418506304845545e-13,
+    "a_ar": 1.698189298047717,
+    "delta": 10.269013231541704,
+    "k_heal": 1.4443938338913758e-14,
+    "k_lim": 0.5192309241489491,
+    "lim": 4.675649070295762,
+    "d_grat": 2.9767317819652974,
+    "k_rt": 0.08179304843077033,
+    "k_rd": 0.0033138948975785783,
+    "n_d": 0.25000000000177425,
+    "theta_a": 15.683697158277134,
+    "theta_c": 89.99999999999999,
+    "pi_grat": 0.003327451839975152
+   },
+   "structure": "As g4 with w, c_coc, k_heal, n_d, theta_c, pi_grat, k_rd freed",
+   "basis": "As g4",
+   "sources": {
+    "numbers": "wf4/alt-models/out/null17.json (run here)",
+    "leave_out": "wf/null_memoryless/results.json ['leave_out_summary'] (5-min step, end reading, old sigmas; not comparable)"
+   },
+   "flags": [],
+   "run_here": true,
+   "knife_1pct": {
+    "max_abs_dchi2": 4.417988806574101,
+    "argmax": "theta_c",
+    "chi2_at_scan": 488.63217481879406,
+    "source": "wf4/alt-models/out/p7_scan.json ['null17'] (run here)"
+   },
+   "thresholds": {
+    "hard": [
+     {
+      "threshold": "lim (limit)",
+      "value": 4.675649070295762,
+      "nearest": 5.0,
+      "rel_distance": 0.06487018594084759,
+      "below_1pct": false
+     },
+     {
+      "threshold": "lim + d_grat (grating limit)",
+      "value": 7.652380852261059,
+      "nearest": 8.0,
+      "rel_distance": 0.04345239346736762,
+      "below_1pct": false
+     }
+    ],
+    "smooth": "tanh switch (tau_x 2.022, w 0.289)",
+    "any_below_1pct": false,
+    "source": "wf4/alt-models/out/thresholds.json ['null17'] (run here)"
+   },
+   "dBIC_vs_a": 342.2245310669601
+  }
+ ],
+ "refit_seeds": {
+  "a": [
+   {
+    "label": "selection step S3 optimum (row b) without w_x, tau_x held at 5.5 Pa (out_s3.json)",
+    "x": {
+     "k_a": 2.5907628477789892e-05,
+     "kappa": 234805.37594038545,
+     "t_p": 2.2173275486069013,
+     "k_f": 0.4869847040704068,
+     "J_s": 4.092029275353749,
+     "t_J": 3.1800970844446734,
+     "k_s": 0.3864718261570275,
+     "lg_eps": -4.102122523299394,
+     "th_a": 22.091542871966485,
+     "th_c": 80.71132484921868,
+     "ar_n": 1.8352297268839646,
+     "g": 1.5736510061060578,
+     "k_l": 0.3601966193305178,
+     "lim_coc": 4.768337650774736,
+     "d_grat": 2.8175793500230943,
+     "k_r": 0.13388842542472498,
+     "k_t": 0.07758536363778727,
+     "f_coc": 0.12335298872153293,
+     "D_c": 0.35
+    }
+   },
+   {
+    "label": "selection step S4, step-switch refit 5-6 Pa (out_s4.json)",
+    "x": {
+     "k_a": 7.770789666875302e-06,
+     "kappa": 867395.1680788571,
+     "t_p": 2.290424213579366,
+     "k_f": 0.49370774494379294,
+     "J_s": 4.094893789356973,
+     "t_J": 3.1906512905907323,
+     "k_s": 0.3830723372166515,
+     "lg_eps": -4.038512912664161,
+     "th_a": 22.062705077480892,
+     "th_c": 80.70779940898818,
+     "ar_n": 1.8345948923661592,
+     "g": 1.5740564007353124,
+     "k_l": 0.36140800541353235,
+     "lim_coc": 4.770234909218014,
+     "d_grat": 2.817591848461068,
+     "k_r": 0.13392358222967696,
+     "k_t": 0.07763933954111514,
+     "f_coc": 0.12216240719105101,
+     "D_c": 0.35
+    }
+   }
+  ],
+  "b": [
+   {
+    "label": "selection step S2, log-coordinate polish of the threshold form (out_s2.json)",
+    "x": {
+     "k_a": 0.0002835160702016689,
+     "kappa": 16812.925489912053,
+     "t_p": 2.1259667719171476,
+     "tau_x": 5.8644766953733205,
+     "w_x": 0.15724644457271197,
+     "k_f": 0.484719565306351,
+     "J_s": 4.101538093091898,
+     "t_J": 3.2245523027901757,
+     "k_s": 0.38700415495528934,
+     "lg_eps": -4.123009552500397,
+     "th_a": 22.06688132823122,
+     "th_c": 80.69843245315576,
+     "ar_n": 1.8350123924929573,
+     "g": 1.5738975839271505,
+     "k_l": 0.3595809935326122,
+     "lim_coc": 4.7661640995795675,
+     "d_grat": 2.818766713619234,
+     "k_r": 0.13421440088418102,
+     "k_t": 0.07754781941798063,
+     "f_coc": 0.12148159413473889,
+     "D_c": 0.3248157301864432
+    }
+   },
+   {
+    "label": "selection step S1, seeded refit from the builder P7 point (out_s1.json)",
+    "x": {
+     "k_a": 0.0007662709334020932,
+     "kappa": 5490.772827934449,
+     "t_p": 2.0771906432751153,
+     "tau_x": 5.827354901010862,
+     "w_x": 0.21087188951398037,
+     "k_f": 0.4822905908559058,
+     "J_s": 4.069215102931723,
+     "t_J": 3.0721909722645795,
+     "k_s": 0.38910433301245034,
+     "lg_eps": -4.144607569804247,
+     "th_a": 22.060704084449426,
+     "th_c": 80.69194582248835,
+     "ar_n": 1.8341177319997553,
+     "g": 1.5750609232092523,
+     "k_l": 0.3596669760259063,
+     "lim_coc": 4.765471088139132,
+     "d_grat": 2.8196687631042874,
+     "k_r": 0.13464528200555165,
+     "k_t": 0.07757188521612324,
+     "f_coc": 0.12020682335844658,
+     "D_c": 0.3244334279843822
+    }
+   },
+   {
+    "label": "selection step S1, seeded refit from the verifier threshold point (out_s1.json)",
+    "x": {
+     "k_a": 0.0013545227601989046,
+     "kappa": 2868.0654221744167,
+     "t_p": 2.0513649082937238,
+     "tau_x": 5.839215170293825,
+     "w_x": 0.20355719939942382,
+     "k_f": 0.48222214482786496,
+     "J_s": 4.071611475352913,
+     "t_J": 3.083929375419232,
+     "k_s": 0.38877531273862004,
+     "lg_eps": -4.1420405990679265,
+     "th_a": 22.060357291545916,
+     "th_c": 80.69259859574005,
+     "ar_n": 1.833709051887964,
+     "g": 1.5753265762680029,
+     "k_l": 0.3579175036770712,
+     "lim_coc": 4.762621656787399,
+     "d_grat": 2.81975838246137,
+     "k_r": 0.13473976542499813,
+     "k_t": 0.0774737649339957,
+     "f_coc": 0.1191397169828109,
+     "D_c": 0.32086477549270165
+    }
+   },
+   {
+    "label": "selection step S1, seeded refit from the verifier wide-bound point (out_s1.json)",
+    "x": {
+     "k_a": 0.00029714677122851354,
+     "kappa": 15956.115706153974,
+     "t_p": 2.1247412502598415,
+     "tau_x": 5.837353632253488,
+     "w_x": 0.18792709046790146,
+     "k_f": 0.49929833801589485,
+     "J_s": 4.147638075896457,
+     "t_J": 3.1914244916694243,
+     "k_s": 0.38648190958123013,
+     "lg_eps": -4.117540744573233,
+     "th_a": 22.067960659615625,
+     "th_c": 80.69884326919049,
+     "ar_n": 1.8349289824476127,
+     "g": 1.573960623819504,
+     "k_l": 0.3593822599444628,
+     "lim_coc": 4.765496967633906,
+     "d_grat": 2.8191209321938837,
+     "k_r": 0.13419572719664588,
+     "k_t": 0.07753124060504762,
+     "f_coc": 0.12140022912686373,
+     "D_c": 0.3248157301864432
+    }
+   },
+   {
+    "label": "selection step S2, power form D^z with D_c = 0.35 (out_s2.json)",
+    "x": {
+     "k_a": 2.7791853234114952e-05,
+     "kappa": 217519.37025817495,
+     "t_p": 2.1994992185905065,
+     "tau_x": 5.857666267537821,
+     "w_x": 0.14806081270198757,
+     "k_f": 0.48647219927413876,
+     "J_s": 4.089962026516164,
+     "t_J": 3.170741105524252,
+     "k_s": 0.38470347664399307,
+     "lg_eps": -4.098310437651168,
+     "th_a": 22.09373716326267,
+     "th_c": 80.71272670600848,
+     "ar_n": 1.8350275489929466,
+     "g": 1.5738412388608445,
+     "k_l": 0.3607352026395377,
+     "lim_coc": 4.768695742584184,
+     "d_grat": 2.8198098176944644,
+     "k_r": 0.13025288708564492,
+     "k_t": 0.07761881695254458,
+     "f_coc": 0.12330181840285324,
+     "D_c": 0.35
+    }
+   }
+  ],
+  "c": [
+   {
+    "label": "builder optimum of the forward selection (5-min step, end-of-step reading)",
+    "x": {
+     "k_o": 0.0036841554752800785,
+     "th_a": 23.315404172197553,
+     "th_c": 80.55763253785084,
+     "ar_n": 1.834476142891084,
+     "g": 1.0949625200404889,
+     "a_g": 0.9379582809734827,
+     "k_l": 0.045889038158162226,
+     "lim": 4.787992327557938,
+     "f_coc": 0.008608677671717573,
+     "t_J": 1.7042175427876485,
+     "k_f": 0.30169005715598685,
+     "k_t": 0.003202397416067603,
+     "tau_t": 4.145696769701357,
+     "d_grat": 2.886282807834862,
+     "kappa": 999.9800628448593,
+     "k_cg": 0.6403740517055558,
+     "t_p": 2.221436283495129,
+     "k_d": 0.03128907638611552,
+     "k_s": 0.46119003824100424,
+     "lg_eps": -4.468292712002864,
+     "g_c": 1.598016082150814,
+     "th_ag": 14.750010917715999,
+     "u_J": 9.778322547226604e-11
+    }
+   }
+  ],
+  "d": [
+   {
+    "label": "build-merged m_full_fit.json final optimum (5-min step, end reading)",
+    "x": {
+     "tau_x": 5.833112297111156,
+     "k_a": 0.029658386794076397,
+     "kappa": 69.26130976523599,
+     "t_p": 1.9029512309537324,
+     "D_c": 0.487987218086439,
+     "t_J": 3.7652573342695006,
+     "k_f": 0.10009172925539099,
+     "delta": 19.380651779677873,
+     "k_h": 0.03041647505406159,
+     "k_l": 1.0935315535778072,
+     "lim_coc": 5.566681453719282,
+     "d_grat": 2.800869459664608,
+     "w_l": 0.4111428336012716,
+     "pi_grat": 9.540619271038685e-11,
+     "a_grat": 0.9887881289194801,
+     "k_cg": 0.3468340470334077,
+     "f_coc": 0.126992570250467,
+     "k_r": 3.3944500345307014,
+     "k_d": 0.016745629565360017,
+     "k_t": 0.02744067813995852,
+     "tau_t": 3.9997890821780278,
+     "th_a": 21.91999294493255,
+     "th_c": 81.302394523566,
+     "g": 1.6398344593981817,
+     "ar_n": 1.8131693242464404
+    }
+   }
+  ],
+  "e1": [
+   {
+    "label": "build-backward refs.json ['L'] optimum (5-min step, end reading)",
+    "x": {
+     "k_a": 0.015983077123096795,
+     "kappa": 161.26254300449415,
+     "k_f": 0.8082826994431652,
+     "k_s": 0.4846728757491786,
+     "lg_eps": -4.410708484580759,
+     "th_a": 21.554221836690125,
+     "th_c": 81.17172767112443,
+     "g": 1.6226571480223517,
+     "delta": 3.6070005464721566,
+     "k_l": 2.421591092626187,
+     "lim_coc": 5.771768692703332,
+     "d_grat": 2.717407682318517,
+     "w_l": 0.4175163053982627,
+     "k_r": 0.7673064042707519,
+     "k_t": 0.027926011560237385,
+     "k_d": 0.014536408626523514,
+     "k_cg": 4.170858183641341
+    }
+   }
+  ],
+  "e2": [
+   {
+    "label": "build-backward b0.json optimum (5-min step, end reading)",
+    "x": {
+     "k_a": 0.014595127601104239,
+     "kappa": 178.16502551796552,
+     "t_p": 2.0364413314093506,
+     "tau_x": 5.866211708337075,
+     "w_x": 0.2204596377059072,
+     "k_f": 0.48889848062712327,
+     "J_s": 4.115932426909534,
+     "w_J": 0.011333371978616207,
+     "t_J": 3.330958913351848,
+     "k_s": 0.3824614085452045,
+     "lg_eps": -8.992371325000846,
+     "th_a": 21.921649445182535,
+     "th_c": 81.01808978921493,
+     "ar_n": 1.8261651091833617,
+     "g": 1.6283083081945786,
+     "delta": 1.9489519565567897,
+     "k_h": 0.05539622211712406,
+     "k_l": 1.6146262159747875,
+     "lim_coc": 5.678627704161997,
+     "lim_si": 14.047434286361776,
+     "d_grat": 2.756308924825381,
+     "w_l": 0.43693667860846647,
+     "k_r": 0.6073429408369767,
+     "k_t": 0.027972208122015407,
+     "tau_t": 3.9998710927003507,
+     "k_d": 0.015330406069943589,
+     "f_coc": 0.10807504713590106,
+     "a_grat": 0.9999999999033793,
+     "pi_grat": 9.131225041169385e-11,
+     "k_cg": 11.858021259000589,
+     "z_nb": 9.628857607213076
+    }
+   }
+  ],
+  "f": [
+   {
+    "label": "clean polish of the calibration best (build-backward refs.json 'full' theta)",
+    "x": {
+     "tau_x": 2.0094240838118957,
+     "w_x": 1.343088685794444,
+     "k_ord": 0.3263417496401657,
+     "rho_c": 0.5000031737786049,
+     "kappa": 5.999999570899549,
+     "beta_j": 9.765083841629199e-13,
+     "k_x": 0.00411960458788274,
+     "k_col": 2.3711071065337017,
+     "j50": 0.19741184448700633,
+     "q_hill": 15.999997071234093,
+     "t_p": 2.8753333165159343,
+     "k_sp": 0.8919778384239341,
+     "lg_seed": -4.999410099953494,
+     "tau_j": 15.974384249690544,
+     "t_j": 0.8898810754174846,
+     "theta_a": 19.853856827455868,
+     "theta_c": 82.2793713018521,
+     "ar_n": 1.8059295240723998,
+     "ar_a": 3.0775093760356285,
+     "ar_c": 3.455160898147805,
+     "ar_x": 1.8000000000000003,
+     "delta_x": 5.9644813636209735,
+     "k_heal": 0.32123651051793184,
+     "k_lim": 3.9999744773633594,
+     "lim": 13.99121431181195,
+     "lim_coc": 4.872105140485129,
+     "d_grat": 3.095038513088326,
+     "pi_grat": 0.030000044287456264,
+     "b_topo": 0.5337890835155019,
+     "a_grat": 0.9999999999822712,
+     "f_coc": 0.030000000000000002,
+     "k_rx": 0.6951474253959997,
+     "k_rd": 0.014177779042432514,
+     "k_rt": 0.028117756775228663,
+     "tau_r": 4.052622183957131
+    }
+   }
+  ],
+  "g1": [
+   {
+    "label": "wf2/ldg-rooted/stage_fit.json ['x'] (chi2 287.77 at repository sigmas)",
+    "x": {
+     "Gam": 0.39150513687327715,
+     "lg_eps": -3.340816956824358,
+     "tau_J": 39.989160606829465,
+     "J_star": 0.09133302786197436,
+     "lam": 1.9819504486553028,
+     "delta": 14.999999998517893,
+     "k_lim": 1.0707877125995955,
+     "L_coc": 4.768158710196274,
+     "d_grat": 3.0584044471597687,
+     "k_h": 0.04225263111707945,
+     "k_rx": 10.226826282450968,
+     "k_rd": 0.01487588021399834,
+     "k_rt": 0.033060333488460464,
+     "h_g": 0.05349891465179474,
+     "f_coc": 9.707919403775931e-11,
+     "S_g0": 0.6097908262527098,
+     "ar_0": 1.6018729667920169,
+     "beta": 1.7104958698963977,
+     "E2": 0.43173618064393227,
+     "C_L": 2.000000000167914,
+     "eps_perp": 0.21518471178965234
+    }
+   }
+  ],
+  "g2": [
+   {
+    "label": "wf/bistable_q/results.json ['main']['x'] (chi2 183.44 at repository sigmas)",
+    "x": {
+     "tau_x": 3.9977620616904366,
+     "k": 1.3440406681208885,
+     "eta": 0.021196907437213516,
+     "t_j": 3.0293096689417873,
+     "lg_g0": -8.22179101156014,
+     "gF": 1.1143688928149975,
+     "Da": 22.666380384752404,
+     "Dc": 36.18187316006384,
+     "h_g": 0.64143380495494,
+     "delta": 1.9537739401494587,
+     "k_lim": 0.5787078389495085,
+     "L_coc": 4.691941844643228,
+     "d_grat": 3.3739737237558027,
+     "k_R": 0.14722776670964893,
+     "k_rt": 0.026122232460134006
+    }
+   }
+  ],
+  "g3": [
+   {
+    "label": "wf/stripped_model/results.json ['fit']['x'] (chi2 198.94 at repository sigmas)",
+    "x": {
+     "tau_x": 2.0016250383993075,
+     "k_a": 0.5749229259947988,
+     "t_p": 3.9693946531149216,
+     "k_f": 0.7796406649805635,
+     "dc": 2.907351423285474,
+     "k_s": 1.3385642004750429,
+     "lg_eps": -5.994867600125648,
+     "th_a": 17.781943418744294,
+     "th_c": 82.8549894640768,
+     "g": 1.661555487951956,
+     "delta": 2.083428555365227,
+     "k_h": 0.0719844407757772,
+     "k_l": 5.959885982092571,
+     "lim_coc": 5.850859762742153,
+     "d_grat": 2.126419943679337,
+     "b_topo": 0.6748916968582741,
+     "k_t": 0.02809979090215179,
+     "k_rd": 0.013534587096387789
+    }
+   }
+  ],
+  "g4": [
+   {
+    "label": "wf/null_memoryless/results.json ['theta'] (chi2 836.65 at repository sigmas)",
+    "x": {
+     "tau_x": 1.8242039570734232,
+     "k_o": 0.22925607790237534,
+     "b_topo": 1.176477764321713,
+     "a_ar": 1.8240812101118364,
+     "delta": 24.938318444199467,
+     "k_lim": 0.3512589877641073,
+     "lim": 4.590590049269648,
+     "d_grat": 2.778071270782163,
+     "k_rt": 0.07789885154357448,
+     "theta_a": 16.02862560393012
+    }
+   }
+  ],
+  "g5": [
+   {
+    "label": "wf/null_memoryless/results.json ['maximal_robust']['theta'] (chi2 756.19 at repository sigmas)",
+    "x": {
+     "tau_x": 1.883923167050527,
+     "w": 0.24492017794243487,
+     "k_o": 0.18521705694605278,
+     "b_topo": 1.2825620054000824,
+     "c_coc": 2.6696062904430616e-12,
+     "a_ar": 1.8145156802430211,
+     "delta": 26.700405654069105,
+     "k_heal": 9.608353048482162e-15,
+     "k_lim": 0.5059031659714367,
+     "lim": 4.694979706321366,
+     "d_grat": 2.936157203288405,
+     "k_rt": 0.08055734318880742,
+     "k_rd": 0.0025916938919578196,
+     "n_d": 0.2500000000668309,
+     "theta_a": 16.007969635544654,
+     "theta_c": 89.99999999999999,
+     "pi_grat": 0.0010273163127084428
+    }
+   }
+  ]
+ },
+ "footing_sigma": {
+  "note": "sigma of each of the 98 training and 4 held-out values on the table's footing, as computed with the table (sqrt(SE^2 + rho^2) in the observation audit's operation order). They agree with the conditioning package's sigmas to the last bit (14 training values differ by one unit in the last place); candidates/fit_row.py uses them so that a refit follows the table's least-squares paths exactly.",
+  "values": [
+   [
+    "stef22_1.4",
+    "angle",
+    0.0,
+    1.7147323406292891
+   ],
+   [
+    "stef22_1.4",
+    "angle",
+    2.0,
+    1.2581352603489555
+   ],
+   [
+    "stef22_1.4",
+    "angle",
+    4.0,
+    2.179532136338745
+   ],
+   [
+    "stef22_1.4",
+    "angle",
+    6.0,
+    3.826980184601605
+   ],
+   [
+    "stef22_1.4",
+    "angle",
+    8.0,
+    1.3710649145828218
+   ],
+   [
+    "stef22_1.4",
+    "ar",
+    0.0,
+    0.04212706968209396
+   ],
+   [
+    "stef22_1.4",
+    "ar",
+    2.0,
+    0.068925249364801
+   ],
+   [
+    "stef22_1.4",
+    "ar",
+    4.0,
+    0.1944728515757405
+   ],
+   [
+    "stef22_1.4",
+    "ar",
+    6.0,
+    0.31322359957917184
+   ],
+   [
+    "stef22_1.4",
+    "ar",
+    8.0,
+    0.17086843866944337
+   ],
+   [
+    "stef22_8",
+    "angle",
+    0.0,
+    1.830405510626903
+   ],
+   [
+    "stef22_8",
+    "angle",
+    2.0,
+    3.708759361295904
+   ],
+   [
+    "stef22_8",
+    "angle",
+    4.0,
+    2.883428572608195
+   ],
+   [
+    "stef22_8",
+    "angle",
+    6.0,
+    2.2964320876815263
+   ],
+   [
+    "stef22_8",
+    "angle",
+    8.0,
+    1.2581352603489555
+   ],
+   [
+    "stef22_8",
+    "ar",
+    0.0,
+    0.04212706968209396
+   ],
+   [
+    "stef22_8",
+    "ar",
+    2.0,
+    0.068925249364801
+   ],
+   [
+    "stef22_8",
+    "ar",
+    4.0,
+    0.22615928752393377
+   ],
+   [
+    "stef22_8",
+    "ar",
+    6.0,
+    0.29765084131131453
+   ],
+   [
+    "stef22_8",
+    "ar",
+    8.0,
+    0.12373637298708898
+   ],
+   [
+    "stef22_1.4_to_8",
+    "angle",
+    8.0,
+    2.2252659017145193
+   ],
+   [
+    "stef22_1.4_to_8",
+    "angle",
+    10.0,
+    4.994450253364562
+   ],
+   [
+    "stef22_1.4_to_8",
+    "angle",
+    12.0,
+    5.236693645167086
+   ],
+   [
+    "stef22_1.4_to_8",
+    "angle",
+    14.0,
+    3.30441769958541
+   ],
+   [
+    "stef22_1.4_to_8",
+    "ar",
+    8.0,
+    0.1318255412783628
+   ],
+   [
+    "stef22_1.4_to_8",
+    "ar",
+    10.0,
+    0.1398641245399739
+   ],
+   [
+    "stef22_1.4_to_8",
+    "ar",
+    12.0,
+    0.12379272999655513
+   ],
+   [
+    "stef22_1.4_to_8",
+    "ar",
+    14.0,
+    0.1973878753453042
+   ],
+   [
+    "stef22_8_to_1.4",
+    "angle",
+    8.0,
+    1.4431896098572772
+   ],
+   [
+    "stef22_8_to_1.4",
+    "angle",
+    10.0,
+    1.3422288366742834
+   ],
+   [
+    "stef22_8_to_1.4",
+    "angle",
+    12.0,
+    4.266620003000033
+   ],
+   [
+    "stef22_8_to_1.4",
+    "angle",
+    14.0,
+    3.001597616270375
+   ],
+   [
+    "stef22_8_to_1.4",
+    "ar",
+    8.0,
+    0.04814187366524074
+   ],
+   [
+    "stef22_8_to_1.4",
+    "ar",
+    10.0,
+    0.12828830811886172
+   ],
+   [
+    "stef22_8_to_1.4",
+    "ar",
+    12.0,
+    0.10744249624799304
+   ],
+   [
+    "stef22_8_to_1.4",
+    "ar",
+    14.0,
+    0.0548692992483046
+   ],
+   [
+    "stef22_8_to_1.4_pp1",
+    "angle",
+    8.0,
+    1.4431896098572772
+   ],
+   [
+    "stef22_8_to_1.4_pp1",
+    "angle",
+    10.0,
+    2.5820505417206694
+   ],
+   [
+    "stef22_8_to_1.4_pp1",
+    "angle",
+    12.0,
+    2.2689682677375638
+   ],
+   [
+    "stef22_8_to_1.4_pp1",
+    "angle",
+    14.0,
+    3.317209067876187
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    0.5,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    2.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    4.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    6.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    8.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    10.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    12.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    15.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    18.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    21.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    24.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    27.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    30.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    33.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    36.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    40.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    44.0,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "angle",
+    47.5,
+    12.322202294125773
+   ],
+   [
+    "stef22_gradual",
+    "ar",
+    48.0,
+    0.10733422985978533
+   ],
+   [
+    "rob14_coc_flat_1.4",
+    "ci",
+    16.0,
+    0.060070042450459445
+   ],
+   [
+    "rob14_coc_flat_1.4",
+    "retention",
+    16.0,
+    0.0858775120270484
+   ],
+   [
+    "rob14_coc_flat_1.4",
+    "angle",
+    16.0,
+    3.506844878234565
+   ],
+   [
+    "rob14_coc_flat_4",
+    "ci",
+    16.0,
+    0.04010498722104272
+   ],
+   [
+    "rob14_coc_flat_4",
+    "retention",
+    16.0,
+    0.07658719679435404
+   ],
+   [
+    "rob14_coc_flat_4",
+    "angle",
+    16.0,
+    2.5095738682095012
+   ],
+   [
+    "rob14_coc_flat_5",
+    "ci",
+    16.0,
+    0.030139840742777656
+   ],
+   [
+    "rob14_coc_flat_5",
+    "retention",
+    16.0,
+    0.08133839580793997
+   ],
+   [
+    "rob14_coc_flat_5",
+    "angle",
+    16.0,
+    4.505325848371014
+   ],
+   [
+    "rob14_coc_flat_6",
+    "ci",
+    16.0,
+    0.05008402939061513
+   ],
+   [
+    "rob14_coc_flat_6",
+    "retention",
+    16.0,
+    0.06776743633813549
+   ],
+   [
+    "rob14_coc_flat_6",
+    "angle",
+    16.0,
+    2.5095738682095012
+   ],
+   [
+    "rob14_coc_flat_8",
+    "ci",
+    16.0,
+    0.05008402939061513
+   ],
+   [
+    "rob14_coc_flat_8",
+    "retention",
+    16.0,
+    0.044165530329367785
+   ],
+   [
+    "rob14_coc_flat_8",
+    "angle",
+    16.0,
+    4.005990639030501
+   ],
+   [
+    "rob14_coc_par_1.4",
+    "ci",
+    16.0,
+    0.07006004567512071
+   ],
+   [
+    "rob14_coc_par_1.4",
+    "retention",
+    16.0,
+    0.07392720239877269
+   ],
+   [
+    "rob14_coc_par_1.4",
+    "angle",
+    16.0,
+    2.5095738682095012
+   ],
+   [
+    "rob14_coc_par_4",
+    "ci",
+    16.0,
+    0.060070042450459445
+   ],
+   [
+    "rob14_coc_par_4",
+    "retention",
+    16.0,
+    0.04749909459099206
+   ],
+   [
+    "rob14_coc_par_4",
+    "angle",
+    16.0,
+    7.003424947838022
+   ],
+   [
+    "rob14_coc_par_6",
+    "ci",
+    16.0,
+    0.11003822063265109
+   ],
+   [
+    "rob14_coc_par_6",
+    "retention",
+    16.0,
+    0.05437821582262542
+   ],
+   [
+    "rob14_coc_par_6",
+    "angle",
+    16.0,
+    9.002664105696713
+   ],
+   [
+    "rob14_coc_par_8",
+    "ci",
+    16.0,
+    0.04010498722104272
+   ],
+   [
+    "rob14_coc_par_8",
+    "retention",
+    16.0,
+    0.05184187687548138
+   ],
+   [
+    "rob14_coc_par_8",
+    "angle",
+    16.0,
+    4.005990639030501
+   ],
+   [
+    "rob14_coc_par_10",
+    "ci",
+    16.0,
+    0.04010498722104272
+   ],
+   [
+    "rob14_coc_par_10",
+    "retention",
+    16.0,
+    0.054834949850533776
+   ],
+   [
+    "rob14_coc_par_10",
+    "angle",
+    16.0,
+    3.007982878940637
+   ],
+   [
+    "rob14_coc_perp_10",
+    "ci",
+    16.0,
+    0.0521046063222821
+   ],
+   [
+    "rob14_coc_perp_10",
+    "retention",
+    16.0,
+    0.046935903600509754
+   ],
+   [
+    "rob14_coc_perp_10",
+    "angle",
+    16.0,
+    2.810611321403228
+   ],
+   [
+    "rob14_static_flat",
+    "angle",
+    0.01,
+    1.0041717980505127
+   ],
+   [
+    "rob14_static_par",
+    "angle",
+    0.01,
+    2.5095738682095012
+   ],
+   [
+    "wu21_fig5_flat",
+    "retention",
+    20.0,
+    0.03621847401724967
+   ],
+   [
+    "wu21_fig5_flat",
+    "ci",
+    20.0,
+    0.05024937810560445
+   ],
+   [
+    "wu21_fig5_flat",
+    "angle",
+    20.0,
+    2.457038265277331
+   ],
+   [
+    "wu21_fig5_flat",
+    "ar",
+    20.0,
+    0.06850250063021489
+   ],
+   [
+    "wu21_fig5_bf",
+    "retention",
+    20.0,
+    0.03381672610729061
+   ],
+   [
+    "wu21_fig5_bf",
+    "ci",
+    20.0,
+    0.1118033988749895
+   ],
+   [
+    "wu21_fig5_bf",
+    "angle",
+    20.0,
+    2.55132500071223
+   ],
+   [
+    "wu21_fig5_bf",
+    "ar",
+    20.0,
+    0.0608276253029822
+   ]
+  ]
+ }
+}

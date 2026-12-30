@@ -18,5 +18,10 @@ design        design for a target shear: the posterior mean of the worst Q = R (
               key claims K1-K4
 closed_loop   shrinking-horizon control with imaging feedback against held-out plants
 device        the HVAD inflow cannula with the shear bands of Ghodrati et al. 2020
-run_all       reproduces every result in results/conditioning
+leaveout_switch  leave-out refits with the switch interval refitted
+design_checks    the design map under other readiness definitions and with the 1.4-4 Pa switch
+                 interval as a mixture
+supporting    supporting numbers of the paper, derived from the stored results and short model runs
+run_all       reproduces every result in results/conditioning (the candidate model structures of
+              Supplementary Table S3 are in candidates/, outside the package)
 """

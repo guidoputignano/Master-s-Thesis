@@ -171,7 +171,9 @@ TRACE_PX = 0.203
 # 12:1990). wf3 obs audit: the repository's 35-parameter model gives r1 = 0.70 -> 3.18; model L gives
 # r1 = 0.45 -> 6.84. The smaller is used (one experiment may not count for more than either fit's
 # residuals support); the sensitivity to 6.84 is part of calibration.sensitivity, and trace_neff()
-# recomputes it for any fit.
+# recomputes it for any fit. At the stored optima of these two models in Supplementary Table S3 (rows f and e1,
+# refitted without priors) r1 is 0.63 and 0.40 and n_eff 4.04 and 7.62 (python -m candidates.check --trace-neff,
+# results/conditioning/candidates_trace_neff.json). 3.18 stays the smaller value.
 TRACE_NEFF = 3.18
 TRACE_NEFF_ALT = 6.84
 # Stefopoulos 2022 Fig. S5c (SI p. 7, embedded image 1386 x 561 px): aspect-ratio box plot of the
