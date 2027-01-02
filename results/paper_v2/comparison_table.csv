@@ -1,0 +1,11 @@
+model,description,k,n_fitted,chi2_41_angles,AIC,AICc,BIC,BIC_n_eff_26.2,left_out_rms_z_7_folds,left_out_rms_z_6_folds_without_gradual,folds_passed,comparable
+R1,relaxation; one free target per tested shear,5,41,288.44,298.44,300.16,307.01,304.77,3.257,3.593,0/7,"no: the gradual fold is a best case, not a forecast"
+S2p,relaxation + switch at the published constants,3,41,288.44,294.44,295.09,299.58,298.24,3.257,3.593,0/7,yes
+S2,relaxation + free switch,4,41,288.44,296.44,297.55,303.30,301.50,3.321,3.593,0/7,yes
+X3,switch + one irreversible disordered state,5,41,106.83,116.83,118.54,125.39,123.15,2.052,2.229,4/7,yes
+X3+gate,X3 + slower loss after small shear steps,7,41,64.91,78.91,82.31,90.91,87.77,1.680,2.158,5/7,"no: the gradual fold is a best case, not a forecast"
+X3+gate+lagP,"+ lag of the across drive, held at 1.86 h",7,41,48.38,62.38,65.77,74.37,71.23,1.446,1.832,6/7,"no: the gradual fold is a best case, not a forecast"
+X3+gate+lagP+coop,+ cooperative ordering ('X3-ext'),8,41,32.00,48.00,52.50,61.70,58.12,1.373,1.710,5/7,"no: the gradual fold is a best case, not a forecast"
+B-refit,"current model, its angle part refitted (sensitivity)",11,41,17.96,39.96,49.06,58.81,53.87,3.398,4.264,5/7,yes
+nested,terms added to X3 chosen again inside each fold,,,,,,,,2.357,2.742,4/7,yes
+frozen,"current 22-parameter model, stored point fit",22,98,25.86,,,,,,,,not comparable: fitted to 98 values of four quantities including COC; no AIC or BIC on the 41 angles

@@ -1,0 +1,66 @@
+{
+ "measured": {
+  "retention": {
+   "value": 0.63226744,
+   "sigma": 0.036348828,
+   "time_h": 20.0,
+   "source": "Wu et al., Biomaterials 2021;273:120816 (doi 10.1016/j.biomaterials.2021.120816), Fig. 5a and Sect. 3.4"
+  },
+  "connectivity": {
+   "value": 0.59,
+   "sigma": 0.050249378,
+   "time_h": 20.0,
+   "source": "Wu et al., Biomaterials 2021;273:120816 (doi 10.1016/j.biomaterials.2021.120816), Fig. 5b and Sect. 3.4"
+  }
+ },
+ "decave": {
+  "n_values": 1,
+  "n_parameters": 2,
+  "identified": "e (1 - exp(-12 k)) only",
+  "product": 0.36773256,
+  "e_range": [
+   0.36773256,
+   1.0
+  ],
+  "k_min_per_h": 0.038203567,
+  "k_max_per_h": "unbounded (e = loss)",
+  "comparison": "no AIC or BIC: two parameters, one value"
+ },
+ "pre_drop_13h": {
+  "retention": 0.63226744,
+  "lo95": 0.56102505,
+  "hi95": 0.70350984,
+  "statement": "with the threshold above 1.4 Pa the form puts the whole loss before the drop, so retention at 13 h equals the terminal value for every e and k; a measured value near 1 would reject the form here",
+  "connectivity_bounds": [
+   0.59,
+   1.0
+  ],
+  "connectivity_statement": "no ladder model predicts connectivity; if junctions do not recover in the last 7 h, the value before the drop lies between the terminal value and 1 (point bounds)"
+ },
+ "at_8pa_from_static": {
+  "8 h": [
+   0.63226744,
+   0.73666021
+  ],
+  "16 h": [
+   0.54266826,
+   0.63226744
+  ]
+ },
+ "at_4p5pa_from_static": {
+  "8 h": {
+   "bounds": [
+    0.63226744,
+    1.0
+   ],
+   "statement": "not predicted: silicone has no retention value between 1.4 and 8 Pa. Bounds only, if loss does not fall as shear rises: no loss, to the loss at 8 Pa"
+  },
+  "16 h": {
+   "bounds": [
+    0.54266826,
+    1.0
+   ],
+   "statement": "not predicted: silicone has no retention value between 1.4 and 8 Pa. Bounds only, if loss does not fall as shear rises: no loss, to the loss at 8 Pa"
+  }
+ }
+}
