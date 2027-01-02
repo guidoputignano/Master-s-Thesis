@@ -1,0 +1,11 @@
+field_id,key,series,condition,magnification,pixel_um,consensus_objects_field,consensus_objects_crop,annotator_agreement_a,annotator_agreement_b,disputed_pct
+F01,0Pa_A1_19dec21_20xA_L2RA_FlatA_seq001,A1,static,20x,0.65,331,106,0.943,0.946,11.6
+F02,0Pa_A1_20dec21_20xA_L2RA_FlatA_seq011,A1,static,20x,0.65,220,76,0.866,0.924,11.3
+F03,1.4Pa_A1_19dec21_20xA_L2RA_FlatA_seq004,A1,1.4Pa,20x,0.65,269,88,0.882,0.934,13.7
+F04,1.4Pa_A1_20dec21_20xA_L2RA_FlatA_seq015,A1,1.4Pa,20x,0.65,238,90,0.824,0.672,41.7
+F05,0Pa_A1_19dec21_40x_L2RA_FlatA_seq001,A1,static,40x,0.325,72,28,0.679,0.783,31.9
+F06,1.4Pa_A1_19dec21_40x_L2RA_FlatA_seq001,A1,1.4Pa,40x,0.325,94,35,0.895,0.949,7.8
+F07,0Pa_U_05mar19_20x_L2RA_Flat_seq002,U flow3,static,20x,0.6510518956047104,394,134,0.912,0.902,18.6
+F08,1.4Pa_U_05mar19_20x_L2R_Flat_seq003,U flow3,1.4Pa,20x,0.6510518956047104,286,88,0.815,0.861,18.9
+F09,0Pa_U_03apr19_20x_L2RA_Flat_seq003,U flow5,static,20x,0.6731086705747604,11,0,0.062,0.55,37.0
+F10,8Pa-1.4Pa_U_03apr19_20x_R2L_Flat_seq011,U flow5,8Pa-1.4Pa,20x,0.6731086705747604,47,33,0.246,0.56,60.8

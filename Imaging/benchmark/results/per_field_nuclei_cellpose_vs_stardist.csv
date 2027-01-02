@@ -1,0 +1,19 @@
+key,series,condition,magnification,cellpose_nuclei,stardist_nuclei,cellpose_nuclei_hit_by_stardist,stardist_nuclei_hit_by_cellpose
+0Pa_A1_19dec21_20xA_L2RA_FlatA_seq001,A1,static,20x,321,326,321,321
+0Pa_A1_19dec21_20xA_L2RA_FlatA_seq003,A1,static,20x,337,356,332,334
+0Pa_A1_20dec21_20xA_L2RA_FlatA_seq001,A1,static,20x,228,248,226,227
+0Pa_A1_20dec21_20xA_L2RA_FlatA_seq011,A1,static,20x,221,239,217,217
+1.4Pa_A1_19dec21_20xA_L2RA_FlatA_seq001,A1,1.4Pa,20x,338,357,331,334
+1.4Pa_A1_19dec21_20xA_L2RA_FlatA_seq004,A1,1.4Pa,20x,286,302,280,282
+1.4Pa_A1_20dec21_20xA_L2RA_FlatA_seq015,A1,1.4Pa,20x,386,412,381,388
+1.4Pa_A1_20dec21_20xA_L2RA_FlatA_seq017,A1,1.4Pa,20x,267,288,264,266
+0Pa_A1_19dec21_40x_L2RA_FlatA_seq001,A1,static,40x,86,94,86,87
+1.4Pa_A1_19dec21_40x_L2RA_FlatA_seq001,A1,1.4Pa,40x,85,86,83,83
+0Pa_U_05mar19_20x_L2RA_Flat_seq001,U flow3,static,20x,366,383,362,365
+0Pa_U_05mar19_20x_L2RA_Flat_seq002,U flow3,static,20x,337,501,336,340
+1.4Pa_U_05mar19_20x_L2R_Flat_seq001,U flow3,1.4Pa,20x,269,274,263,267
+1.4Pa_U_05mar19_20x_L2R_Flat_seq003,U flow3,1.4Pa,20x,282,327,279,279
+0Pa_U_03apr19_20x_L2RA_Flat_seq001,U flow5,static,20x,334,345,322,324
+0Pa_U_03apr19_20x_L2RA_Flat_seq003,U flow5,static,20x,310,322,301,308
+8Pa-1.4Pa_U_03apr19_20x_R2L_Flat_seq009,U flow5,8Pa-1.4Pa,20x,145,161,144,150
+8Pa-1.4Pa_U_03apr19_20x_R2L_Flat_seq011,U flow5,8Pa-1.4Pa,20x,219,230,216,218
