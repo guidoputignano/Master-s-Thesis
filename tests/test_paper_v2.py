@@ -259,6 +259,37 @@ def test_statements_of_results_md(comp):
     assert len({round(M[m]["chi2"], 2) for m in ("R1", "S2p", "S2")}) == 1
 
 
+def test_statements_corrected_after_the_reproduction(comp):
+    """The statements that results/paper_v2/REPRODUCTION.md found wrong or too strong, each held to the stored fits."""
+    M, sel, p = comp["models"], comp["selected"], read("predictions.json")
+    fx, txt = report.facts(comp, p), (D.OUT / "RESULTS.md").read_text()
+    # R1, S2p and S2 are the same curves: two levels, with the change between 1.4 and 4 Pa
+    r1, s2p, s2 = (M[m]["best"] for m in ("R1", "S2p", "S2"))
+    assert r1["x"]["y_1.4"] == pytest.approx(20.525364, abs=1e-4) and "y_1.4" not in r1["at_bound"]
+    assert all(r1["x"][y] == L.PARAMS["theta_C"][1] == 90 and y in r1["at_bound"] for y in ("y_4", "y_6", "y_8"))
+    for b in (s2p, s2):
+        assert [b["x"][q] for q in ("k", "theta_A", "theta_C")] == pytest.approx([r1["x"][q] for q in ("k", "y_1.4", "y_8")], rel=1e-5)
+        assert 1.4 < b["tau_x"] < 4
+    assert "all run to 90" not in txt and "20.5 deg" in txt
+    # X3-ext is what the rule selected, not the lowest BIC tried
+    nx = fx["next"]
+    assert nx["model"] == sel + "+auto" and nx["BIC"] < M[sel]["BIC"] and -C.BIC_DEMAND < nx["dBIC"] < 0
+    assert nx["BIC"] - M[sel]["BIC"] == pytest.approx(nx["dBIC"], abs=1e-4)
+    assert nx["BIC"] > M[B.LABEL]["BIC"]                                                    # 'does not beat' still holds
+    assert "best-fitting" not in txt and "not the lowest BIC" in txt and f"{nx['BIC']:.2f}" in txt
+    assert fx["next_rev"]["chi2"] < M[sel]["chi2"] and fx["next_rev"]["dBIC"] > 0             # re-ordering: fits closer, not worth its k
+    # the current model loses junctions before the drop only
+    out = p["benchmark_frozen"]["outcomes"]
+    assert out["pre-drop 13 h"]["ci"] == out["after the drop, 20 h"]["ci"]
+    # angles at 13 h: X3-ext overlaps every other model, three ladder models end just below the current one
+    assert not any(sel in q for q in fx["apart_13h"])
+    assert [a for a, b in fx["apart_13h"] if b == "frozen"] == ["X3", "X3+gate", "X3+gate+lagP"]
+    assert {b for a, b in fx["apart_13h"]} == {"R1", "S2p", "S2", "frozen"}
+    for bad in ("demanded", "would contradict a step switch", "at the drop and contradict", "Every number is read"):
+        assert bad not in txt, bad
+    assert "does not prove irreversible disorder" in txt and "interval is too narrow" in txt
+
+
 def test_results_md_is_current(comp):
     txt = report.results(comp, read("sensitivity.json"), read("predictions.json"), read("retention.json"))
     assert (D.OUT / "RESULTS.md").read_text() == txt

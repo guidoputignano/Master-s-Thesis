@@ -1,6 +1,6 @@
 # results/paper_v2: orientation on flat silicone
 
-Everything here is written by one command from the repository root (about 4 min on eight threads):
+Everything here except `REPRODUCTION.md` is written by one command from the repository root (about 4 min on eight threads):
 
 ```
 python -m paper_v2.run_all                       # all parts
@@ -13,6 +13,7 @@ Start with `RESULTS.md`. Predictions are simulations, not measurements.
 | File | Part | Content |
 |---|---|---|
 | `RESULTS.md` | report | the ladder, the comparison, the switch profile, the two predictions |
+| `REPRODUCTION.md` | none | independent check of commit 90dd77d, written by Codex and not by `run_all`; its wording remarks on `RESULTS.md` refer to that commit |
 | `silicone_dataset.csv` | data | the 63 flat-silicone values: source, figure or sentence, protocol, time, value, uncertainty and its basis, use here, code line at commit 9f33a51 |
 | `excluded_values.csv` | data | the other 39 of the 102 published values and why each is out |
 | `comparison.json` | compare | every fit (parameters, chi2, AIC, AICc, BIC, chi2 by protocol), forward selection on all data and inside each fold, leave-one-protocol-out scores, switch profiles, the frozen benchmark, two model-free contrasts and the elongation check |
