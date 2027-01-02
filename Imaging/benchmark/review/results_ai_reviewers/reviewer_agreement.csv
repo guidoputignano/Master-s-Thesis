@@ -1,0 +1,4 @@
+reviewer_a,reviewer_b,items_both_answered,same_answer,agreement
+GP,AI-Claude,108,72,0.6666666666666666
+GP,AI-Codex,108,72,0.6666666666666666
+AI-Claude,AI-Codex,108,82,0.7592592592592593

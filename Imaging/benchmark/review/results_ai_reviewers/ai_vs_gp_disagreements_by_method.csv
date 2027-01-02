@@ -1,0 +1,23 @@
+method,ai_reviewer,kind,n
+ai_consensus,AI-Claude,opposite (yes/no),3
+ai_consensus,AI-Codex,involves unsure,2
+ai_consensus,AI-Codex,opposite (yes/no),2
+cellpose_sam_junction_nuclei,AI-Claude,involves unsure,2
+cellpose_sam_junction_nuclei,AI-Claude,opposite (yes/no),6
+cellpose_sam_junction_nuclei,AI-Codex,involves unsure,1
+cellpose_sam_junction_nuclei,AI-Codex,opposite (yes/no),6
+cellpose_sam_junction_only,AI-Claude,involves unsure,3
+cellpose_sam_junction_only,AI-Codex,involves unsure,1
+cellpose_sam_junction_only,AI-Codex,opposite (yes/no),2
+pipeline_v2.1_grown,AI-Claude,involves unsure,4
+pipeline_v2.1_grown,AI-Claude,opposite (yes/no),4
+pipeline_v2.1_grown,AI-Codex,involves unsure,1
+pipeline_v2.1_grown,AI-Codex,opposite (yes/no),6
+pipeline_v2_cellpose_cyto3,AI-Claude,involves unsure,2
+pipeline_v2_cellpose_cyto3,AI-Claude,opposite (yes/no),4
+pipeline_v2_cellpose_cyto3,AI-Codex,involves unsure,5
+pipeline_v2_cellpose_cyto3,AI-Codex,opposite (yes/no),3
+watershed_cellpose_nuclei,AI-Claude,involves unsure,3
+watershed_cellpose_nuclei,AI-Claude,opposite (yes/no),5
+watershed_cellpose_nuclei,AI-Codex,involves unsure,4
+watershed_cellpose_nuclei,AI-Codex,opposite (yes/no),3
