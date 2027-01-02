@@ -1,31 +1,61 @@
-series,condition,magnification,method,fields,cells,density_mm2,area_median_um2,aspect_ratio,misalign_deg,nematic_S,order_along_flow,gap_pct,no_nucleus_pct,multinucleated_pct
-A1,1.4Pa,20x,cellpose_sam_junction_nuclei,2,664,674.908,1213.842,1.74,41.609,0.147,0.09,,6.893,1.754
-A1,1.4Pa,20x,cellpose_sam_junction_only,2,647,671.522,1232.538,1.751,42.072,0.134,0.075,,6.215,2.96
-A1,1.4Pa,20x,v2.1_grown,4,1286,651.207,1189.021,1.787,41.461,0.189,0.097,3.4,2.333,1.796
-A1,1.4Pa,20x,v2_cellpose_cyto3,4,1331,674.908,1158.125,1.773,40.837,0.175,0.112,,5.956,1.837
-A1,1.4Pa,20x,watershed_cellpose_nuclei,4,1277,650.361,997.787,1.724,43.994,0.149,0.025,,0.0,0.0
-A1,1.4Pa,20x,watershed_stardist_nuclei,2,659,673.215,1131.983,1.737,42.487,0.124,0.067,,0.0,0.0
-A1,1.4Pa,40x,v2.1_grown,1,85,627.506,1111.862,1.758,44.124,0.291,0.022,0.403,0.0,1.852
-A1,1.4Pa,40x,v2_cellpose_cyto3,1,97,690.708,1139.852,1.79,43.034,0.294,0.05,,0.0,1.786
-A1,1.4Pa,40x,watershed_cellpose_nuclei,1,85,636.535,1107.108,1.844,43.451,0.287,0.052,,0.0,0.0
-A1,static,20x,cellpose_sam_junction_nuclei,4,1191,595.905,1254.878,2.005,46.991,0.118,-0.055,,5.91,1.764
-A1,static,20x,cellpose_sam_junction_only,4,1107,572.205,1295.174,2.008,47.197,0.134,-0.057,,6.62,4.161
-A1,static,20x,v2.1_grown,4,1100,553.3,1333.621,2.02,46.48,0.099,-0.039,0.355,2.181,2.608
-A1,static,20x,v2_cellpose_cyto3,4,1172,582.362,1278.115,2.024,47.045,0.121,-0.055,,5.533,2.522
-A1,static,20x,watershed_cellpose_nuclei,4,1107,562.047,1188.968,1.994,46.632,0.132,-0.045,,0.0,0.0
-A1,static,20x,watershed_stardist_nuclei,4,1169,596.47,1162.562,1.966,46.898,0.115,-0.049,,0.0,0.0
-A1,static,40x,v2.1_grown,1,91,681.68,937.792,2.093,33.047,0.305,0.304,2.256,1.667,0.0
-A1,static,40x,v2_cellpose_cyto3,1,98,740.367,941.752,2.114,32.006,0.333,0.333,,4.545,0.0
-A1,static,40x,watershed_cellpose_nuclei,1,86,650.079,943.759,2.047,33.633,0.292,0.292,,0.0,0.0
-U flow3,1.4Pa,20x,v2.1_grown,2,543,548.42,1488.414,2.09,34.648,0.333,0.282,0.036,1.568,3.408
-U flow3,1.4Pa,20x,v2_cellpose_cyto3,2,548,569.232,1334.338,2.079,35.057,0.336,0.275,,10.956,3.248
-U flow3,1.4Pa,20x,watershed_cellpose_nuclei,2,551,559.67,1369.731,1.986,37.17,0.282,0.217,,0.0,0.0
-U flow3,static,20x,v2.1_grown,2,738,767.788,960.592,1.779,41.125,0.139,0.108,0.0,4.952,0.836
-U flow3,static,20x,v2_cellpose_cyto3,2,746,788.6,828.663,1.719,42.275,0.135,0.081,,12.731,0.862
-U flow3,static,20x,watershed_cellpose_nuclei,2,703,731.79,909.622,1.756,41.686,0.125,0.094,,0.0,0.0
-U flow5,8Pa-1.4Pa,20x,v2.1_grown,2,341,312.576,2231.622,1.829,46.136,0.259,-0.04,2.403,1.807,8.402
-U flow5,8Pa-1.4Pa,20x,v2_cellpose_cyto3,2,283,278.372,1396.378,1.739,47.882,0.227,-0.084,,7.094,10.769
-U flow5,8Pa-1.4Pa,20x,watershed_cellpose_nuclei,2,364,339.94,1395.359,1.696,46.024,0.148,-0.021,,0.0,0.0
-U flow5,static,20x,v2.1_grown,2,633,592.001,973.206,1.88,48.584,0.111,-0.099,2.488,1.223,1.754
-U flow5,static,20x,v2_cellpose_cyto3,2,530,515.172,796.846,1.809,47.493,0.171,-0.077,,4.615,2.86
-U flow5,static,20x,watershed_cellpose_nuclei,2,644,609.366,843.853,1.755,48.143,0.142,-0.085,,0.0,0.0
+series,condition,magnification,method,pixel_size_setting,fields,cells,density_mm2,area_median_um2,aspect_ratio,misalign_deg,nematic_S,order_along_flow,gap_pct,no_nucleus_pct,multinucleated_pct
+A1,1.4Pa,20x,cellpose_sam_junction_nuclei,stage_or_recorded_true,4,1342,689.2977,1128.9728,1.7234,41.0401,0.1778,0.1082,,6.2716,1.2101
+A1,1.4Pa,20x,cellpose_sam_junction_only,stage_or_recorded_true,4,1295,677.1652,1146.4009,1.7451,41.2901,0.184,0.0997,,5.9873,3.2544
+A1,1.4Pa,20x,v2.1_grown,recorded_0.429,4,1236,627.7886,1209.195,1.7314,42.0022,0.182,0.0802,3.6165,2.9151,1.9375
+A1,1.4Pa,20x,v2.1_grown,stage_or_recorded_true,4,1286,651.2072,1189.0206,1.7866,41.4606,0.1886,0.097,3.4005,2.3332,1.7962
+A1,1.4Pa,20x,v2_cellpose_cyto3,recorded_0.429,4,1232,633.1495,1195.675,1.712,41.4218,0.1785,0.0949,,7.7286,1.8911
+A1,1.4Pa,20x,v2_cellpose_cyto3,stage_or_recorded_true,4,1331,674.908,1158.1253,1.7731,40.8367,0.1747,0.1125,,5.9557,1.8372
+A1,1.4Pa,20x,watershed_cellpose_nuclei,recorded_0.429,4,1226,626.0957,1020.0206,1.7121,43.0482,0.1552,0.0557,,0.0,0.0
+A1,1.4Pa,20x,watershed_cellpose_nuclei,stage_or_recorded_true,4,1277,650.3607,997.7866,1.7243,43.9938,0.1485,0.0246,,0.0,0.0
+A1,1.4Pa,20x,watershed_stardist_nuclei,stage_or_recorded_true,4,1359,700.0195,963.1944,1.7016,43.3501,0.1596,0.0436,,0.0,0.0
+A1,1.4Pa,40x,cellpose_sam_junction_nuclei,stage_or_recorded_true,1,100,726.824,1093.7469,1.806,42.1809,0.2466,0.0686,,3.2787,0.0
+A1,1.4Pa,40x,cellpose_sam_junction_only,stage_or_recorded_true,1,100,740.3673,1082.8147,1.8386,41.5897,0.3243,0.0864,,3.125,3.125
+A1,1.4Pa,40x,v2.1_grown,recorded_0.429,1,80,582.3621,1158.7063,1.7304,45.189,0.337,-0.006,0.0629,0.0,2.0408
+A1,1.4Pa,40x,v2.1_grown,stage_or_recorded_true,1,85,627.5064,1111.8616,1.7581,44.1242,0.2912,0.0221,0.4032,0.0,1.8519
+A1,1.4Pa,40x,v2_cellpose_cyto3,recorded_0.429,1,84,604.9342,1169.9553,1.7146,44.1166,0.3077,0.02,,0.0,4.0
+A1,1.4Pa,40x,v2_cellpose_cyto3,stage_or_recorded_true,1,97,690.7085,1139.8522,1.7896,43.0341,0.294,0.0499,,0.0,1.7857
+A1,1.4Pa,40x,watershed_cellpose_nuclei,recorded_0.429,1,82,613.9631,1074.6288,1.8302,44.6579,0.2912,0.0201,,0.0,0.0
+A1,1.4Pa,40x,watershed_cellpose_nuclei,stage_or_recorded_true,1,85,636.5353,1107.1084,1.8437,43.451,0.2874,0.0518,,0.0,0.0
+A1,1.4Pa,40x,watershed_stardist_nuclei,stage_or_recorded_true,1,86,650.0786,1078.6425,1.8385,43.5537,0.2513,0.0529,,0.0,0.0
+A1,static,20x,cellpose_sam_junction_nuclei,stage_or_recorded_true,4,1191,595.9054,1254.8778,2.005,46.9913,0.1179,-0.0548,,5.9101,1.7641
+A1,static,20x,cellpose_sam_junction_only,stage_or_recorded_true,4,1107,572.2046,1295.1738,2.0075,47.1967,0.1344,-0.0572,,6.6198,4.1606
+A1,static,20x,v2.1_grown,recorded_0.429,4,1080,541.7322,1397.5772,1.9718,45.8788,0.1187,-0.0244,0.3264,1.6065,2.9655
+A1,static,20x,v2.1_grown,stage_or_recorded_true,4,1100,553.3004,1333.6213,2.0196,46.4797,0.0987,-0.0394,0.3548,2.1815,2.6078
+A1,static,20x,v2_cellpose_cyto3,recorded_0.429,4,1108,550.4789,1362.6681,1.9656,46.1307,0.1299,-0.0327,,3.3613,2.9431
+A1,static,20x,v2_cellpose_cyto3,stage_or_recorded_true,4,1172,582.3621,1278.1153,2.0238,47.0455,0.1209,-0.0552,,5.5329,2.5222
+A1,static,20x,watershed_cellpose_nuclei,recorded_0.429,4,1091,554.1469,1217.1169,2.0056,46.3839,0.128,-0.0368,,0.0,0.0
+A1,static,20x,watershed_cellpose_nuclei,stage_or_recorded_true,4,1107,562.0471,1188.9678,1.9941,46.6322,0.132,-0.0446,,0.0,0.0
+A1,static,20x,watershed_stardist_nuclei,stage_or_recorded_true,4,1169,596.4697,1162.5616,1.9663,46.8979,0.1152,-0.0494,,0.0,0.0
+A1,static,40x,cellpose_sam_junction_nuclei,stage_or_recorded_true,1,98,744.8817,931.19,2.6412,32.6382,0.322,0.322,,5.9701,0.0
+A1,static,40x,cellpose_sam_junction_only,stage_or_recorded_true,1,93,713.2807,988.7556,2.3761,34.033,0.2827,0.2824,,6.1538,3.0769
+A1,static,40x,v2.1_grown,recorded_0.429,1,84,632.0208,1091.5816,2.0922,35.175,0.2525,0.2482,1.1643,1.7857,3.5714
+A1,static,40x,v2.1_grown,stage_or_recorded_true,1,91,681.6796,937.7916,2.0932,33.0465,0.3052,0.3037,2.2565,1.6667,0.0
+A1,static,40x,v2_cellpose_cyto3,recorded_0.429,1,81,604.9342,1150.7844,2.0789,36.0841,0.2364,0.2235,,1.8868,3.7736
+A1,static,40x,v2_cellpose_cyto3,stage_or_recorded_true,1,98,740.3673,941.7525,2.1138,32.0058,0.3331,0.3327,,4.5455,0.0
+A1,static,40x,watershed_cellpose_nuclei,recorded_0.429,1,86,659.1075,912.4944,2.0567,33.5974,0.2997,0.2994,,0.0,0.0
+A1,static,40x,watershed_cellpose_nuclei,stage_or_recorded_true,1,86,650.0786,943.7594,2.0473,33.6329,0.2916,0.2915,,0.0,0.0
+A1,static,40x,watershed_stardist_nuclei,stage_or_recorded_true,1,94,713.2807,901.7206,1.9893,33.6121,0.2966,0.2941,,0.0,0.0
+U flow3,1.4Pa,20x,cellpose_sam_junction_nuclei,stage_or_recorded_true,2,611,629.9802,1413.2838,2.0844,35.5007,0.315,0.2587,,9.5056,1.8855
+U flow3,1.4Pa,20x,cellpose_sam_junction_only,stage_or_recorded_true,2,583,605.7935,1468.0688,2.0911,35.5499,0.2963,0.2585,,10.3142,5.7937
+U flow3,1.4Pa,20x,v2.1_grown,stage_or_recorded_true,2,543,548.4203,1488.4145,2.0896,34.6479,0.3331,0.282,0.0356,1.5677,3.408
+U flow3,1.4Pa,20x,v2_cellpose_cyto3,stage_or_recorded_true,2,548,569.2321,1334.3383,2.0787,35.0567,0.3361,0.2751,,10.9557,3.248
+U flow3,1.4Pa,20x,watershed_cellpose_nuclei,stage_or_recorded_true,2,551,559.6699,1369.7313,1.986,37.1698,0.2816,0.2165,,0.0,0.0
+U flow3,1.4Pa,20x,watershed_stardist_nuclei,stage_or_recorded_true,2,601,611.9808,1304.6675,1.975,37.0644,0.2746,0.2191,,0.0,0.0
+U flow3,static,20x,cellpose_sam_junction_nuclei,stage_or_recorded_true,2,831,894.9094,651.2741,1.6254,43.1182,0.09,0.0576,,14.3444,0.2786
+U flow3,static,20x,cellpose_sam_junction_only,stage_or_recorded_true,2,761,813.3494,972.1426,1.72,42.0403,0.1318,0.0857,,12.4147,4.6607
+U flow3,static,20x,v2.1_grown,stage_or_recorded_true,2,738,767.7884,960.5921,1.7785,41.1251,0.139,0.1083,0.0,4.952,0.8361
+U flow3,static,20x,v2_cellpose_cyto3,stage_or_recorded_true,2,746,788.6002,828.6631,1.7193,42.2753,0.1347,0.0809,,12.7313,0.8621
+U flow3,static,20x,watershed_cellpose_nuclei,stage_or_recorded_true,2,703,731.7895,909.622,1.7564,41.6864,0.1246,0.0937,,0.0,0.0
+U flow3,static,20x,watershed_stardist_nuclei,stage_or_recorded_true,2,884,925.2834,804.9264,1.7253,41.8659,0.1097,0.09,,0.0,0.0
+U flow5,8Pa-1.4Pa,20x,cellpose_sam_junction_nuclei,stage_or_recorded_true,2,348,330.468,1348.5786,1.7045,44.9228,0.2353,-0.0053,,8.0548,4.915
+U flow5,8Pa-1.4Pa,20x,cellpose_sam_junction_only,stage_or_recorded_true,2,285,280.4768,2701.1216,1.8929,43.0259,0.3119,0.0521,,9.5177,17.5998
+U flow5,8Pa-1.4Pa,20x,v2.1_grown,stage_or_recorded_true,2,341,312.5764,2231.6223,1.8288,46.1359,0.2594,-0.0397,2.4025,1.8072,8.402
+U flow5,8Pa-1.4Pa,20x,v2_cellpose_cyto3,stage_or_recorded_true,2,283,278.3719,1396.378,1.7392,47.8816,0.227,-0.0845,,7.094,10.7692
+U flow5,8Pa-1.4Pa,20x,watershed_cellpose_nuclei,stage_or_recorded_true,2,364,339.94,1395.3586,1.6959,46.0237,0.1477,-0.0208,,0.0,0.0
+U flow5,8Pa-1.4Pa,20x,watershed_stardist_nuclei,stage_or_recorded_true,2,391,368.356,1318.2225,1.6994,47.7415,0.1467,-0.066,,0.0,0.0
+U flow5,static,20x,cellpose_sam_junction_nuclei,stage_or_recorded_true,2,668,669.8817,383.6415,1.4942,47.1584,0.1388,-0.0598,,5.0491,0.0
+U flow5,static,20x,cellpose_sam_junction_only,stage_or_recorded_true,2,279,289.9488,909.3221,1.5925,49.3857,0.2408,-0.1156,,6.2774,8.7493
+U flow5,static,20x,v2.1_grown,stage_or_recorded_true,2,633,592.0007,973.2057,1.8802,48.5843,0.1107,-0.0987,2.4884,1.2235,1.754
+U flow5,static,20x,v2_cellpose_cyto3,stage_or_recorded_true,2,530,515.1722,796.8462,1.8089,47.4926,0.1711,-0.0765,,4.6149,2.8602
+U flow5,static,20x,watershed_cellpose_nuclei,stage_or_recorded_true,2,644,609.3661,843.8527,1.7554,48.143,0.1424,-0.085,,0.0,0.0
+U flow5,static,20x,watershed_stardist_nuclei,stage_or_recorded_true,2,667,640.9395,796.8462,1.744,48.4784,0.1451,-0.0958,,0.0,0.0
